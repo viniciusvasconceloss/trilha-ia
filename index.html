@@ -24,29 +24,22 @@ html{scroll-padding-top:24px}
 <body>
 
 <style>
-.top{padding:24px 0 4px}
-.top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
-.top h1{font-size:clamp(32px,4.6vw,48px)}
-.top p{margin:10px 0 0;color:var(--mute);max-width:58ch}
-.prog{flex:0 1 340px;width:100%}
-.prog strong{font-size:17px;font-weight:700}
-.prog span{color:var(--mute);font-size:14px}
-.seg{display:flex;gap:3px;margin-top:8px;height:8px}
-.seg i{display:block;height:100%;border-radius:2px;background:var(--hair);position:relative;overflow:hidden}
-.seg i b{position:absolute;inset:0 auto 0 0;width:0;transition:width .35s}
-.save{font-size:13px;color:var(--mute);margin-top:8px}
+.top{padding:22px 0 2px}
+.top .wrap{display:flex;align-items:center;gap:16px}
+.top h1{font-size:clamp(26px,3.4vw,38px)}
+.logo{flex:none;width:52px;height:52px}
 </style>
 <header class="top">
   <div class="wrap">
-    <div>
-      <h1>Mapa de estudos: IA, agentes e Claude Code</h1>
-      <p>Cada estação é uma trilha de materiais gratuitos. Siga a linha azul na ordem; as linhas amarela e verde saem dela quando você estiver pronto. Clique numa estação para abrir os materiais.</p>
-    </div>
-    <div class="prog" aria-live="polite">
-      <strong id="pNum">0 de 0</strong> <span>materiais estudados</span>
-      <div class="seg" id="seg"></div>
-      <div class="save" id="saveMsg">Progresso atualizado a cada material concluído.</div>
-    </div>
+    <svg class="logo" viewBox="0 0 52 52" aria-hidden="true">
+      <rect width="52" height="52" rx="13" fill="#1c1f26"/>
+      <path d="M8 18H24L34 28H44" fill="none" stroke="#2350d8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 18 31 9H44" fill="none" stroke="#8d939e" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 5"/>
+      <path d="M34 28 25 40H8" fill="none" stroke="#1e9e5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M34 28 41 40" fill="none" stroke="#f0a500" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="34" cy="28" r="5.5" fill="#fff" stroke="#1c1f26" stroke-width="2.5"/>
+    </svg>
+    <h1>Mapa de estudos: IA, agentes e Claude Code</h1>
   </div>
 </header>
 
@@ -132,11 +125,9 @@ html{scroll-padding-top:24px}
 </div>
 
 <style>
-.course{padding:28px 0 56px}
+.course{padding:28px 0 72px}
 .course>.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
 @media(max-width:900px){.course>.wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
-.rail{position:sticky;top:20px}
-@media(max-width:900px){.rail{position:static}}
 .rail h2{font-size:15px;color:var(--mute);font-weight:700;margin:0 0 10px}
 .rail details{margin:0 0 6px}
 .rail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14.5px;font-weight:700;color:var(--mute);border-radius:6px}
@@ -259,16 +250,6 @@ body.theater .it.open .player .fr{border-radius:8px}
   </div>
 </section>
 </div>
-
-<style>
-footer{border-top:1px solid var(--hair);padding:26px 0 46px;color:var(--mute);font-size:14px}
-footer p{margin:0 0 8px;max-width:84ch}
-</style>
-<footer><div class="wrap">
-  <p>Todos os links levam direto ao vídeo, curso ou página. Estações com o quadro “Na prática” trazem as regras rápidas para usar no dia a dia.</p>
-  <p>Os cursos oficiais da Anthropic (Claude 101, Claude Code 101, Claude Code in Action, Agent Skills, MCP) abrem direto na página de cada curso na Claude Academy, grátis.</p>
-  <p>Seleção de dezembro de 2026. Se um vídeo parecer desatualizado, procure o mais recente do mesmo autor.</p>
-</div></footer>
 
 <script>
 {
@@ -522,9 +503,9 @@ function panel(){
     <div class="next">${prev?`<button data-go="${prev}"><small>Estação anterior</small><b>${NAMES[prev]}</b></button>`:''}${next?`<button class="fw" data-go="${next}"><small>Próxima estação</small><b>${NAMES[next]}</b></button>`:''}</div>`;
 }
 function counts(){
-  let tot=0,dn=0;
+
   for(const id of ORDER){
-    const [d,n]=cnt(id);tot+=n;dn+=d;
+    const [d,n]=cnt(id);
     const p=d/n,pie=document.querySelector(`#st-${id} .pie`);
     if(pie)pie.setAttribute('stroke-dasharray',`${p*C} ${C}`);
     $('st-'+id)?.classList.toggle('full',d===n);
@@ -532,8 +513,6 @@ function counts(){
     const r=$('rc-'+id);if(r)r.textContent=d+'/'+n;
     $('r-'+id)?.classList.toggle('full',d===n);
   }
-  $('pNum').textContent=dn+' de '+tot;
-  $('seg').innerHTML=ORDER.map(id=>{const[d,n]=cnt(id);return`<i style="flex:${n}"><b style="width:${100*d/n}%;background:${lc(id).c}"></b></i>`}).join('');
   if(!q&&$('tb')){const[d,n]=cnt(cur);$('tb').style.width=(100*d/n)+'%';$('tn').textContent=d+' de '+n+' estudados'}
 }
 function mnav(){
