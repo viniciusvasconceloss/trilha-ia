@@ -1,10 +1,11 @@
 {
-  "sobre": "Glossário do mapa de estudos. Cada verbete é escrito por um Claude seguindo .claude/skills/glossario/SKILL.md. Nunca mude o id de um verbete que já existe.",
+  "sobre": "Glossário do mapa de estudos: um dicionário de qualquer termo que o Vinicius quiser entender, ligado ou não às trilhas. Cada verbete é escrito por um Claude seguindo .claude/skills/glossario/SKILL.md. Nunca mude o id de um verbete que já existe.",
   "verbetes": [
     {
       "id": "harness",
       "termo": "Harness",
       "en": "agent harness",
+      "tema": "IA e agentes",
       "estacao": "agentes",
       "busca": ["harness", "agent harness"],
       "curta": "Tudo o que fica em volta do modelo para transformá-lo num agente: o loop que repete as chamadas, as ferramentas, o controle do contexto e as regras do que ele pode fazer.",
@@ -30,6 +31,7 @@
       "id": "agente",
       "termo": "Agente",
       "en": "AI agent",
+      "tema": "IA e agentes",
       "estacao": "agentes",
       "busca": ["agente", "agentes", "agent", "agents"],
       "curta": "Um modelo de IA usando ferramentas em loop: decide o próximo passo, age, olha o resultado e repete até terminar a tarefa.",
@@ -54,6 +56,7 @@
       "id": "janela-de-contexto",
       "termo": "Janela de contexto",
       "en": "context window",
+      "tema": "IA e agentes",
       "estacao": "prompt",
       "busca": ["janela de contexto", "context window", "contexto"],
       "curta": "Tudo o que o modelo consegue “ver” de uma vez: suas mensagens, as respostas dele, arquivos e resultados de ferramentas. É medida em tokens.",
@@ -78,6 +81,7 @@
       "id": "token",
       "termo": "Token",
       "en": "token",
+      "tema": "IA e agentes",
       "estacao": "fund",
       "busca": ["token", "tokens"],
       "curta": "O pedaço de texto com que o modelo trabalha: uma palavra, parte de uma palavra ou um sinal. Janela de contexto, preço e limites de uso são contados em tokens.",
@@ -102,6 +106,7 @@
       "id": "mcp",
       "termo": "MCP",
       "en": "Model Context Protocol",
+      "tema": "IA e agentes",
       "estacao": "mcp",
       "busca": ["mcp", "model context protocol"],
       "curta": "Um padrão aberto que liga apps de IA a sistemas de fora (banco de dados, Drive, Jira, Figma) do mesmo jeito para todos.",
@@ -126,6 +131,7 @@
       "id": "skill",
       "termo": "Skill",
       "en": "agent skill",
+      "tema": "IA e agentes",
       "estacao": "skills",
       "busca": ["skill", "skills"],
       "curta": "Uma pasta com um arquivo SKILL.md que ensina o agente a fazer um tipo de tarefa do seu jeito. Ele só carrega a receita quando a tarefa pede.",
@@ -150,6 +156,7 @@
       "id": "alucinacao",
       "termo": "Alucinação",
       "en": "hallucination",
+      "tema": "IA e agentes",
       "estacao": "fund",
       "busca": ["alucinação", "alucinações", "alucinar", "hallucination", "inventa coisas"],
       "curta": "Quando o modelo afirma algo falso com toda a confiança: um dado, uma citação, um link ou uma função que não existe.",
@@ -174,6 +181,7 @@
       "id": "prompt-injection",
       "termo": "Prompt injection",
       "en": "injeção de prompt",
+      "tema": "Segurança",
       "estacao": "seg",
       "busca": ["prompt injection", "injeção de prompt", "instruções escondidas"],
       "curta": "Instruções escondidas em conteúdo de fora (página, PDF, e-mail, issue) que o agente lê e passa a seguir como se fossem suas.",
@@ -189,6 +197,32 @@
       "fontes": [
         {"t": "The lethal trifecta for AI agents", "by": "Simon Willison", "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"},
         {"t": "The Comprehensive Guide to Prompt Injection Attacks", "by": "Sysdig", "url": "https://www.sysdig.com/learn-cloud-native/prompt-injection"}
+      ],
+      "criado": "2026-12-14",
+      "por": "Claude Opus 5.5",
+      "revisado": false
+    },
+    {
+      "id": "tunel",
+      "termo": "Túnel",
+      "en": "tunneling",
+      "tema": "Redes",
+      "busca": ["túnel", "tunel", "túneis", "acesso por túnel", "tunelamento", "tunneling", "túnel ssh", "ssh tunnel", "port forwarding"],
+      "curta": "Um caminho protegido criado dentro de outra rede: os dados de uma conexão viajam embrulhados dentro de outra, para chegar a um lugar que de outro jeito estaria fechado.",
+      "explica": [
+        "Na internet, os dados andam em pacotes. Num túnel, cada pacote vai embrulhado dentro de outro pacote (isso se chama encapsulamento). Para quem está no meio do caminho, passa só o pacote de fora; o de dentro só é aberto na outra ponta.",
+        "\"Acesso por túnel\" é usar esse truque para alcançar algo que não está aberto ao público: o banco de dados de uma empresa, um servidor dentro de uma rede privada ou o site que está rodando no seu computador. Uma VPN é um túnel desse tipo, e o SSH também consegue abrir túneis (o chamado port forwarding).",
+        "Uma variação comum hoje é o túnel de saída: um programa no seu computador (como o cloudflared, do Cloudflare Tunnel) abre a conexão para fora, até um serviço na internet, e o tráfego volta por ela. Assim ninguém precisa abrir portas no roteador ou no firewall."
+      ],
+      "analogia": "É como mandar uma carta dentro de outro envelope, endereçado a um amigo que mora no condomínio fechado. O porteiro só vê o envelope de fora e deixa passar; lá dentro, o amigo abre e entrega a carta de verdade.",
+      "exemplo": "Você roda um site de teste no seu computador (em localhost) e quer abrir no celular, fora de casa. Com um túnel, um serviço como o Cloudflare Tunnel dá um endereço público que leva até o seu computador, sem mexer no roteador.",
+      "naoConfundir": "Com criptografia: o túnel é o caminho, e nem todo túnel é cifrado (o IP-in-IP, por exemplo, não é). VPN e SSH juntam as duas coisas. E um túnel também pode ser usado por invasores para esconder tráfego, por isso empresas monitoram quem abre túneis.",
+      "relacionados": [],
+      "materiais": [],
+      "fontes": [
+        {"t": "What is tunneling? | Tunneling in networking", "by": "Cloudflare Learning", "url": "https://www.cloudflare.com/learning/network-layer/what-is-tunneling/"},
+        {"t": "What is an SSH Tunnel & SSH Tunneling?", "by": "SSH Academy", "url": "https://www.ssh.com/academy/ssh/tunneling"},
+        {"t": "Cloudflare Tunnel", "by": "Cloudflare Docs", "url": "https://developers.cloudflare.com/tunnel"}
       ],
       "criado": "2026-12-14",
       "por": "Claude Opus 5.5",

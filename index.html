@@ -6,7 +6,7 @@
 <title>Trilha de IA e Claude Code</title>
 <meta name="claude:search" content="Mapa de estudos sobre IA, agentes, orquestração e Claude Code desenhado como um mapa de metrô: cada estação é uma trilha com vídeos, cursos, artigos e repositórios gratuitos. A pessoa clica numa estação, abre a lista de materiais e marca o que já estudou, e as estações se preenchem conforme o progresso. Parece um roadmap, um curso online e uma checklist de estudos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f4f5f7;--ink:#1c1f26;--mute:#5d6371;--hair:#e3e5ea;--blue:#2350d8;--yel:#f0a500;--yeltx:#9a6400;--gray:#8d939e;--focus:#2350d8}
 *{box-sizing:border-box;min-width:0}
@@ -323,101 +323,115 @@ body.theater .it.open .player .fr{border-radius:8px}
 </div>
 
 <style>
-/* glossário: aba própria e gaveta lateral */
-.gopen{height:46px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+/* ===== GLOSSÁRIO: dicionário (independente do estilo metrô) =====
+   Só variáveis de cor, para funcionar no tema claro e no escuro. */
+#pg-glossario,#gdrawer,.gopen{--g-card:var(--card,var(--bg));--g-ink2:var(--ink2,var(--ink));--g-on:var(--on-ink,#fff);--g-serif:"Source Serif 4",Georgia,"Times New Roman",serif}
+.gopen{height:46px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;background:var(--g-card);cursor:pointer;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .gopen:hover{border-color:var(--ink)}
-.gaa{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);font-size:11px;font-weight:800;line-height:1}
-.glist{list-style:none;margin:0;padding:0;position:relative}
-.rail .glist::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--hair)}
-.glist .lt{font-size:12.5px;font-weight:800;color:var(--mute);padding:10px 0 2px 36px;letter-spacing:.06em}
-.glist .lt:first-child{padding-top:0}
-.gintro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--hair)}
-.gintro .badge{background:var(--ink);grid-row:span 2}
-.gintro h2{font-size:clamp(28px,3.4vw,38px)}
-.gintro p{margin:6px 0 0;color:#3b404b;max-width:64ch}
-.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}
-.gbar .q{max-width:440px;flex-basis:300px}
-.gcards{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.gcards button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:16px 18px 16px;border:1.5px solid var(--hair);border-radius:14px;cursor:pointer;border-top:5px solid var(--lc);background:#fff}
-.gcards button:hover{border-color:var(--ink);border-top-color:var(--lc)}
-.gcards button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.gcards b{display:block;font-size:19px;font-weight:800;line-height:1.2}
-.gcards em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:2px 0 8px}
-.gcards span{display:block;font-size:14.5px;line-height:1.45;color:#3b404b}
-.gask{margin:18px 0 0;border:2px dashed #c9cdd5;border-radius:14px;padding:20px 22px;max-width:640px}
-.gask h3{font-size:19px;margin:0 0 6px}
-.gask p{margin:0 0 14px;color:#3b404b;font-size:15.5px}
+.gaa{font-family:var(--g-serif);font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em}
+.dic{max-width:780px;margin:0 auto;padding:34px clamp(16px,4vw,40px) 60px}
+.dic-head h2{font-family:var(--g-serif);font-size:clamp(34px,4.4vw,46px);font-weight:700;letter-spacing:-.02em}
+.dic-head p{margin:8px 0 0;color:var(--g-ink2);font-size:17px;max-width:60ch}
+.dic-q{position:relative;margin:24px 0 0}
+.dic-q svg{position:absolute;left:18px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
+.dic-q input{width:100%;height:58px;padding:0 18px 0 50px;border:1.5px solid var(--hair);border-radius:14px;background:var(--g-card);font-size:18px}
+.dic-q input:focus{border-color:var(--ink);outline:none}
+.dic-az{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 0;padding:0;list-style:none}
+.dic-az a,.dic-az span{display:grid;place-items:center;width:30px;height:32px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}
+.dic-az a:hover{background:var(--soft)}
+.dic-az span{color:var(--hair)}
+.dic-n{margin:22px 0 0;font-size:13.5px;color:var(--mute)}
+.dic-l{margin:0;padding:0}
+.dic-l h3{font-family:var(--g-serif);font-size:30px;font-weight:700;margin:26px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink);scroll-margin-top:20px}
+.dic-l dl,.dic-hits{margin:0;padding:0;list-style:none}
+.dic-row{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 10px 14px 0;border-bottom:1px solid var(--hair);cursor:pointer}
+.dic-row:hover .hw{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.dic-row:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.hw{font-family:var(--g-serif);font-size:21px;font-weight:700;line-height:1.25}
+.hw-en{font-family:var(--g-serif);font-style:italic;font-size:16px;color:var(--mute);margin-left:8px}
+.hw-tema{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);vertical-align:2px}
+.dic-row .df{display:block;margin-top:3px;font-family:var(--g-serif);font-size:16.5px;line-height:1.5;color:var(--g-ink2)}
+.gask{margin:22px 0 0;border:1.5px dashed var(--hair);border-radius:14px;padding:20px 22px;background:var(--g-card)}
+.gask h3{font-family:var(--g-serif);font-size:21px;margin:0 0 6px}
+.gask p{margin:0 0 14px;color:var(--g-ink2);font-size:15.5px}
 .gask small{display:block;margin-top:10px;color:var(--mute);font-size:13.5px}
-.gbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;border:0;cursor:pointer}
-.gbtn:hover{background:#000}
+.gbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:var(--g-on);text-decoration:none;font-weight:700;font-size:15.5px;border:0;cursor:pointer}
+.gbtn:hover{opacity:.88}
 .gbtn svg{opacity:.8}
-.gback{all:unset;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--blue);margin:0 0 14px;display:inline-block}
+.gback{all:unset;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--mute);display:inline-block}
+.gback:hover{color:var(--ink)}
 .gback:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.ge .th .ln{display:flex;flex-wrap:wrap;gap:4px 12px}
-.ge .th h2 small{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0;margin-left:10px}
-.ge .curta{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:62ch}
-.gsec{margin:24px 0 0;max-width:72ch}
-.gsec h3{font-size:15px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:10px}
-.gsec h3 i{width:12px;height:12px;border-radius:50%;border:3px solid var(--lc);background:#fff}
-.gsec p{margin:0 0 10px;font-size:16px;line-height:1.6;color:#2f343e}
-.gsec .tips{margin:0}
-.gsec .tips p{margin:0;font-size:16px;color:#2f343e}
+/* verbete */
+.ge{margin-top:18px}
+.ge-h h2{font-family:var(--g-serif);font-size:clamp(38px,5vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.ge-meta{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.ge-meta i{font-family:var(--g-serif);font-size:17px;color:var(--g-ink2)}
+.ge-meta b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin-left:10px}
+.ge-def{margin:18px 0 0;padding:0 0 22px;border-bottom:1px solid var(--hair);font-family:var(--g-serif);font-size:22px;line-height:1.5;display:flex;gap:12px}
+.ge-def span{font-family:Overpass,system-ui,sans-serif;font-size:15px;font-weight:800;color:var(--mute);padding-top:6px}
+.gsec{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--hair)}
+.gsec h3{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding-top:5px}
+.gsec p{margin:0 0 12px;font-family:var(--g-serif);font-size:18px;line-height:1.62;color:var(--g-ink2)}
+.gsec p:last-child{margin-bottom:0}
+.gsec .gquo{margin:0;padding-left:16px;border-left:3px solid var(--hair);font-style:italic}
+.gsee{display:flex;flex-wrap:wrap;gap:6px 18px}
+.gsee button{all:unset;cursor:pointer;font-family:var(--g-serif);font-size:18px;font-weight:600;text-decoration:underline;text-decoration-color:var(--hair);text-decoration-thickness:2px;text-underline-offset:4px}
+.gsee button:hover{text-decoration-color:var(--ink)}
+.gsee button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .gmat{list-style:none;margin:0;padding:0}
-.gmat li{border-bottom:1px solid var(--hair)}
-.gmat button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;cursor:pointer}
+.gmat button{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:3px 0 9px}
+.gmat b{font-size:16px;font-weight:700;line-height:1.35}
 .gmat button:hover b{text-decoration:underline}
 .gmat button:focus-visible{outline:3px solid var(--focus)}
-.gmat .dot{width:20px;height:20px;border-width:3.5px}
-.gmat .done .dot{background:var(--lc)}
-.gmat b{flex:1;font-size:15.5px;font-weight:700;line-height:1.3}
-.gmat small{font-size:13px;color:var(--mute);text-align:right}
-.gchips{display:flex;flex-wrap:wrap;gap:8px}
-.gchips button{height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--hair);background:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.gchips button:hover{border-color:var(--ink)}
-.gchips i{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+.gmat small{display:block;font-size:13.5px;color:var(--mute)}
 .gsrc{margin:0;padding-left:20px}
-.gsrc li{margin:0 0 6px;font-size:15.5px}
+.gsrc li{margin:0 0 8px;font-size:15.5px}
 .gsrc a{font-weight:700;text-underline-offset:3px}
 .gsrc span{color:var(--mute);font-size:14px}
-.gmeta{margin:28px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px}
+.gmeta{margin:0;padding:16px 0 0;font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px}
 .gmeta b{color:var(--ink);font-weight:700}
-.gmeta .pend{color:var(--yeltx);font-weight:700}
+.gnav{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0}
+.gnav button{all:unset;cursor:pointer;font-size:14px;color:var(--mute);max-width:48%}
+.gnav button b{display:block;font-family:var(--g-serif);font-size:19px;color:var(--ink)}
+.gnav button:last-child{text-align:right;margin-left:auto}
+.gnav button:hover b{text-decoration:underline}
+.gnav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:640px){.dic-az span{display:none}.gsec{grid-template-columns:minmax(0,1fr)}.ge-def{font-size:19.5px}}
 /* termo destacado dentro das trilhas */
 .gterm{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
 .gterm:hover{background:var(--soft);border-radius:3px}
 .gterm:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
-/* gaveta */
-#gdrawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(440px,100vw);background:#fff;border-left:1px solid var(--hair);box-shadow:-12px 0 32px rgba(20,25,40,.12);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column}
+/* gaveta lateral: redimensionável no computador (alça na borda esquerda) */
+#gdrawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(var(--gw,32vw),100vw);min-width:min(400px,100vw);background:var(--g-card);border-left:1px solid var(--hair);box-shadow:-12px 0 32px rgba(0,0,0,.14);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column}
 #gdrawer.open{transform:none;visibility:visible;transition:transform .25s}
-#gdrawer header{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--hair)}
-#gdrawer header h2{font-size:18px;flex:1;display:flex;align-items:center;gap:10px}
-#gdrawer .x{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--hair);background:#fff;cursor:pointer;font-size:20px;line-height:1}
-#gdrawer .x:hover{border-color:var(--ink)}
-#gdrawer .gq2{margin:12px 20px 0;height:44px;border:1.5px solid var(--hair);border-radius:10px;padding:0 14px;font-size:15.5px}
-#gdrawer .gq2:focus{border-color:var(--blue);outline:none}
-#gdbody{flex:1;overflow:auto;padding:4px 20px 28px}
-#gdbody .th{grid-template-columns:auto minmax(0,1fr);padding-bottom:16px}
-#gdbody .badge{width:44px;height:44px;font-size:16px;border-radius:12px}
-#gdbody .th h2{font-size:26px}
-#gdbody .curta{font-size:16.5px}
-#gdbody .gsec{margin-top:18px}
-#gdbody .gsec p,#gdbody .gsec .tips p{font-size:15px}
-#gdbody .gcards{grid-template-columns:minmax(0,1fr);gap:10px}
-#gdbody .gcards button{padding:12px 14px}
-#gdbody .gcards b{font-size:17px}
-@media(max-width:900px){.gopen{height:40px}}
+#gdrawer.drag{transition:none;user-select:none}
+#gdrawer>header{display:flex;align-items:center;gap:8px;padding:14px 16px 12px 22px;border-bottom:1px solid var(--hair)}
+#gdrawer>header h2{font-size:17px;flex:1;display:flex;align-items:center;gap:10px}
+#gdrawer .x,#gdrawer .gw{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--hair);background:var(--g-card);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center}
+#gdrawer .x:hover,#gdrawer .gw:hover{border-color:var(--ink)}
+#gdrawer .gq2{margin:12px 22px 0;height:46px;border:1.5px solid var(--hair);border-radius:12px;padding:0 14px;font-size:16px;background:var(--g-card)}
+#gdrawer .gq2:focus{border-color:var(--ink);outline:none}
+#gdbody{flex:1;overflow:auto;padding:6px 22px 30px}
+#gdbody .ge-h h2{font-size:34px}
+#gdbody .ge-def{font-size:19px}
+#gdbody .gsec{grid-template-columns:minmax(0,1fr);padding:16px 0}
+#gdbody .gsec p{font-size:16.5px}
+#gdbody .hw{font-size:19px}
+.ghandle{position:absolute;left:-9px;top:0;bottom:0;width:18px;cursor:col-resize;display:grid;place-items:center;touch-action:none}
+.ghandle::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+.ghandle:hover::before,.ghandle:focus-visible::before,#gdrawer.drag .ghandle::before{background:var(--ink)}
+.ghandle span{position:relative;width:18px;height:46px;border-radius:9px;background:var(--g-card);border:1.5px solid var(--hair);display:grid;place-items:center;color:var(--mute)}
+.ghandle:hover span,.ghandle:focus-visible span{border-color:var(--ink);color:var(--ink)}
+.ghandle:focus-visible{outline:none}
+@media(max-width:900px){.gopen{height:40px}#gdrawer{width:100vw;min-width:0}.ghandle,#gdrawer .gw{display:none}}
 </style>
 <div id="pg-glossario" role="tabpanel" aria-labelledby="tab-glossario" hidden>
-<section class="course">
-  <div class="wrap">
-    <aside class="rail" aria-label="Termos do glossário"><h2 id="gcount">Termos</h2><ol class="glist" id="grail"></ol></aside>
-    <div id="gpanel"><p class="empty">Carregando o glossário…</p></div>
-  </div>
-</section>
+  <section class="dic" id="gpanel"><p class="empty">Carregando o glossário…</p></section>
 </div>
 <aside id="gdrawer" aria-label="Glossário" aria-hidden="true" inert>
-  <header><h2><span class="gaa">Aa</span>Glossário</h2><button class="x" type="button" data-gclose aria-label="Fechar glossário">×</button></header>
-  <input class="gq2" id="gq2" type="search" placeholder="Buscar um termo" aria-label="Buscar um termo no glossário">
+  <div class="ghandle" role="separator" aria-orientation="vertical" aria-label="Largura do glossário: arraste ou use as setas" tabindex="0" title="Arraste para alargar ou estreitar (duplo clique alterna)"><span><svg width="10" height="14" viewBox="0 0 10 14" aria-hidden="true"><path d="M4 3 1 7l3 4M6 3l3 4-3 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+  <header><h2><span class="gaa">Aa</span>Glossário</h2><button class="gw" type="button" data-gwide aria-label="Alargar o glossário" title="Alargar">⇤</button><button class="x" type="button" data-gclose aria-label="Fechar glossário">×</button></header>
+  <input class="gq2" id="gq2" type="search" placeholder="Buscar ou pedir qualquer termo" aria-label="Buscar um termo no glossário">
   <div id="gdbody"></div>
 </aside>
 
@@ -1003,93 +1017,103 @@ $('panel').addEventListener('input',e=>{
   const p=avPrompt();$('av-pre').textContent=p;$('av-claude').href=claudeURL(p);
 });
 window.TRILHA={get cur(){return cur},byItem,byId,NAMES,LINES,ST,closeDrawer};
-/* ===== GLOSSÁRIO (protótipo) =====
+/* ===== GLOSSÁRIO: um dicionário de qualquer termo =====
    Os verbetes ficam em glossario.json. Cada um é pesquisado e escrito por um Claude
-   seguindo .claude/skills/glossario/SKILL.md. Nunca mude o id de um verbete. */
+   seguindo .claude/skills/glossario/SKILL.md. O termo não precisa estar nas trilhas:
+   estacao e materiais são só referências opcionais. Nunca mude o id de um verbete. */
 const REPO='viniciusvasconceloss/trilha-ia';
 let GL=null,GLby={},gcur='',gq='',dcur='',gErr=0;
-const gLine=e=>LINES[(ST[e.estacao]||ST.fund)[0]];
 const gNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const gLetter=e=>(gNorm(e.termo).match(/[a-z0-9]/)||['#'])[0].toUpperCase();
 async function gLoad(){
   try{const r=await fetch('glossario.json',{cache:'no-cache'});if(!r.ok)throw r.status;GL=(await r.json()).verbetes.slice().sort((a,b)=>a.termo.localeCompare(b.termo,'pt'))}
   catch(err){GL=[];gErr=1;console.warn('glossário: não carregou glossario.json',err)}
   GLby=Object.fromEntries(GL.map(e=>[e.id,e]));
-  gRail();
   if(tab==='glossario')gRender();
   linkTerms($('panel'));
   if($('gdrawer').classList.contains('open'))gDrawerRender();
-}
-function gRail(){
-  $('gcount').textContent=GL.length+' termos';
-  let h='',L='';
-  for(const e of GL){
-    const l=gNorm(e.termo)[0].toUpperCase();
-    if(l!==L){L=l;h+=`<li class="lt" aria-hidden="true">${esc(l)}</li>`}
-    h+=`<li><button type="button" data-term="${esc(e.id)}" style="--lc:${gLine(e).c}"><span class="dot"></span><span class="rn">${esc(e.termo)}</span></button></li>`;
-  }
-  $('grail').innerHTML=h;
 }
 function gFind(q){
   const n=gNorm(q);
   return GL.map(e=>{
     const names=[e.termo,e.en,...(e.busca||[])].map(gNorm);
-    const s=names.includes(n)?3:names.some(x=>x.startsWith(n))?2:names.some(x=>x.includes(n))?1:gNorm(e.curta+' '+e.explica.join(' ')).includes(n)?.5:0;
+    const s=names.includes(n)?3:names.some(x=>x.startsWith(n))?2:names.some(x=>x.includes(n))?1:gNorm(e.curta+' '+(e.explica||[]).join(' ')).includes(n)?.5:0;
     return[s,e]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
 }
 function issueURL(q){
   return`https://github.com/${REPO}/issues/new?`+new URLSearchParams({title:'Glossário: '+q,labels:'glossario',
     body:`Termo: ${q}\n\nContexto (opcional): onde você viu o termo e o que quer entender.\n\n<!-- pedido feito pelo glossário do site -->`});
 }
-const gCard=e=>`<li><button type="button" data-term="${esc(e.id)}" style="--lc:${gLine(e).c}"><b>${esc(e.termo)}</b>${e.en&&gNorm(e.en)!==gNorm(e.termo)?`<em>${esc(e.en)}</em>`:'<em>&nbsp;</em>'}<span>${esc(e.curta)}</span></button></li>`;
-function gResults(q){
+const hwLine=e=>`<span class="hw">${esc(e.termo)}</span>${e.en&&gNorm(e.en)!==gNorm(e.termo)?`<span class="hw-en">${esc(e.en)}</span>`:''}${e.tema?`<span class="hw-tema">${esc(e.tema)}</span>`:''}`;
+const gRow=e=>`<li><button type="button" class="dic-row" data-term="${esc(e.id)}">${hwLine(e)}<span class="df">${esc(e.curta)}</span></button></li>`;
+function gAsk(q,hits){
+  return`<div class="gask"><h3>${hits.length?'Não é nenhum destes?':`“${esc(q)}” ainda não está no glossário`}</h3>
+    <p>Peça ao Claude: ele pesquisa “${esc(q)}” em fontes confiáveis e escreve o verbete aqui, com definição, exemplo e fontes. Pode ser qualquer termo, mesmo fora das trilhas.</p>
+    <a class="gbtn" href="${esc(issueURL(q))}" target="_blank" rel="noopener">Pedir “${esc(q)}” ao Claude ${OUT}</a>
+    <small>Abre um pedido pronto no GitHub. O verbete chega aqui sozinho em poucos minutos.</small></div>`;
+}
+/* lista: com busca, resultados por relevância; sem busca, A–Z com letras */
+function gResults(q,az){
   if(gErr)return'<p class="empty">Não consegui carregar o arquivo glossario.json.</p>';
-  const hits=q?gFind(q):GL,n=gNorm(q);
-  let h=hits.length?`<ul class="gcards">${hits.map(gCard).join('')}</ul>`:'';
-  if(q&&!hits.some(e=>[e.termo,e.en,...(e.busca||[])].map(gNorm).includes(n)))
-    h+=`<div class="gask"><h3>${hits.length?'Não é nenhum destes?':`“${esc(q)}” ainda não está no glossário`}</h3>
-      <p>Peça ao Claude: ele pesquisa “${esc(q)}” em fontes confiáveis, escreve o verbete no formato deste glossário (definição, analogia, exemplo e fontes) e ele aparece aqui.</p>
-      <a class="gbtn" href="${esc(issueURL(q))}" target="_blank" rel="noopener">Pedir “${esc(q)}” ao Claude ${OUT}</a>
-      <small>Protótipo: o botão abre um pedido pronto no GitHub. Com a automação ligada, o verbete chega aqui sozinho em poucos minutos.</small></div>`;
-  return h;
+  if(q){
+    const hits=gFind(q),n=gNorm(q);
+    let h=hits.length?`<ul class="dic-hits">${hits.map(gRow).join('')}</ul>`:'';
+    if(!hits.some(e=>[e.termo,e.en,...(e.busca||[])].map(gNorm).includes(n)))h+=gAsk(q,hits);
+    return h;
+  }
+  const by={};for(const e of GL)(by[gLetter(e)]||=[]).push(e);
+  return Object.keys(by).sort().map(L=>`<section class="dic-l"><h3 id="${az?'gl-'+L:''}">${L}</h3><ul class="dic-hits">${by[L].map(gRow).join('')}</ul></section>`).join('');
 }
 function gEntry(e,compact){
-  const l=gLine(e),st=NAMES[e.estacao];
+  const st=e.estacao&&NAMES[e.estacao];
   const mats=(e.materiais||[]).map(id=>byItem[id]).filter(Boolean);
   const rel=(e.relacionados||[]).map(id=>GLby[id]).filter(Boolean);
-  const sec=(t,body)=>`<section class="gsec" style="--lc:${l.c}"><h3><i></i>${t}</h3>${body}</section>`;
+  const sec=(t,body)=>`<section class="gsec"><h3>${t}</h3><div>${body}</div></section>`;
+  const i=GL.indexOf(e),prev=GL[i-1],next=GL[i+1];
+  let trilha='';
+  if(st||mats.length)trilha=sec('Nas trilhas',(st&&!mats.length?`<ul class="gmat"><li><button type="button" data-go="${esc(e.estacao)}"><b>Estação ${esc(st)}</b></button></li></ul>`:'')+
+    (mats.length?`<ul class="gmat">${mats.map(r=>`<li><button type="button" data-go="${r.t}" data-mat="${esc(r.id)}"><b>${done[r.id]?'✓ ':''}${esc(r.title)}</b><small>${esc(r.kind)}&nbsp;· Estação ${NAMES[r.t]}${done[r.id]?'&nbsp;· estudado':''}</small></button></li>`).join('')}</ul>`:''));
   return`<article class="ge">
-  <div class="th" style="--lc:${l.c};--lt:${l.t}"><div class="badge${l.dk?' dk':''}">${esc(e.termo.slice(0,2))}</div>
-    <div class="ln"><span>Termo do glossário</span>${st?`<span>Estação ${esc(st)}</span>`:''}</div>
-    <h2>${esc(e.termo)}${e.en&&gNorm(e.en)!==gNorm(e.termo)?`<small>${esc(e.en)}</small>`:''}</h2>
-    <p class="curta">${esc(e.curta)}</p></div>
-  ${sec('Explicando',e.explica.map(p=>`<p>${esc(p)}</p>`).join(''))}
-  <section class="gsec"><div class="tips" style="--lc:${l.c}"><h3>Pense assim</h3><p>${esc(e.analogia)}</p></div></section>
-  ${sec('Na prática',`<p>${esc(e.exemplo)}</p>`)}
-  ${e.naoConfundir?sec('Não confundir com',`<p>${esc(e.naoConfundir)}</p>`):''}
-  ${mats.length?sec('Onde estudar na trilha',`<ul class="gmat">${mats.map(r=>`<li class="${done[r.id]?'done':''}" style="--lc:${lc(r.t).c}"><button type="button" data-go="${r.t}" data-mat="${esc(r.id)}"><span class="dot"></span><b>${esc(r.title)}</b><small>${esc(r.kind)}<br>${NAMES[r.t]}</small></button></li>`).join('')}</ul>`):''}
-  ${rel.length?sec('Termos relacionados',`<div class="gchips">${rel.map(r=>`<button type="button" data-term="${esc(r.id)}" style="--lc:${gLine(r).c}"><i></i>${esc(r.termo)}</button>`).join('')}</div>`):''}
-  ${sec('Fontes',`<ol class="gsrc">${e.fontes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}${OUT}</a> <span>${esc(f.by)}</span></li>`).join('')}</ol>`)}
-  <p class="gmeta"><span>Pesquisado e escrito por <b>${esc(e.por)}</b> em ${fmtDate(e.criado)}</span>${e.revisado?'<span><b>Revisado por você</b></span>':'<span class="pend">Ainda não revisado por você</span>'}</p>
-  ${compact?`<p><button class="gback" type="button" data-gfull="${esc(e.id)}">Abrir na aba Glossário →</button></p>`:''}
+  <div class="ge-h"><h2>${esc(e.termo)}</h2>
+    ${e.en&&gNorm(e.en)!==gNorm(e.termo)||e.tema?`<p class="ge-meta">${e.en&&gNorm(e.en)!==gNorm(e.termo)?`em inglês <i>${esc(e.en)}</i>`:''}${e.tema?`<b>${esc(e.tema)}</b>`:''}</p>`:''}
+    <p class="ge-def"><span>1.</span>${esc(e.curta)}</p></div>
+  ${e.explica&&e.explica.length?sec('Em detalhe',e.explica.map(p=>`<p>${esc(p)}</p>`).join('')):''}
+  ${e.analogia?sec('Pense assim',`<p class="gquo">${esc(e.analogia)}</p>`):''}
+  ${e.exemplo?sec('Exemplo',`<p>${esc(e.exemplo)}</p>`):''}
+  ${e.naoConfundir?sec('Não confundir',`<p>${esc(e.naoConfundir)}</p>`):''}
+  ${rel.length?sec('Veja também',`<div class="gsee">${rel.map(r=>`<button type="button" data-term="${esc(r.id)}">${esc(r.termo)}</button>`).join('')}</div>`):''}
+  ${trilha}
+  ${e.fontes&&e.fontes.length?sec('Fontes',`<ol class="gsrc">${e.fontes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}${OUT}</a> <span>${esc(f.by||'')}</span></li>`).join('')}</ol>`):''}
+  <p class="gmeta"><span>Pesquisado e escrito por <b>${esc(e.por||'Claude')}</b>${e.criado?' em '+fmtDate(e.criado):''}</span>${e.revisado?'<span><b>Revisado por você</b></span>':'<span>Ainda não revisado por você</span>'}</p>
+  ${compact?`<p><button class="gback" type="button" data-gfull="${esc(e.id)}">Abrir na aba Glossário →</button></p>`
+    :`<nav class="gnav" aria-label="Verbetes vizinhos">${prev?`<button type="button" data-term="${esc(prev.id)}">← anterior<b>${esc(prev.termo)}</b></button>`:''}${next?`<button type="button" data-term="${esc(next.id)}">próximo →<b>${esc(next.termo)}</b></button>`:''}</nav>`}
   </article>`;
+}
+const SEARCH_ICO='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function gAZ(){
+  const has=new Set(GL.map(gLetter));
+  return`<ul class="dic-az" aria-label="Índice de A a Z">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>`<li>${has.has(L)?`<a href="#gl-${L}" data-az="${L}">${L}</a>`:`<span aria-hidden="true">${L}</span>`}</li>`).join('')}</ul>`;
 }
 function gRender(){
   const P=$('gpanel');
   if(!GL){P.innerHTML='<p class="empty">Carregando o glossário…</p>';return}
   if(gcur&&!GLby[gcur])gcur='';
-  document.querySelectorAll('#grail button').forEach(b=>b.classList.toggle('on',b.dataset.term===gcur));
-  P.innerHTML=gcur?`<button class="gback" type="button" data-term="">← Todos os termos</button>`+gEntry(GLby[gcur],false)
-    :`<div class="gintro"><div class="badge">Aa</div><h2>Glossário</h2><p>Os termos que aparecem nas trilhas, explicados em português por um Claude que pesquisa em fontes confiáveis. Busque um termo; se ele ainda não estiver aqui, peça ao Claude.</p></div>
-      <div class="gbar"><input class="q" id="gq" type="search" placeholder="Buscar ou pedir um termo, ex.: harness" aria-label="Buscar ou pedir um termo" value="${esc(gq)}"></div>
-      <div id="gres">${gResults(gq)}</div>`;
+  P.innerHTML=gcur?`<button class="gback" type="button" data-term="">← Glossário</button>`+gEntry(GLby[gcur],false)
+    :`<header class="dic-head"><h2>Glossário</h2><p>Qualquer termo que você quiser entender, explicado em português e com fontes. Se ainda não estiver aqui, peça ao Claude.</p></header>
+      <div class="dic-q">${SEARCH_ICO}<input id="gq" type="search" placeholder="Procure um termo, ex.: harness, túnel" aria-label="Buscar ou pedir um termo" value="${esc(gq)}" autocomplete="off"></div>
+      ${gAZ()}<p class="dic-n" id="gn">${GL.length} verbetes</p>
+      <div id="gres">${gResults(gq,1)}</div>`;
 }
 function gOpen(id){
   gcur=id||'';
   if(GL&&gcur&&!GLby[gcur])gcur='';
   showTab('glossario');scrollTo(0,0);
 }
-$('gpanel').addEventListener('input',e=>{if(e.target.id==='gq'){gq=e.target.value.trim();$('gres').innerHTML=gResults(gq)}});
+$('gpanel').addEventListener('input',e=>{if(e.target.id==='gq'){gq=e.target.value.trim();$('gres').innerHTML=gResults(gq,1)}});
 $('gpanel').addEventListener('keydown',e=>{if(e.target.id==='gq'&&e.key==='Enter'&&gq){const h=gFind(gq);if(h.length===1)gOpen(h[0].id)}});
+$('gpanel').addEventListener('click',e=>{const a=e.target.closest('[data-az]');if(!a)return;e.preventDefault();
+  if(gq){gq='';$('gq').value='';$('gres').innerHTML=gResults('',1)}
+  const h=$('gl-'+a.dataset.az);if(h)h.scrollIntoView({behavior:'smooth'})});
 
 /* termos do glossário destacados no texto das estações: abrem a gaveta lateral */
 function linkTerms(P){
@@ -1114,7 +1138,34 @@ function linkTerms(P){
     }
   }
 }
-/* gaveta lateral: consultar o glossário sem sair da trilha */
+/* gaveta lateral: consultar o glossário sem sair da trilha.
+   No computador ela é redimensionável: arraste a alça (30% a 60% da tela), use as
+   setas com a alça em foco, ou o botão de alargar. A largura fica salva no navegador. */
+const GW_MIN=30,GW_MAX=60,GW_KEY='trilha.glossario.largura';
+let gw=+localStorage.getItem(GW_KEY)||32;
+function setGW(v,save){
+  gw=Math.round(Math.min(GW_MAX,Math.max(GW_MIN,v)));
+  const d=$('gdrawer');d.style.setProperty('--gw',gw+'vw');
+  const h=d.querySelector('.ghandle');h.setAttribute('aria-valuenow',gw);h.setAttribute('aria-valuemin',GW_MIN);h.setAttribute('aria-valuemax',GW_MAX);h.setAttribute('aria-valuetext',gw+'% da tela');
+  const wide=gw>=(GW_MIN+GW_MAX)/2,b=d.querySelector('[data-gwide]');
+  b.textContent=wide?'⇥':'⇤';b.title=wide?'Estreitar':'Alargar';b.setAttribute('aria-label',wide?'Estreitar o glossário':'Alargar o glossário');
+  if(save)try{localStorage.setItem(GW_KEY,gw)}catch{}
+}
+setGW(gw);
+{
+  const d=$('gdrawer'),h=d.querySelector('.ghandle');
+  h.addEventListener('pointerdown',e=>{
+    if(e.button)return;e.preventDefault();h.setPointerCapture(e.pointerId);d.classList.add('drag');
+    const mv=ev=>setGW((innerWidth-ev.clientX)/innerWidth*100);
+    const up=()=>{d.classList.remove('drag');h.removeEventListener('pointermove',mv);setGW(gw,1)};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up,{once:true});h.addEventListener('pointercancel',up,{once:true});
+  });
+  h.addEventListener('dblclick',()=>setGW(gw>=(GW_MIN+GW_MAX)/2?GW_MIN:GW_MAX,1));
+  h.addEventListener('keydown',e=>{
+    const k={ArrowLeft:5,ArrowRight:-5,Home:GW_MAX-gw,End:GW_MIN-gw}[e.key];
+    if(k==null)return;e.preventDefault();setGW(gw+k,1);
+  });
+}
 function openDrawer(id){
   if($('ai')&&!$('ai').hidden)$('ai-close').click();
   dcur=id||'';const d=$('gdrawer');
@@ -1130,7 +1181,7 @@ function gDrawerRender(){
   const B=$('gdbody');
   if(!GL){B.innerHTML='<p class="empty">Carregando…</p>';return}
   const e=GLby[dcur];
-  B.innerHTML=e?`<p><button class="gback" type="button" data-term="">← Todos os termos</button></p>`+gEntry(e,true):gResults($('gq2').value.trim());
+  B.innerHTML=e?`<p><button class="gback" type="button" data-term="">← Todos os termos</button></p>`+gEntry(e,true):gResults($('gq2').value.trim(),0);
   B.scrollTop=0;
 }
 $('gq2').addEventListener('input',()=>{dcur='';gDrawerRender()});
@@ -1138,6 +1189,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-term]');
   if(t){if(t.closest('#gdrawer')||t.classList.contains('gterm'))openDrawer(t.dataset.term);else gOpen(t.dataset.term);return}
   const f=e.target.closest('[data-gfull]');if(f){gOpen(f.dataset.gfull);return}
+  if(e.target.closest('[data-gwide]')){setGW(gw>=(GW_MIN+GW_MAX)/2?GW_MIN:GW_MAX,1);return}
   const mt=e.target.closest('[data-mat]');
   if(mt)setTimeout(()=>{const li=document.querySelector(`.it[data-id="${CSS.escape(mt.dataset.mat)}"]`);if(li)li.scrollIntoView({block:'center'})});
   if(e.target.closest('[data-drawer]')){openDrawer('');return}
