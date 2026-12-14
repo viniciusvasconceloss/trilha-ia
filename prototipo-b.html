@@ -1,108 +1,88 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trilha de IA · protótipo</title>
+<title>Trilha de IA · protótipo B</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;800;900&family=Chivo+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f6f4;--panel:#fff;--soft:#efefec;--ink:#17181b;--ink2:#45474d;--mute:#7a7c82;--hair:#e2e2de;--hair2:#cfcfca;--acc:#2f6bff;--ok:#1f9d55;--sel:#e9eefc}
-html[data-theme=dark]{--bg:#0d0e10;--panel:#131417;--soft:#1a1b1f;--ink:#e7e7e4;--ink2:#b3b4b0;--mute:#75777c;--hair:#222328;--hair2:#2f3036;--acc:#7aa2ff;--ok:#5fd38d;--sel:#1b2030}
+:root{--paper:#e8ecef;--grid:#d6dde3;--grid2:#c2ccd5;--ink:#18202b;--ink2:#4a5563;--plate:#fbfcfd;--d0:#2b34d9;--d1:#c2187a;--d2:#0f8a7e;--d3:#a87a12}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:grid;grid-template:44px 1fr 26px/272px 1fr;overflow:hidden}
-.mono{font-family:'JetBrains Mono',monospace}
+html,body{height:100%;overflow:hidden}
+body{font:15px/1.5 Chivo,sans-serif;color:var(--ink);background:var(--paper);
+ background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.m{font-family:'Chivo Mono',monospace}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-a{color:inherit}
-/* topo */
-header{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 14px;border-bottom:1px solid var(--hair);background:var(--panel)}
-.brand{font:700 13px 'JetBrains Mono';letter-spacing:.02em;width:244px}
-.brand b{color:var(--acc)}
-.crumb{font:12px 'JetBrains Mono';color:var(--mute)}
-.crumb span{color:var(--ink)}
-.cmd{margin-left:auto;display:flex;align-items:center;gap:10px;width:340px;padding:5px 10px;border:1px solid var(--hair2);border-radius:4px;color:var(--mute);font-size:13px;background:var(--bg)}
-.cmd kbd{margin-left:auto;font:11px 'JetBrains Mono';border:1px solid var(--hair2);border-radius:3px;padding:0 5px}
-.tabs{display:flex;gap:2px}
-.tabs a{font:12px 'JetBrains Mono';text-decoration:none;color:var(--mute);padding:4px 8px;border-radius:3px}
-.tabs a:hover,.tabs a.on{color:var(--ink);background:var(--soft)}
-/* árvore */
-nav{border-right:1px solid var(--hair);background:var(--panel);overflow:auto;padding:10px 0 20px}
-.dom{margin-top:10px}
-.dom>p{font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:4px 14px;display:flex;justify-content:space-between}
-.node{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:6px;width:100%;text-align:left;padding:4px 14px 4px 22px;font-size:13.5px;color:var(--ink2)}
-.node:hover{background:var(--soft);color:var(--ink)}
-.node.on{background:var(--sel);color:var(--ink);box-shadow:inset 2px 0 var(--acc)}
-.node .c{font:11px 'JetBrains Mono';color:var(--mute)}
-.node .r{font:11px 'JetBrains Mono';color:var(--mute)}
-.node .r.full{color:var(--ok)}
-/* principal */
-main{overflow:auto;padding:36px 48px 80px}
-.wrap{max-width:980px}
-.eyebrow{font:12px 'JetBrains Mono';color:var(--mute);margin-bottom:10px}
-h1{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
-.lead{color:var(--ink2);max-width:680px;margin-top:10px;font-size:15px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);margin:28px 0 36px;background:var(--panel)}
-.stats div{padding:14px 16px;border-left:1px solid var(--hair)}
-.stats div:first-child{border:0}
-.stats b{display:block;font:500 24px 'JetBrains Mono';letter-spacing:-.02em}
-.stats span{font-size:12px;color:var(--mute)}
-h2{font:600 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:34px 0 10px;display:flex;justify-content:space-between}
-/* matriz de cobertura */
-.matrix{border-top:1px solid var(--hair)}
-.mrow{display:grid;grid-template-columns:44px 220px 1fr 70px;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--hair);cursor:pointer}
-.mrow:hover{background:var(--soft)}
-.mrow .c{font:11px 'JetBrains Mono';color:var(--mute);padding-left:6px}
-.mrow .n{font-size:13.5px}
-.cells{display:flex;gap:3px;flex-wrap:wrap}
-.cells i{width:13px;height:13px;border:1px solid var(--hair2);border-radius:2px}
-.cells i.ok{background:var(--ok);border-color:var(--ok)}
-.cells i.q{border-style:dashed}
-.mrow .p{font:11px 'JetBrains Mono';color:var(--mute);text-align:right;padding-right:6px}
-.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border:1px solid var(--hair2);border-radius:2px;margin-right:6px;vertical-align:-1px}
-/* módulo */
-.meta{display:flex;gap:18px;font:12px 'JetBrains Mono';color:var(--mute);margin-top:16px}
-.bar{height:3px;background:var(--hair);margin-top:18px;max-width:680px}
-.bar i{display:block;height:100%;background:var(--ok)}
-.notes{counter-reset:n;margin-top:6px;max-width:760px}
-.notes li{list-style:none;display:grid;grid-template-columns:34px 1fr;padding:9px 0;border-bottom:1px solid var(--hair);color:var(--ink2);font-size:14px}
-.notes li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font:11px 'JetBrains Mono';color:var(--mute);padding-top:3px}
-.list{border-top:1px solid var(--hair)}
-.item{border-bottom:1px solid var(--hair)}
-.row{display:grid;grid-template-columns:22px 74px 1fr 150px 64px 30px;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 6px}
-.row:hover{background:var(--soft)}
-.chk{width:14px;height:14px;border:1px solid var(--hair2);border-radius:2px}
-.chk.ok{background:var(--ok);border-color:var(--ok)}
-.tag{font:11px 'JetBrains Mono';color:var(--mute);text-transform:lowercase}
-.ttl{font-weight:500;font-size:14px}
-.au,.du,.lg{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.du,.lg{font-family:'JetBrains Mono'}
-.body{display:none;padding:2px 6px 18px 108px;color:var(--ink2)}
-.item.open .body{display:block}
-.item.open .row{background:var(--soft)}
+#cv{position:fixed;inset:0;width:100%;height:100%;cursor:grab}
+#cv.drag{cursor:grabbing}
+.top{position:fixed;left:28px;top:22px;display:flex;align-items:baseline;gap:26px;pointer-events:none}
+.top h1{font-weight:900;font-size:34px;letter-spacing:-.035em}
+.top a{pointer-events:auto;color:var(--ink2);font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink2)}
+.top a:hover{color:var(--ink);border-color:var(--ink)}
+.e{fill:none;stroke:var(--ink2);stroke-width:1.5;transition:stroke .15s,opacity .15s}
+.e.hot{stroke:var(--ink);stroke-width:3}
+.dim .e:not(.hot),.dim .n:not(.hot){opacity:.18}
+.n{cursor:pointer;transition:opacity .15s}
+.n .pl{fill:var(--plate);stroke:var(--ink);stroke-width:1.5}
+.n.locked .pl{fill:url(#hatch)}
+.n.locked text{fill:var(--ink2)}
+.n.done .pl{stroke-width:0}
+.n.done text{fill:#fff}
+.n .nm{font:800 17px Chivo;letter-spacing:-.01em}
+.n .cd{font:400 12px 'Chivo Mono'}
+.n .st{font:400 11px 'Chivo Mono';text-anchor:end}
+.n.sel .pl{stroke-width:3.5}
+.col{font:400 13px 'Chivo Mono';fill:var(--ink2)}
+/* carimbo */
+.stamp{position:fixed;right:24px;bottom:24px;background:var(--plate);border:1.5px solid var(--ink);display:grid;grid-template-columns:auto auto;font-size:12px;min-width:360px}
+.stamp>div{padding:7px 12px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.stamp>div:nth-child(2n){border-right:0}
+.stamp>div:nth-last-child(-n+2){border-bottom:0}
+.stamp small{display:block;font:400 10px 'Chivo Mono';color:var(--ink2)}
+.stamp b{font-weight:800;font-size:15px}
+.stamp .big{grid-column:1/3;border-right:0}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px}
+.lg span{display:flex;align-items:center;gap:6px}
+.lg i{width:12px;height:12px;display:inline-block}
+/* gaveta */
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,92vw);background:var(--plate);border-left:1.5px solid var(--ink);transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.7,.2,1);overflow:auto;padding:30px 34px 60px}
+.dr.on{transform:none}
+.x{position:absolute;right:20px;top:20px;font:600 13px 'Chivo Mono'}
+.dr .cd{font:400 12px 'Chivo Mono';color:var(--ink2)}
+.dr h2{font-weight:900;font-size:40px;line-height:1;letter-spacing:-.035em;margin:6px 0 14px}
+.dr .in{color:var(--ink2);max-width:62ch}
+.req{margin:18px 0 6px;font-size:13px;color:var(--ink2)}
+.req button{font-weight:600;color:var(--ink);border-bottom:1.5px solid}
+.ticks{display:flex;gap:4px;margin:18px 0 26px}
+.ticks i{height:8px;flex:1;border:1.5px solid var(--ink)}
+.it{border-top:1.5px solid var(--ink)}
+.it>button{display:grid;grid-template-columns:20px 1fr auto;gap:12px;width:100%;text-align:left;padding:13px 0;align-items:start}
+.ck{width:14px;height:14px;border:1.5px solid var(--ink);margin-top:4px}
+.it .t{font-weight:600;font-size:16px;line-height:1.3}
+.it .a{font-size:12.5px;color:var(--ink2)}
+.it .du{font:400 12px 'Chivo Mono';color:var(--ink2);padding-top:3px}
+.mo{display:none;padding:0 0 18px 32px;color:var(--ink2);font-size:14px}
+.it.open .mo{display:block}
 .acts{display:flex;gap:8px;margin-top:12px}
-.btn{font:12px 'JetBrains Mono';border:1px solid var(--hair2);border-radius:3px;padding:5px 10px;text-decoration:none;color:var(--ink)}
-.btn:hover{border-color:var(--ink2)}
-.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.player{margin-top:14px;aspect-ratio:16/9;max-width:760px;background:#000}
+.btn{font:600 13px Chivo;border:1.5px solid var(--ink);padding:6px 12px;text-decoration:none;color:var(--ink)}
+.btn.k{background:var(--ink);color:var(--plate)}
+.btn:hover{outline:2px solid var(--ink)}
+.player{margin-top:12px;aspect-ratio:16/9;background:#000}
 .player iframe{width:100%;height:100%;border:0}
-.quiz{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--hair);padding:16px 18px;margin-top:8px;background:var(--panel)}
-.quiz p{font-size:13px;color:var(--mute)}
-/* rodapé */
-footer{grid-column:1/3;display:flex;gap:20px;align-items:center;padding:0 14px;border-top:1px solid var(--hair);background:var(--panel);font:11px 'JetBrains Mono';color:var(--mute)}
-footer .r{margin-left:auto;display:flex;gap:14px}
+.qz{border:1.5px solid var(--ink);padding:16px;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.qz p{font-size:13px;color:var(--ink2)}
+:focus-visible{outline:3px solid var(--d0);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">trilha<b>/</b>ia</div>
-  <div class="crumb" id="crumb"></div>
-  <div class="tabs"><a href="#" class="on">trilhas</a><a href="index.html#glossario">glossário</a></div>
-  <div class="cmd">Buscar material, módulo ou termo… <kbd>Ctrl K</kbd></div>
-</header>
-<nav id="tree"></nav>
-<main id="main"></main>
-<footer><span id="fstat"></span><div class="r"><button id="theme">tema: escuro</button><span>protótipo visual · branch redesign-prototipo</span></div></footer>
+<svg id="cv"><defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fbfcfd"/><line x1="0" y1="0" x2="0" y2="7" stroke="#c2ccd5" stroke-width="2"/></pattern>
+<marker id="ar" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#18202b"/></marker></defs><g id="g"></g></svg>
+<div class="top"><h1>Trilha de IA</h1><a href="index.html#glossario">Glossário</a></div>
+<div class="stamp" id="stamp"></div>
+<aside class="dr" id="dr"></aside>
 <script>
 {
 const ESTUDADOS=[
@@ -429,66 +409,87 @@ abertas:[
 ['Explique prompt injection para um colega, com um exemplo.',''],
 ['Que tipo de comando você nunca aprovaria sem ler antes?','']]}
 };
-const DOM={blue:'Núcleo',yel:'Avançado',grn:'Além do Claude',gray:'Extras'};
+/* Pré-requisitos: de onde cada módulo depende. A coluna de cada nó sai daqui, sozinha. */
+const DEPS={fund:[],claude:['fund'],prompt:['fund'],agentes:['prompt'],cc:['claude','agentes'],build:['cc'],dados:['cc'],
+skills:['cc'],mcp:['cc'],orq:['skills','mcp','agentes'],claw:['orq'],outros:['agentes'],auto:['outros','mcp'],seg:['auto','claw'],pt:['fund'],canais:['fund']};
+const COLS=['base','uso','conceito','ferramenta','construção','escala','sistemas','fronteira'];
+const DC={blue:'var(--d0)',yel:'var(--d1)',grn:'var(--d2)',gray:'var(--d3)'};
+const DN={blue:'Núcleo',yel:'Avançado',grn:'Além do Claude',gray:'Extras'};
 const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+const dom=id=>GROUPS.find(g=>g[1].includes(id))[0];
 const done=new Set(ESTUDADOS);
-// ponytail: alguns ids de exemplo marcados só para o protótipo mostrar progresso
-['f-karpathy-intro','f-software3','f-ai-fluency','f-claude101','u-proj-off','pr-101','f-prompt','a-effective','c-boris'].forEach(i=>done.add(i));
-const all=T.flatMap(t=>t.items);
-const cnt=t=>t.items.filter(i=>done.has(i[0])).length;
+// ponytail: ids marcados só para o protótipo mostrar progresso
+['f-karpathy-intro','f-software3','f-karpathy-deep','f-3b1b','f-ai-fluency','f-claude101','u-proj-off','u-proj-2027','pr-101','f-prompt','a-effective','c-boris','x'].forEach(i=>done.add(i));
+const cnt=id=>byId[id].items.filter(i=>done.has(i[0])).length;
+const state=id=>{const c=cnt(id),n=byId[id].items.length;return c==n?'done':DEPS[id].some(d=>!cnt(d))?'locked':c?'going':'open'};
+const SN={done:'concluído',going:'em andamento',open:'disponível',locked:'bloqueado'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
 
-$('#tree').innerHTML=GROUPS.map(([g,ids])=>{
-  const it=ids.flatMap(i=>byId[i].items),d=it.filter(i=>done.has(i[0])).length;
-  return `<div class="dom"><p><span>${DOM[g]}</span><span>${d}/${it.length}</span></p>`+
-  ids.map(id=>{const t=byId[id],c=cnt(t);return `<button class="node" data-id="${id}"><span class="c">${ST[id][1]}</span><span>${esc(NAMES[id])}</span><span class="r${c==t.items.length?' full':''}">${c}/${t.items.length}</span></button>`}).join('')+'</div>';
-}).join('');
-$('#fstat').textContent=`${done.size}/${all.length} materiais · ${T.length} módulos · ${Object.keys(QUIZ).length} avaliações`;
+// camadas pelo caminho mais longo
+const L={};const lay=id=>L[id]??=(DEPS[id].length?1+Math.max(...DEPS[id].map(lay)):0);
+Object.keys(DEPS).forEach(lay);
+const W=204,H=80,CX=262,RY=106,pos={};
+const order=Object.keys(GROUPS.flatMap(g=>g[1]).reduce((o,k)=>(o[k]=1,o),{}));
+const cols=[];order.forEach(id=>(cols[L[id]]??=[]).push(id));
+cols.forEach((ids,c)=>ids.forEach((id,r)=>pos[id]=[c*CX,(r-(ids.length-1)/2)*RY]));
 
-function overview(){
-  $('#crumb').innerHTML='~/<span>visão geral</span>';
-  const vids=all.filter(i=>/V[ií]deo|Playlist/.test(i[2])).length;
-  $('#main').innerHTML=`<div class="wrap">
-  <p class="eyebrow">// mapa de estudos · computação, IA, agentes</p>
-  <h1>O que você já cobriu, e o que vem depois.</h1>
-  <p class="lead">Cada linha é um módulo; cada quadrado, um material. Os módulos se agrupam por domínio na árvore à esquerda, que cresce sem precisar redesenhar nada.</p>
-  <div class="stats"><div><b>${done.size}<small style="color:var(--mute)">/${all.length}</small></b><span>materiais estudados</span></div><div><b>${T.length}</b><span>módulos</span></div><div><b>${vids}</b><span>vídeos no player</span></div><div><b>${Object.keys(AVALIACOES).length}/${Object.keys(QUIZ).length}</b><span>avaliações feitas</span></div></div>
-  ${GROUPS.map(([g,ids])=>`<h2><span>${DOM[g]}</span></h2><div class="matrix">`+ids.map(id=>{const t=byId[id],c=cnt(t);
-    return `<div class="mrow" data-id="${id}"><span class="c">${ST[id][1]}</span><span class="n">${esc(NAMES[id])}</span><span class="cells">${t.items.map(i=>`<i class="${done.has(i[0])?'ok':''}" title="${esc(i[1])}"></i>`).join('')}${QUIZ[id]?'<i class="q" title="avaliação"></i>':''}</span><span class="p">${Math.round(100*c/t.items.length)}%</span></div>`}).join('')+'</div>').join('')}
-  <div class="legend"><span><i style="background:var(--ok);border-color:var(--ok)"></i>estudado</span><span><i></i>pendente</span><span><i style="border-style:dashed"></i>avaliação</span></div>
-  </div>`;
-}
+let s='';
+cols.forEach((_,c)=>s+=`<text class="col" x="${c*CX}" y="${-Math.max(...cols.map(x=>x.length))*RY/2-30}">${String(c).padStart(2,'0')} ${COLS[c]||''}</text>`);
+for(const id in DEPS)for(const d of DEPS[id]){const [x1,y1]=pos[d],[x2,y2]=pos[id],a=x1+W,m=x2-40;
+  s+=`<path class="e" data-a="${d}" data-b="${id}" d="M${a} ${y1+H/2}H${m-12}${y1==y2?'':`Q${m} ${y1+H/2} ${m} ${y1+H/2+(y2>y1?12:-12)}V${y2+H/2+(y2>y1?-12:12)}Q${m} ${y2+H/2} ${m+12} ${y2+H/2}`}H${x2-2}" marker-end="url(#ar)"/>`;}
+for(const id of order){const [x,y]=pos[id],t=byId[id],n=t.items.length,c=cnt(id),st=state(id),col=DC[dom(id)],sw=(W-28)/n;
+  s+=`<g class="n ${st}" data-id="${id}" tabindex="0" transform="translate(${x} ${y})"><rect class="pl" width="${W}" height="${H}" ${st=='done'?`style="fill:${col}"`:''}/>
+  <rect width="6" height="${H}" style="fill:${col}"/>
+  <text class="cd" x="18" y="20">${ST[id][1]}</text><text class="st" x="${W-12}" y="20">${SN[st]}</text>
+  <text class="nm" x="18" y="43">${esc(NAMES[id])}</text>
+  ${st=='done'?'':t.items.map((it,k)=>`<rect x="${18+k*sw}" y="55" width="${sw-3}" height="7" style="fill:${done.has(it[0])?col:'none'};stroke:${st=='locked'?'var(--grid2)':col};stroke-width:1.2"/>`).join('')}</g>`;}
+$('#g').innerHTML=s;
+
+// pan e zoom
+let tx=40,ty=innerHeight*.5,k=Math.min(1,(innerWidth-60)/(cols.length*CX));
+const ap=()=>$('#g').setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);ap();
+let dg=null;
+$('#cv').onpointerdown=e=>{if(e.target.closest('.n'))return;dg=[e.clientX-tx,e.clientY-ty];$('#cv').classList.add('drag')};
+onpointermove=e=>{if(dg){tx=e.clientX-dg[0];ty=e.clientY-dg[1];ap()}};
+onpointerup=()=>{dg=null;$('#cv').classList.remove('drag')};
+$('#cv').onwheel=e=>{e.preventDefault();const f=e.deltaY<0?1.1:1/1.1;tx=e.clientX-(e.clientX-tx)*f;ty=e.clientY-(e.clientY-ty)*f;k*=f;ap()};
+
+// passar o mouse acende a cadeia de pré-requisitos
+const anc=(id,S=new Set())=>(S.add(id),DEPS[id].forEach(d=>anc(d,S)),S);
+const hot=id=>{const S=id&&anc(id);$('#g').classList.toggle('dim',!!id);
+  document.querySelectorAll('.n').forEach(n=>n.classList.toggle('hot',!!S&&S.has(n.dataset.id)));
+  document.querySelectorAll('.e').forEach(p=>p.classList.toggle('hot',!!S&&S.has(p.dataset.a)&&S.has(p.dataset.b)))};
+$('#g').addEventListener('pointerover',e=>{const n=e.target.closest('.n');hot(n&&n.dataset.id)});
+$('#g').addEventListener('pointerleave',()=>hot(null));
+
+const all=T.flatMap(t=>t.items),dn=all.filter(i=>done.has(i[0])).length;
+$('#stamp').innerHTML=`<div class="big"><small>legenda</small><div class="lg">${Object.keys(DN).map(d=>`<span><i style="background:${DC[d]}"></i>${DN[d]}</span>`).join('')}</div></div>
+<div><small>materiais</small><b>${dn} de ${all.length}</b></div><div><small>módulos concluídos</small><b>${order.filter(i=>state(i)=='done').length} de ${order.length}</b></div>
+<div><small>disponíveis agora</small><b>${order.filter(i=>['open','going'].includes(state(i))).length}</b></div><div><small>arraste para mover, role para zoom</small><b>folha 1/1</b></div>`;
 
 function ytId(u){const m=u.match(/[?&]v=([\w-]+)/),l=u.match(/[?&]list=([\w-]+)/);return m?'https://www.youtube-nocookie.com/embed/'+m[1]:l?'https://www.youtube-nocookie.com/embed/videoseries?list='+l[1]:null}
-
-function module(id){
-  const t=byId[id],c=cnt(t),g=GROUPS.find(x=>x[1].includes(id))[0];
-  $('#crumb').innerHTML=`~/${DOM[g].toLowerCase()}/<span>${esc(NAMES[id].toLowerCase())}</span>`;
-  const q=QUIZ[id];
-  $('#main').innerHTML=`<div class="wrap">
-  <p class="eyebrow">${ST[id][1]} · ${DOM[g]}</p>
-  <h1>${esc(t.name)}</h1>
-  <p class="lead">${esc(t.intro)}</p>
-  <div class="meta"><span>${c}/${t.items.length} estudados</span><span>${t.items.length} materiais</span><span>${q?'avaliação disponível':'sem avaliação'}</span></div>
-  <div class="bar"><i style="width:${100*c/t.items.length}%"></i></div>
-  ${t.tips?`<h2>Notas</h2><ol class="notes">${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
-  <h2><span>Materiais</span><span>${t.items.length}</span></h2>
-  <div class="list">${t.items.map(i=>`<div class="item" data-u="${esc(i[6])}"><button class="row"><span class="chk ${done.has(i[0])?'ok':''}"></span><span class="tag">${esc(i[2])}</span><span class="ttl">${esc(i[1])}</span><span class="au">${esc(i[3])}</span><span class="du">${esc(i[4])}</span><span class="lg">${esc(i[5])}</span></button>
-    <div class="body"><p>${esc(i[7])}</p><div class="acts">${ytId(i[6])?'<button class="btn pri play">▶ assistir aqui</button>':''}<a class="btn" href="${esc(i[6])}" target="_blank" rel="noopener">abrir ↗</a><button class="btn">perguntar à IA</button></div></div></div>`).join('')}</div>
-  ${q?`<h2>Avaliação</h2><div class="quiz"><div><b>${q.mc.length} questões + ${q.abertas.length} abertas</b><p>${AVALIACOES[id]?'feita: '+AVALIACOES[id].join(' em '):'ainda não feita'}</p></div><a class="btn pri" href="index.html#${id}">começar</a></div>`:''}
-  </div>`;
+function open(id){
+  document.querySelectorAll('.n').forEach(n=>n.classList.toggle('sel',n.dataset.id==id));
+  if(!id){$('#dr').classList.remove('on');return}
+  const t=byId[id],col=DC[dom(id)],q=QUIZ[id];
+  $('#dr').innerHTML=`<button class="x" data-close>fechar ✕</button><p class="cd">${ST[id][1]} / ${DN[dom(id)]} / ${SN[state(id)]}</p><h2>${esc(t.name)}</h2><p class="in">${esc(t.intro)}</p>
+  ${DEPS[id].length?`<p class="req">Depende de ${DEPS[id].map(d=>`<button data-go="${d}">${esc(NAMES[d])}</button>`).join(', ')}</p>`:''}
+  <div class="ticks">${t.items.map(i=>`<i style="${done.has(i[0])?'background:'+col:''}"></i>`).join('')}</div>
+  ${t.items.map(i=>`<div class="it" data-u="${esc(i[6])}"><button><span class="ck" style="${done.has(i[0])?'background:'+col+';border-color:'+col:''}"></span><span><span class="t">${esc(i[1])}</span><br><span class="a">${esc(i[2])}, ${esc(i[3])}</span></span><span class="du">${esc(i[4])}</span></button>
+  <div class="mo"><p>${esc(i[7])}</p><div class="acts">${ytId(i[6])?'<button class="btn k play">Assistir aqui</button>':''}<a class="btn" href="${esc(i[6])}" target="_blank" rel="noopener">Abrir</a><button class="btn">Perguntar à IA</button></div></div></div>`).join('')}
+  ${q?`<div class="qz"><div><b>Avaliação</b><p>${q.mc.length} de múltipla escolha, ${q.abertas.length} abertas</p></div><a class="btn k" href="index.html#${id}">Fazer a avaliação</a></div>`:''}`;
+  $('#dr').classList.add('on');$('#dr').scrollTop=0;
 }
-
-function go(){const id=location.hash.slice(1);document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.id==id));byId[id]?module(id):overview();$('#main').scrollTop=0}
+const go=()=>open(byId[location.hash.slice(1)]?location.hash.slice(1):null);
 addEventListener('hashchange',go);go();
-
 document.addEventListener('click',e=>{
-  const n=e.target.closest('.node,.mrow');if(n){location.hash=n.dataset.id;return}
-  const r=e.target.closest('.row');if(r){r.parentNode.classList.toggle('open');return}
-  const p=e.target.closest('.play');if(p){const it=p.closest('.item');if(!it.querySelector('.player'))it.querySelector('.body').insertAdjacentHTML('beforeend',`<div class="player"><iframe src="${ytId(it.dataset.u)}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe></div>`)}
+  const n=e.target.closest('.n,[data-go]');if(n){location.hash=n.dataset.id||n.dataset.go;return}
+  if(e.target.closest('[data-close]')){history.pushState('',null,location.pathname);open(null);return}
+  const p=e.target.closest('.play');if(p){const d=p.closest('.it');if(!d.querySelector('.player'))d.querySelector('.mo').insertAdjacentHTML('beforeend',`<div class="player"><iframe src="${ytId(d.dataset.u)}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe></div>`);return}
+  const b=e.target.closest('.it>button');if(b)b.parentNode.classList.toggle('open');
 });
-$('#theme').onclick=()=>{const d=document.documentElement,x=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=x;$('#theme').textContent='tema: '+(x=='dark'?'escuro':'claro')};
+addEventListener('keydown',e=>{if(e.key=='Escape'){history.pushState('',null,location.pathname);open(null)}const n=e.target.closest&&e.target.closest('.n');if(n&&e.key=='Enter')location.hash=n.dataset.id});
 }
 </script>
 </body>
