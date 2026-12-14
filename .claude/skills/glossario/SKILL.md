@@ -67,5 +67,7 @@ longo. Explique siglas na primeira vez.
 - Edite só `glossario.json` (mantenha o JSON válido; a ordem não importa, o site
   ordena).
 - Confira que todo id em `relacionados` e `materiais` existe.
-- Commit: `Glossário: <termo>`. Responda com uma linha e o link
+- No chat do projeto: commit `Glossário: <termo>` e responda com uma linha e o link
   `https://viniciusvasconceloss.github.io/trilha-ia/#glossario/<id>`.
+- Na GitHub Action (`.github/workflows/glossario.yml`): só edite o arquivo. O workflow
+  valida o JSON, faz o commit e fecha a issue com o link.
