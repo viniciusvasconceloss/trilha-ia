@@ -56,8 +56,8 @@ html{scroll-padding-top:24px}
 </style>
 <nav class="tabs" aria-label="Seções do site"><div class="wrap"><div class="tl" role="tablist">
   <button role="tab" id="tab-mapa" data-tab="mapa" aria-controls="pg-mapa" aria-selected="true"><i></i>Mapa</button>
-  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i>Trilhas e materiais</button></div>
-  <button type="button" class="aibtn" id="ai-open" aria-controls="ai" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" fill="currentColor"/></svg>Perguntar à IA</button>
+  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i><span>Trilhas<span class="tx"> e materiais</span></span></button></div>
+  <button type="button" class="aibtn" id="ai-open" aria-controls="ai" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" fill="currentColor"/></svg><span class="tx">Perguntar à IA</span></button>
 </div></nav>
 
 <div id="pg-mapa" role="tabpanel" aria-labelledby="tab-mapa">
@@ -906,6 +906,7 @@ if(byId[h0]||h0==='trilhas')showTab('trilhas');
 <style>
 .tabs .aibtn{margin-left:auto;height:38px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;color:var(--ink);font-size:15px;margin-bottom:0}
 .tabs .aibtn:hover{border-color:var(--ink)}
+@media(max-width:560px){.tabs .tl{min-width:0;overflow-x:auto;scrollbar-width:none}.tabs .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tabs .aibtn{width:40px;padding:0;justify-content:center}}
 .tabs .aibtn[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .mt .ask{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--blue);padding:2px 0}
 .mt .ask:hover{text-decoration:underline}
