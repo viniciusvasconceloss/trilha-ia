@@ -50,13 +50,17 @@ html{scroll-padding-top:24px}
 .tabs button{border:0;background:none;cursor:pointer;height:48px;padding:0 16px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
-.tabs button i{width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor}
+.tabs button i{flex:none;width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor}
+.tabs button{flex:none;white-space:nowrap}
+.tabs .wrap{overflow-x:auto;scrollbar-width:none}
+@media(max-width:560px){.tabs button{padding:0 10px;font-size:15px}}
 .tabs button[aria-selected=true] i{border-color:var(--blue)}
 [hidden]{display:none!important}
 </style>
 <nav class="tabs" aria-label="Seções do site"><div class="wrap"><div class="tl" role="tablist">
   <button role="tab" id="tab-mapa" data-tab="mapa" aria-controls="pg-mapa" aria-selected="true"><i></i>Mapa</button>
-  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i><span>Trilhas<span class="tx"> e materiais</span></span></button></div>
+  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i><span>Trilhas<span class="tx"> e materiais</span></span></button>
+  <button role="tab" id="tab-glossario" data-tab="glossario" aria-controls="pg-glossario" aria-selected="false"><i></i>Glossário</button></div>
   <button type="button" class="aibtn" id="ai-open" aria-controls="ai" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" fill="currentColor"/></svg><span class="tx">Perguntar à IA</span></button>
 </div></nav>
 
@@ -310,12 +314,112 @@ body.theater .it.open .player .fr{border-radius:8px}
           <button data-f="done" aria-pressed="false">Estudados</button>
         </div>
         <input class="q" id="q" type="search" placeholder="Buscar em todas as trilhas" aria-label="Buscar em todas as trilhas">
+        <button class="gopen" type="button" data-drawer="" aria-controls="gdrawer"><span class="gaa">Aa</span>Glossário ao lado</button>
       </div>
       <div id="panel"></div>
     </div>
   </div>
 </section>
 </div>
+
+<style>
+/* glossário: aba própria e gaveta lateral */
+.gopen{height:46px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.gopen:hover{border-color:var(--ink)}
+.gaa{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);font-size:11px;font-weight:800;line-height:1}
+.glist{list-style:none;margin:0;padding:0;position:relative}
+.rail .glist::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--hair)}
+.glist .lt{font-size:12.5px;font-weight:800;color:var(--mute);padding:10px 0 2px 36px;letter-spacing:.06em}
+.glist .lt:first-child{padding-top:0}
+.gintro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.gintro .badge{background:var(--ink);grid-row:span 2}
+.gintro h2{font-size:clamp(28px,3.4vw,38px)}
+.gintro p{margin:6px 0 0;color:#3b404b;max-width:64ch}
+.gbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 8px}
+.gbar .q{max-width:440px;flex-basis:300px}
+.gcards{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gcards button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:16px 18px 16px;border:1.5px solid var(--hair);border-radius:14px;cursor:pointer;border-top:5px solid var(--lc);background:#fff}
+.gcards button:hover{border-color:var(--ink);border-top-color:var(--lc)}
+.gcards button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.gcards b{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.gcards em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin:2px 0 8px}
+.gcards span{display:block;font-size:14.5px;line-height:1.45;color:#3b404b}
+.gask{margin:18px 0 0;border:2px dashed #c9cdd5;border-radius:14px;padding:20px 22px;max-width:640px}
+.gask h3{font-size:19px;margin:0 0 6px}
+.gask p{margin:0 0 14px;color:#3b404b;font-size:15.5px}
+.gask small{display:block;margin-top:10px;color:var(--mute);font-size:13.5px}
+.gbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15.5px;border:0;cursor:pointer}
+.gbtn:hover{background:#000}
+.gbtn svg{opacity:.8}
+.gback{all:unset;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--blue);margin:0 0 14px;display:inline-block}
+.gback:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ge .th .ln{display:flex;flex-wrap:wrap;gap:4px 12px}
+.ge .th h2 small{font-size:16px;font-weight:600;color:var(--mute);letter-spacing:0;margin-left:10px}
+.ge .curta{font-size:18.5px;line-height:1.5;color:var(--ink);max-width:62ch}
+.gsec{margin:24px 0 0;max-width:72ch}
+.gsec h3{font-size:15px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.gsec h3 i{width:12px;height:12px;border-radius:50%;border:3px solid var(--lc);background:#fff}
+.gsec p{margin:0 0 10px;font-size:16px;line-height:1.6;color:#2f343e}
+.gsec .tips{margin:0}
+.gsec .tips p{margin:0;font-size:16px;color:#2f343e}
+.gmat{list-style:none;margin:0;padding:0}
+.gmat li{border-bottom:1px solid var(--hair)}
+.gmat button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;cursor:pointer}
+.gmat button:hover b{text-decoration:underline}
+.gmat button:focus-visible{outline:3px solid var(--focus)}
+.gmat .dot{width:20px;height:20px;border-width:3.5px}
+.gmat .done .dot{background:var(--lc)}
+.gmat b{flex:1;font-size:15.5px;font-weight:700;line-height:1.3}
+.gmat small{font-size:13px;color:var(--mute);text-align:right}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchips button{height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--hair);background:#fff;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.gchips button:hover{border-color:var(--ink)}
+.gchips i{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+.gsrc{margin:0;padding-left:20px}
+.gsrc li{margin:0 0 6px;font-size:15.5px}
+.gsrc a{font-weight:700;text-underline-offset:3px}
+.gsrc span{color:var(--mute);font-size:14px}
+.gmeta{margin:28px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 18px}
+.gmeta b{color:var(--ink);font-weight:700}
+.gmeta .pend{color:var(--yeltx);font-weight:700}
+/* termo destacado dentro das trilhas */
+.gterm{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
+.gterm:hover{background:var(--soft);border-radius:3px}
+.gterm:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
+/* gaveta */
+#gdrawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(440px,100vw);background:#fff;border-left:1px solid var(--hair);box-shadow:-12px 0 32px rgba(20,25,40,.12);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column}
+#gdrawer.open{transform:none;visibility:visible;transition:transform .25s}
+#gdrawer header{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--hair)}
+#gdrawer header h2{font-size:18px;flex:1;display:flex;align-items:center;gap:10px}
+#gdrawer .x{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--hair);background:#fff;cursor:pointer;font-size:20px;line-height:1}
+#gdrawer .x:hover{border-color:var(--ink)}
+#gdrawer .gq2{margin:12px 20px 0;height:44px;border:1.5px solid var(--hair);border-radius:10px;padding:0 14px;font-size:15.5px}
+#gdrawer .gq2:focus{border-color:var(--blue);outline:none}
+#gdbody{flex:1;overflow:auto;padding:4px 20px 28px}
+#gdbody .th{grid-template-columns:auto minmax(0,1fr);padding-bottom:16px}
+#gdbody .badge{width:44px;height:44px;font-size:16px;border-radius:12px}
+#gdbody .th h2{font-size:26px}
+#gdbody .curta{font-size:16.5px}
+#gdbody .gsec{margin-top:18px}
+#gdbody .gsec p,#gdbody .gsec .tips p{font-size:15px}
+#gdbody .gcards{grid-template-columns:minmax(0,1fr);gap:10px}
+#gdbody .gcards button{padding:12px 14px}
+#gdbody .gcards b{font-size:17px}
+@media(max-width:900px){.gopen{height:40px}}
+</style>
+<div id="pg-glossario" role="tabpanel" aria-labelledby="tab-glossario" hidden>
+<section class="course">
+  <div class="wrap">
+    <aside class="rail" aria-label="Termos do glossário"><h2 id="gcount">Termos</h2><ol class="glist" id="grail"></ol></aside>
+    <div id="gpanel"><p class="empty">Carregando o glossário…</p></div>
+  </div>
+</section>
+</div>
+<aside id="gdrawer" aria-label="Glossário" aria-hidden="true" inert>
+  <header><h2><span class="gaa">Aa</span>Glossário</h2><button class="x" type="button" data-gclose aria-label="Fechar glossário">×</button></header>
+  <input class="gq2" id="gq2" type="search" placeholder="Buscar um termo" aria-label="Buscar um termo no glossário">
+  <div id="gdbody"></div>
+</aside>
 
 <script>
 {
@@ -728,6 +832,7 @@ function panel(){
     ${rs.length?`<ul class="items">${rs.map(row).join('')}</ul>`:`<p class="empty">${filt==='done'?'Você ainda não marcou nada nesta trilha.':'Tudo desta trilha já foi estudado.'}</p>`}
     ${QUIZ[cur]?`<section class="av" id="av" style="--lc:${l.c};--lt:${l.t}" aria-label="Avaliação da estação">${avHTML()}</section>`:''}
     <div class="next">${prev?`<button data-go="${prev}"><small>Estação anterior</small><b>${NAMES[prev]}</b></button>`:''}${next?`<button class="fw" data-go="${next}"><small>Próxima estação</small><b>${NAMES[next]}</b></button>`:''}</div>`;
+  linkTerms(P);
 }
 function counts(){
 
@@ -750,9 +855,10 @@ let tab='mapa';
 function showTab(t){
   tab=t;
   document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('pg-mapa').hidden=t!=='mapa';$('pg-trilhas').hidden=t!=='trilhas';
-  const h=t==='trilhas'?'#'+cur:location.pathname+location.search;
-  if(location.hash!==(t==='trilhas'?'#'+cur:''))history.replaceState(null,'',h);
+  $('pg-mapa').hidden=t!=='mapa';$('pg-trilhas').hidden=t!=='trilhas';$('pg-glossario').hidden=t!=='glossario';
+  if(t==='glossario'){closeDrawer();gRender()}
+  const want=t==='trilhas'?'#'+cur:t==='glossario'?'#glossario'+(gcur?'/'+gcur:''):'';
+  if(location.hash!==want)history.replaceState(null,'',want||location.pathname+location.search);
 }
 function select(id,scroll){
   if(!byId[id])return;
@@ -771,7 +877,7 @@ function select(id,scroll){
 const AV={};
 const avS=()=>AV[cur]||(AV[cur]={mode:'start',i:0,picks:[],ord:[],ans:[]});
 const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmtDate=s=>s.split('-').reverse().join('/');
+const fmtDate=d=>d?d.split('-').reverse().join('/'):'';
 function avLine(s,qz){
   return `<div class="av-line" aria-hidden="true">${qz.mc.map((m,k)=>{const p=s.picks[k];return`<i class="${p==null?(k===s.i&&s.mode==='mc'?'cur':''):(p===m[2]?'ok':'no')}"></i>`}).join('')}</div>`;
 }
@@ -837,7 +943,7 @@ document.addEventListener('click',e=>{
 });
 $('map').addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(s.dataset.t,true)}});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();panel()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h])select(h,true);else if(h==='trilhas')showTab('trilhas')});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h])select(h,true);else if(h==='trilhas')showTab('trilhas');else if(h.startsWith('glossario'))gOpen(decodeURIComponent(h.split('/')[1]||''))});
 
 /* player: um aberto por vez, iframe criado só no clique */
 const byItem=Object.fromEntries(all.map(r=>[r.id,r]));
@@ -896,10 +1002,154 @@ $('panel').addEventListener('input',e=>{
   avS().ans[+k]=e.target.value;
   const p=avPrompt();$('av-pre').textContent=p;$('av-claude').href=claudeURL(p);
 });
-window.TRILHA={get cur(){return cur},byItem,byId,NAMES,LINES,ST};
+window.TRILHA={get cur(){return cur},byItem,byId,NAMES,LINES,ST,closeDrawer};
+/* ===== GLOSSÁRIO (protótipo) =====
+   Os verbetes ficam em glossario.json. Cada um é pesquisado e escrito por um Claude
+   seguindo .claude/skills/glossario/SKILL.md. Nunca mude o id de um verbete. */
+const REPO='viniciusvasconceloss/trilha-ia';
+let GL=null,GLby={},gcur='',gq='',dcur='',gErr=0;
+const gLine=e=>LINES[(ST[e.estacao]||ST.fund)[0]];
+const gNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+async function gLoad(){
+  try{const r=await fetch('glossario.json',{cache:'no-cache'});if(!r.ok)throw r.status;GL=(await r.json()).verbetes.slice().sort((a,b)=>a.termo.localeCompare(b.termo,'pt'))}
+  catch(err){GL=[];gErr=1;console.warn('glossário: não carregou glossario.json',err)}
+  GLby=Object.fromEntries(GL.map(e=>[e.id,e]));
+  gRail();
+  if(tab==='glossario')gRender();
+  linkTerms($('panel'));
+  if($('gdrawer').classList.contains('open'))gDrawerRender();
+}
+function gRail(){
+  $('gcount').textContent=GL.length+' termos';
+  let h='',L='';
+  for(const e of GL){
+    const l=gNorm(e.termo)[0].toUpperCase();
+    if(l!==L){L=l;h+=`<li class="lt" aria-hidden="true">${esc(l)}</li>`}
+    h+=`<li><button type="button" data-term="${esc(e.id)}" style="--lc:${gLine(e).c}"><span class="dot"></span><span class="rn">${esc(e.termo)}</span></button></li>`;
+  }
+  $('grail').innerHTML=h;
+}
+function gFind(q){
+  const n=gNorm(q);
+  return GL.map(e=>{
+    const names=[e.termo,e.en,...(e.busca||[])].map(gNorm);
+    const s=names.includes(n)?3:names.some(x=>x.startsWith(n))?2:names.some(x=>x.includes(n))?1:gNorm(e.curta+' '+e.explica.join(' ')).includes(n)?.5:0;
+    return[s,e]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+}
+function issueURL(q){
+  return`https://github.com/${REPO}/issues/new?`+new URLSearchParams({title:'Glossário: '+q,labels:'glossario',
+    body:`Termo: ${q}\n\nContexto (opcional): onde você viu o termo e o que quer entender.\n\n<!-- pedido feito pelo glossário do site -->`});
+}
+const gCard=e=>`<li><button type="button" data-term="${esc(e.id)}" style="--lc:${gLine(e).c}"><b>${esc(e.termo)}</b>${e.en&&gNorm(e.en)!==gNorm(e.termo)?`<em>${esc(e.en)}</em>`:'<em>&nbsp;</em>'}<span>${esc(e.curta)}</span></button></li>`;
+function gResults(q){
+  if(gErr)return'<p class="empty">Não consegui carregar o arquivo glossario.json.</p>';
+  const hits=q?gFind(q):GL,n=gNorm(q);
+  let h=hits.length?`<ul class="gcards">${hits.map(gCard).join('')}</ul>`:'';
+  if(q&&!hits.some(e=>[e.termo,e.en,...(e.busca||[])].map(gNorm).includes(n)))
+    h+=`<div class="gask"><h3>${hits.length?'Não é nenhum destes?':`“${esc(q)}” ainda não está no glossário`}</h3>
+      <p>Peça ao Claude: ele pesquisa “${esc(q)}” em fontes confiáveis, escreve o verbete no formato deste glossário (definição, analogia, exemplo e fontes) e ele aparece aqui.</p>
+      <a class="gbtn" href="${esc(issueURL(q))}" target="_blank" rel="noopener">Pedir “${esc(q)}” ao Claude ${OUT}</a>
+      <small>Protótipo: o botão abre um pedido pronto no GitHub. Com a automação ligada, o verbete chega aqui sozinho em poucos minutos.</small></div>`;
+  return h;
+}
+function gEntry(e,compact){
+  const l=gLine(e),st=NAMES[e.estacao];
+  const mats=(e.materiais||[]).map(id=>byItem[id]).filter(Boolean);
+  const rel=(e.relacionados||[]).map(id=>GLby[id]).filter(Boolean);
+  const sec=(t,body)=>`<section class="gsec" style="--lc:${l.c}"><h3><i></i>${t}</h3>${body}</section>`;
+  return`<article class="ge">
+  <div class="th" style="--lc:${l.c};--lt:${l.t}"><div class="badge${l.dk?' dk':''}">${esc(e.termo.slice(0,2))}</div>
+    <div class="ln"><span>Termo do glossário</span>${st?`<span>Estação ${esc(st)}</span>`:''}</div>
+    <h2>${esc(e.termo)}${e.en&&gNorm(e.en)!==gNorm(e.termo)?`<small>${esc(e.en)}</small>`:''}</h2>
+    <p class="curta">${esc(e.curta)}</p></div>
+  ${sec('Explicando',e.explica.map(p=>`<p>${esc(p)}</p>`).join(''))}
+  <section class="gsec"><div class="tips" style="--lc:${l.c}"><h3>Pense assim</h3><p>${esc(e.analogia)}</p></div></section>
+  ${sec('Na prática',`<p>${esc(e.exemplo)}</p>`)}
+  ${e.naoConfundir?sec('Não confundir com',`<p>${esc(e.naoConfundir)}</p>`):''}
+  ${mats.length?sec('Onde estudar na trilha',`<ul class="gmat">${mats.map(r=>`<li class="${done[r.id]?'done':''}" style="--lc:${lc(r.t).c}"><button type="button" data-go="${r.t}" data-mat="${esc(r.id)}"><span class="dot"></span><b>${esc(r.title)}</b><small>${esc(r.kind)}<br>${NAMES[r.t]}</small></button></li>`).join('')}</ul>`):''}
+  ${rel.length?sec('Termos relacionados',`<div class="gchips">${rel.map(r=>`<button type="button" data-term="${esc(r.id)}" style="--lc:${gLine(r).c}"><i></i>${esc(r.termo)}</button>`).join('')}</div>`):''}
+  ${sec('Fontes',`<ol class="gsrc">${e.fontes.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.t)}${OUT}</a> <span>${esc(f.by)}</span></li>`).join('')}</ol>`)}
+  <p class="gmeta"><span>Pesquisado e escrito por <b>${esc(e.por)}</b> em ${fmtDate(e.criado)}</span>${e.revisado?'<span><b>Revisado por você</b></span>':'<span class="pend">Ainda não revisado por você</span>'}</p>
+  ${compact?`<p><button class="gback" type="button" data-gfull="${esc(e.id)}">Abrir na aba Glossário →</button></p>`:''}
+  </article>`;
+}
+function gRender(){
+  const P=$('gpanel');
+  if(!GL){P.innerHTML='<p class="empty">Carregando o glossário…</p>';return}
+  if(gcur&&!GLby[gcur])gcur='';
+  document.querySelectorAll('#grail button').forEach(b=>b.classList.toggle('on',b.dataset.term===gcur));
+  P.innerHTML=gcur?`<button class="gback" type="button" data-term="">← Todos os termos</button>`+gEntry(GLby[gcur],false)
+    :`<div class="gintro"><div class="badge">Aa</div><h2>Glossário</h2><p>Os termos que aparecem nas trilhas, explicados em português por um Claude que pesquisa em fontes confiáveis. Busque um termo; se ele ainda não estiver aqui, peça ao Claude.</p></div>
+      <div class="gbar"><input class="q" id="gq" type="search" placeholder="Buscar ou pedir um termo, ex.: harness" aria-label="Buscar ou pedir um termo" value="${esc(gq)}"></div>
+      <div id="gres">${gResults(gq)}</div>`;
+}
+function gOpen(id){
+  gcur=id||'';
+  if(GL&&gcur&&!GLby[gcur])gcur='';
+  showTab('glossario');scrollTo(0,0);
+}
+$('gpanel').addEventListener('input',e=>{if(e.target.id==='gq'){gq=e.target.value.trim();$('gres').innerHTML=gResults(gq)}});
+$('gpanel').addEventListener('keydown',e=>{if(e.target.id==='gq'&&e.key==='Enter'&&gq){const h=gFind(gq);if(h.length===1)gOpen(h[0].id)}});
+
+/* termos do glossário destacados no texto das estações: abrem a gaveta lateral */
+function linkTerms(P){
+  if(!GL||!GL.length||!P)return;
+  const seen=new Set([...P.querySelectorAll('.gterm')].map(b=>b.dataset.term));
+  const pats=[];for(const e of GL)for(const w of[e.termo,...(e.busca||[])])pats.push([w.toLowerCase(),e.id]);
+  pats.sort((a,b)=>b[0].length-a[0].length);
+  const map=new Map(pats.map(([w,id])=>[w,id]));
+  const re=new RegExp('(?<![\\p{L}\\p{N}])('+pats.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  for(const root of P.querySelectorAll('.th>p, .tips li')){
+    const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];
+    while(tw.nextNode())nodes.push(tw.currentNode);
+    for(const node of nodes){
+      if(node.parentElement.closest('.gterm'))continue;
+      const hits=[];let m;re.lastIndex=0;
+      while((m=re.exec(node.data))){const id=map.get(m[1].toLowerCase());if(id&&!seen.has(id)){seen.add(id);hits.push([m.index,m[1],id])}}
+      for(const[i,w,id]of hits.reverse()){
+        const after=node.splitText(i);after.data=after.data.slice(w.length);
+        const b=document.createElement('button');b.type='button';b.className='gterm';b.dataset.term=id;b.textContent=w;b.title='Ver “'+GLby[id].termo+'” no glossário';
+        after.parentNode.insertBefore(b,after);
+      }
+    }
+  }
+}
+/* gaveta lateral: consultar o glossário sem sair da trilha */
+function openDrawer(id){
+  if($('ai')&&!$('ai').hidden)$('ai-close').click();
+  dcur=id||'';const d=$('gdrawer');
+  d.classList.add('open');d.removeAttribute('inert');d.setAttribute('aria-hidden','false');
+  gDrawerRender();
+  (dcur?d.querySelector('.x'):$('gq2')).focus({preventScroll:true});
+}
+function closeDrawer(){
+  const d=$('gdrawer');if(!d.classList.contains('open'))return;
+  d.classList.remove('open');d.setAttribute('inert','');d.setAttribute('aria-hidden','true');
+}
+function gDrawerRender(){
+  const B=$('gdbody');
+  if(!GL){B.innerHTML='<p class="empty">Carregando…</p>';return}
+  const e=GLby[dcur];
+  B.innerHTML=e?`<p><button class="gback" type="button" data-term="">← Todos os termos</button></p>`+gEntry(e,true):gResults($('gq2').value.trim());
+  B.scrollTop=0;
+}
+$('gq2').addEventListener('input',()=>{dcur='';gDrawerRender()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-term]');
+  if(t){if(t.closest('#gdrawer')||t.classList.contains('gterm'))openDrawer(t.dataset.term);else gOpen(t.dataset.term);return}
+  const f=e.target.closest('[data-gfull]');if(f){gOpen(f.dataset.gfull);return}
+  const mt=e.target.closest('[data-mat]');
+  if(mt)setTimeout(()=>{const li=document.querySelector(`.it[data-id="${CSS.escape(mt.dataset.mat)}"]`);if(li)li.scrollIntoView({block:'center'})});
+  if(e.target.closest('[data-drawer]')){openDrawer('');return}
+  if(e.target.closest('[data-gclose]'))closeDrawer();
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.body.classList.contains('theater')&&!document.body.classList.contains('lights'))closeDrawer()});
+
 const h0=location.hash.slice(1);
 select(byId[h0]?h0:'fund',false);
 if(byId[h0]||h0==='trilhas')showTab('trilhas');
+if(h0.startsWith('glossario'))gOpen(decodeURIComponent(h0.split('/')[1]||''));
+gLoad();
 }
 </script>
 <!-- Perguntar à IA: monta a pergunta com o contexto da estação e do material e abre no Claude.ai ou no ChatGPT (usa as assinaturas, sem chave). -->
@@ -993,6 +1243,7 @@ function showCtx(){
   $('ai-c').innerHTML=st?`Vai junto com a pergunta: <b>Estação ${esc(D.NAMES[st])}</b>${item?`, material <b>${esc(item.title)}</b>`:''}.`:'Pergunta geral, sem estação. Abra pela aba Trilhas ou por um material para mandar o contexto junto.';
 }
 function open(it){
+  D.closeDrawer&&D.closeDrawer();
   item=it||null;
   st=item?item.t:($('pg-trilhas').hidden?null:D.cur);
   $('ai').hidden=false;document.body.classList.add('ai-on');$('ai-open').setAttribute('aria-expanded','true');

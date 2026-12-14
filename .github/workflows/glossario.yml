@@ -1,0 +1,73 @@
+# Glossário: quando o dono do repositório abre uma issue "Glossário: <termo>" com a
+# etiqueta "glossario" (o botão "Pedir ao Claude" do site já faz isso), um Claude
+# pesquisa o termo seguindo .claude/skills/glossario/SKILL.md e edita só o glossario.json.
+# O commit e o push são feitos pelo próprio workflow, depois de validar o JSON.
+#
+# Para ligar: crie o secret CLAUDE_CODE_OAUTH_TOKEN (rode `claude setup-token` no seu
+# computador; usa a sua assinatura do Claude) em Settings > Secrets and variables > Actions.
+name: Glossário
+
+on:
+  issues:
+    types: [opened]
+
+concurrency:
+  group: glossario
+  cancel-in-progress: false
+
+jobs:
+  verbete:
+    if: contains(github.event.issue.labels.*.name, 'glossario') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Claude pesquisa e escreve o verbete
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            /glossario
+            Pedido vindo da issue #${{ github.event.issue.number }} do repositório.
+            Título da issue: ${{ github.event.issue.title }}
+            Texto da issue:
+            ${{ github.event.issue.body }}
+
+            Você está numa GitHub Action: edite só o glossario.json. Não faça commit nem push;
+            o workflow faz isso depois.
+          claude_args: |
+            --max-turns 40
+            --allowedTools "Read,Glob,Grep,Edit(glossario.json),WebSearch,WebFetch"
+
+      - name: Valida, faz o commit e avisa na issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -m json.tool glossario.json > /dev/null
+          if git diff --quiet -- glossario.json; then
+            gh issue comment "$ISSUE" --repo "$REPO" --body "Não houve mudança no glossário. Veja o log da Action para entender o motivo."
+            exit 0
+          fi
+          # id do verbete novo ou alterado, para o link na issue
+          ID=$(git show HEAD:glossario.json | python3 -c '
+          import json,sys
+          old={e["id"]:e for e in json.load(sys.stdin)["verbetes"]}
+          new=json.load(open("glossario.json"))["verbetes"]
+          print(next((e["id"] for e in new if old.get(e["id"])!=e),""))' | tr -cd 'a-z0-9-')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add glossario.json
+          git commit -m "Glossário: ${ID:-novo verbete} (issue #$ISSUE)"
+          git push
+          URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO#*/}/#glossario${ID:+/$ID}"
+          gh issue close "$ISSUE" --repo "$REPO" --comment "Verbete no ar em instantes: $URL"
