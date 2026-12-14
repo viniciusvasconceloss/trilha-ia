@@ -212,6 +212,18 @@ button.tt:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border
 .player .pa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
 .player .yt{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;background:#fff}
 .player .yt:hover{border-color:var(--ink)}
+.player button.yt{cursor:pointer}
+.player .yt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.player .yt svg{flex:none}
+#dim{position:fixed;inset:0;z-index:50;background:rgba(10,11,14,.9);opacity:0;pointer-events:none;transition:opacity .3s}
+body.lights #dim,body.theater #dim{opacity:1;pointer-events:auto}
+body.theater:not(.lights) #dim{background:rgba(10,11,14,.72)}
+body.lights .it.open .player,body.theater .it.open .player{position:relative;z-index:60}
+body.lights .it.open .player .pa,body.theater .it.open .player .pa{color:#c9ccd3}
+body.lights .it.open .player .pa .yt{border-color:#3a3f4a}
+body.theater{overflow:hidden}
+body.theater .it.open .player{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:min(94vw,(100vh - 120px)*16/9);max-width:none}
+body.theater .it.open .player .fr{border-radius:8px}
 .mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:4px;font-size:14px;color:var(--mute)}
 .mt .k{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .mt .k svg{flex:none}
@@ -565,7 +577,25 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h])sel
 /* player: um aberto por vez, iframe criado só no clique */
 const byItem=Object.fromEntries(all.map(r=>[r.id,r]));
 ESTUDADOS.filter(id=>!byItem[id]).forEach(id=>console.warn('ESTUDADOS: id desconhecido',id));
+/* luz apagada e modo teatro: só enquanto um vídeo está aberto */
+const dim=document.createElement('div');dim.id='dim';document.body.append(dim);
+const BULB='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a4.5 4.5 0 0 0-2.6 8.2c.4.3.6.7.6 1.2V12h4v-1.1c0-.5.2-.9.6-1.2A4.5 4.5 0 0 0 8 1.5zM6 14h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WIDE='<svg width="16" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="3.5" width="14" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>';
+function setMode(m,on){
+  document.body.classList.toggle(m,on);
+  const b=document.querySelector(`.it.open [data-mode="${m}"]`);if(!b)return;
+  b.setAttribute('aria-pressed',on);
+  b.querySelector('span').textContent=m==='lights'?(on?'Acender a luz':'Apagar a luz'):(on?'Sair do teatro':'Modo teatro');
+  if(m==='theater'&&!on)b.closest('.player').scrollIntoView({block:'nearest'});
+}
+function resetModes(){document.body.classList.remove('lights','theater')}
+dim.addEventListener('click',()=>{setMode('theater',false);setMode('lights',false)});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(document.body.classList.contains('theater'))setMode('theater',false);
+  else if(document.body.classList.contains('lights'))setMode('lights',false)});
+new MutationObserver(()=>{if(!document.querySelector('.it.open'))resetModes()}).observe($('panel'),{childList:true});
 function closePlayer(){
+  resetModes();
   document.querySelectorAll('.it.open').forEach(li=>{
     li.classList.remove('open');
     const p=li.querySelector('.player');p.hidden=true;p.innerHTML='';
@@ -573,13 +603,14 @@ function closePlayer(){
   });
 }
 $('panel').addEventListener('click',e=>{
+  const m=e.target.closest('[data-mode]');if(m){setMode(m.dataset.mode,!document.body.classList.contains(m.dataset.mode));return}
   const b=e.target.closest('[data-play]');if(!b)return;
   const li=b.closest('.it'),wasOpen=li.classList.contains('open');
   closePlayer();
   if(wasOpen)return;
   const r=byItem[b.dataset.play],src=ytEmbed(r.url),p=li.querySelector('.player');
   p.innerHTML=`<div class="fr"><iframe src="${esc(src)}" title="${esc(r.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <div class="pa"><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir no YouTube${OUT}</a><span>Se o vídeo não tocar aqui, ele bloqueia incorporação: abra no YouTube.</span></div>`;
+    <div class="pa"><button class="yt" type="button" data-mode="lights" aria-pressed="false">${BULB}<span>Apagar a luz</span></button><button class="yt" type="button" data-mode="theater" aria-pressed="false">${WIDE}<span>Modo teatro</span></button><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir no YouTube${OUT}</a><span>Se o vídeo não tocar aqui, ele bloqueia incorporação: abra no YouTube.</span></div>`;
   p.hidden=false;li.classList.add('open');b.setAttribute('aria-expanded','true');
 });
 const h0=location.hash.slice(1);
