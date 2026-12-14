@@ -1,6 +1,6 @@
 # Glossário: quando o dono do repositório abre uma issue "Glossário: <termo>" com a
 # etiqueta "glossario" (o botão "Pedir ao Claude" do site já faz isso), um Claude
-# pesquisa o termo seguindo .claude/skills/glossario/SKILL.md e edita só o glossario.json.
+# pesquisa o termo (qualquer termo, ligado ou não às trilhas) seguindo .claude/skills/glossario/SKILL.md e edita só o glossario.json.
 # O commit e o push são feitos pelo próprio workflow, depois de validar o JSON.
 #
 # Para ligar: crie o secret CLAUDE_CODE_OAUTH_TOKEN (rode `claude setup-token` no seu
@@ -41,6 +41,8 @@ jobs:
             Texto da issue:
             ${{ github.event.issue.body }}
 
+            O termo pode ser de qualquer assunto, mesmo fora das trilhas; ligar a uma
+            estação ou material é opcional.
             Você está numa GitHub Action: edite só o glossario.json. Não faça commit nem push;
             o workflow faz isso depois.
           claude_args: |
