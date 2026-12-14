@@ -266,7 +266,7 @@ footer p{margin:0 0 8px;max-width:84ch}
 </style>
 <footer><div class="wrap">
   <p>Todos os links levam direto ao vídeo, curso ou página. Estações com o quadro “Na prática” trazem as regras rápidas para usar no dia a dia.</p>
-  <p>Os cursos da Anthropic Academy (Claude 101, Claude Code 101, Claude Code in Action, Agent Skills, MCP) estão no mesmo catálogo gratuito: procure o nome lá dentro.</p>
+  <p>Os cursos oficiais da Anthropic (Claude 101, Claude Code 101, Claude Code in Action, Agent Skills, MCP) abrem direto na página de cada curso na Claude Academy, grátis.</p>
   <p>Seleção de dezembro de 2026. Se um vídeo parecer desatualizado, procure o mais recente do mesmo autor.</p>
 </div></footer>
 
@@ -278,7 +278,6 @@ const ESTUDADOS=[
 ];
 
 const YT=id=>'https://www.youtube.com/watch?v='+id;
-const ACAD='https://anthropic.skilljar.com/';
 const LINES={
 blue:{c:'#2350d8',t:'#2350d8',name:'Linha azul: o essencial, na ordem',dk:0},
 yel:{c:'#f0a500',t:'#9a6400',name:'Linha amarela: avançado',dk:1},
@@ -305,11 +304,11 @@ const T=[
 ['f-software3','Software Is Changing (Again)','Vídeo','Andrej Karpathy','40 min','EN',YT('LCEmiRjPEtQ'),'A palestra do "software 3.0": o prompt em inglês virou uma forma de programar.'],
 ['f-karpathy-deep','Deep Dive into LLMs like ChatGPT','Vídeo','Andrej Karpathy','3h30','EN',YT('7xTGNNLPyMI'),'Versão longa: treinamento, tokens, alucinação e uso de ferramentas.'],
 ['f-3b1b','Neural networks (série)','Playlist','3Blue1Brown','série','EN','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi','Animações que mostram transformers e atenção. Opcional, para quem quer o porquê.'],
-['f-ai-fluency','AI Fluency: Framework & Foundations','Curso','Anthropic Academy','—','EN',ACAD,'Como trabalhar com IA de forma eficiente e segura. Grátis, com certificado.']]},
+['f-ai-fluency','AI Fluency: Framework & Foundations','Curso','Anthropic Academy','—','EN','https://academy.claude.com/courses/ai-fluency-framework-foundations','Como trabalhar com IA de forma eficiente e segura. Grátis, com certificado.']]},
 
 {id:'claude',name:'Claude no dia a dia',intro:'Projetos, conversas, memória e arquivos: como organizar o uso do Claude para não se perder. É a estação que resolve a dúvida de "abro outra conversa ou continuo nesta?".',
 tips:['Uma conversa por tarefa. Mudou de assunto, abra outra: conversa longa fica mais lenta, gasta mais do seu limite e o modelo dá menos atenção ao que veio no começo.','Projeto é para trabalho recorrente: instruções e arquivos que valem para todas as conversas dele. Exemplo: um projeto "BI Superset" com seu padrão de dashboards e as tabelas que você usa.','Conversa ficou longa e ainda falta muito? Peça um resumo do que já foi decidido, abra uma conversa nova e cole o resumo no começo.','A memória guarda fatos sobre você entre conversas. Material de trabalho (arquivos, regras de um cliente) fica melhor dentro do projeto.','Diga o formato que você quer receber (tabela, passo a passo, arquivo, documento) logo no pedido.'],items:[
-['f-claude101','Claude 101','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial dos recursos do Claude no dia a dia: projetos, artifacts, conectores.'],
+['f-claude101','Claude 101','Curso','Anthropic Academy','—','EN','https://academy.claude.com/courses/claude-101','Curso oficial dos recursos do Claude no dia a dia: projetos, artifacts, conectores.'],
 ['u-proj-off','Getting started with projects in Claude.ai','Vídeo','Claude','curto','EN',YT('GJ5jTgcbRHA'),'Criar o primeiro projeto com instruções próprias e contexto que persiste.'],
 ['u-proj-2027','How to Use Claude Projects (2027 Update)','Vídeo','YouTube','—','EN',YT('U-WtXdXdcKY'),'O que pôr num projeto, como escrever as instruções e como a memória funciona de verdade.'],
 ['u-cowork-simple','Claude Cowork explained simply in under 10 minutes','Vídeo','YouTube','10 min','EN',YT('rMayHcEPyjg'),'A diferença entre conversar, trabalhar com arquivos e programar no app do Claude, e quando usar cada um.'],
@@ -317,16 +316,16 @@ tips:['Uma conversa por tarefa. Mudou de assunto, abra outra: conversa longa fic
 
 {id:'prompt',name:'Prompt e contexto',intro:'Como falar com a IA. Hoje se fala em "engenharia de contexto": escolher o que a IA precisa ver, porque o espaço de atenção dela é limitado.',
 tips:['Diga o objetivo, para quem é e o que você vai fazer com a resposta, não só a tarefa.','Entregue material de verdade: o arquivo, a query, o print do erro. Contexto concreto vale mais do que adjetivos como "faça um bom trabalho".','Mostre um exemplo do resultado que você quer. Se puder, mostre também um exemplo do que não quer.','Peça para ela perguntar antes de começar se faltar alguma informação.','Corrija em cima do que veio ("deixa a tabela mais curta e tira a coluna X") em vez de reescrever o pedido inteiro.'],items:[
-['pr-101','Prompting 101','Vídeo','Anthropic (time de Applied AI)','25 min','EN',YT('FMWRfZ_VNdw'),'Dois engenheiros da Anthropic montam um prompt bom do zero, a partir de um caso real.'],
-['f-prompt','Prompt engineering overview','Docs','Anthropic','leitura','EN','https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview','Guia oficial de técnicas: clareza, exemplos, papel, formato de saída.'],
+['pr-101','Prompting 101','Vídeo','Anthropic (time de Applied AI)','25 min','EN',YT('ysPbXH0LpIE'),'Dois engenheiros da Anthropic montam um prompt bom do zero, a partir de um caso real.'],
+['f-prompt','Prompt engineering overview','Docs','Anthropic','leitura','EN','https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview','Guia oficial de técnicas: clareza, exemplos, papel, formato de saída.'],
 ['pr-tutorial','Prompt engineering interactive tutorial','Repo','Anthropic','curso','EN','https://github.com/anthropics/prompt-eng-interactive-tutorial','Exercícios práticos, capítulo por capítulo, do básico ao avançado.'],
 ['pr-ctx','Effective context engineering for AI agents','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents','Por que mais contexto nem sempre é melhor, e como escolher o que entra.'],
 ['pr-self','You’re not supposed to prompt Claude, build a system that prompts itself','Vídeo','Anthropic','—','EN',YT('A333HU0eLVs'),'Avançado: em vez de escrever prompts um a um, montar um sistema que se instrui sozinho.']]},
 
 {id:'agentes',name:'Agentes: o conceito',intro:'Agente é o modelo usando ferramentas em loop: pensa, age, olha o resultado, repete. Aqui você entende a ideia antes da ferramenta.',items:[
 ['a-effective','Building effective agents','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/building-effective-agents','Diferença entre workflow e agente, e a regra de ouro: comece pelo mais simples.'],
-['a-sdk','Building agents with the Claude Agent SDK','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk','Por que dar "um computador" ao Claude o torna bom até em tarefas que não são código.'],
-['a-armin','Agentic Coding (palestra de Armin Ronacher)','Vídeo','via Simon Willison','37 min','EN','https://simonwillison.net/2025/Jun/29/agentic-coding/','Um dev experiente contando o que funciona e o que não funciona com agentes.'],
+['a-sdk','Building agents with the Claude Agent SDK','Artigo','Anthropic Engineering','leitura','EN','https://claude.com/resources/articles/building-agents-with-the-claude-agent-sdk','Por que dar "um computador" ao Claude o torna bom até em tarefas que não são código.'],
+['a-armin','Agentic Coding (palestra de Armin Ronacher)','Vídeo','via Simon Willison','37 min','EN',YT('nfOVgz_omlU'),'Um dev experiente contando o que funciona e o que não funciona com agentes.'],
 ['a-ebook','Building Effective AI Agents (e-book)','Artigo','Anthropic','PDF','EN','https://resources.anthropic.com/building-effective-ai-agents','Padrões de arquitetura com casos reais. Pede só um cadastro.']]},
 
 {id:'cc',name:'Claude Code: primeiros passos',intro:'Instalar, usar o modo plano, o CLAUDE.md e cuidar do contexto da sessão. Sem isso os builds longos parecem mágica.',
@@ -334,9 +333,9 @@ tips:['Use /clear entre tarefas sem relação e /compact quando quiser continuar
 ['c-desk','Claude Code Tutorial for Beginners: Build a Real App With No Terminal (Part 1)','Vídeo','YouTube','—','EN',YT('O7dq_VLUi_M'),'Claude Code pelo app do Claude, sem terminal. Bom ponto de partida para quem programa pouco.'],
 ['c-boris','Mastering Claude Code in 30 Minutes','Vídeo','Boris Cherny (criador do Claude Code)','30 min','EN',YT('B_KAEqiC-0Q'),'As dicas de quem criou a ferramenta, na palestra do evento Code w/ Claude.'],
 ['c-ctx','Context Management in Claude Code','Vídeo','YouTube','curto','EN',YT('eW3oTyfeWZ0'),'Quando usar /compact e quando usar /clear para manter a sessão produtiva.'],
-['c-dlai','Claude Code: A Highly Agentic Coding Assistant','Curso','DeepLearning.AI + Anthropic','—','EN','https://learn.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant','Curso gratuito; tem aula transformando notebook Jupyter em dashboard Streamlit.'],
-['c-cc101','Claude Code 101','Curso','Anthropic Academy','—','EN',ACAD,'Fundamentos oficiais, do jeito que a própria Anthropic ensina.'],
-['c-inaction','Claude Code in Action','Curso','Anthropic Academy','3h','EN',ACAD,'Sessões longas e confiáveis: configurar, automatizar, hooks e verificação.'],
+['c-dlai','Claude Code: A Highly Agentic Coding Assistant','Curso','DeepLearning.AI + Anthropic','—','EN','https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant','Curso gratuito; tem aula transformando notebook Jupyter em dashboard Streamlit.'],
+['c-cc101','Claude Code 101','Curso','Anthropic Academy','—','EN','https://academy.claude.com/courses/claude-code-101','Fundamentos oficiais, do jeito que a própria Anthropic ensina.'],
+['c-inaction','Claude Code in Action','Curso','Anthropic Academy','3h','EN','https://academy.claude.com/courses/claude-code-in-action','Sessões longas e confiáveis: configurar, automatizar, hooks e verificação.'],
 ['c-1h','Claude Code Full Course: Zero to Pro in One Hour','Vídeo','YouTube','1h','EN',YT('q4NP2_ROvPU'),'Da instalação a um app publicado, sem exigir experiência com código.'],
 ['c-basics','Claude Code for Beginners: The Complete Basics Course','Vídeo','YouTube','—','EN',YT('QEA3S9wg-XI'),'Como ele difere de um chat, estrutura de projeto e como escrever bons pedidos.'],
 ['c-best','Best practices for Claude Code','Docs','Anthropic','leitura','EN','https://code.claude.com/docs/en/best-practices','Explorar, planejar, implementar, commitar. E por que o contexto enche rápido.'],
@@ -360,17 +359,17 @@ tips:['Use /clear entre tarefas sem relação e /compact quando quiser continuar
 ['d-snow','Build Dashboards with Claude and Snowflake Streamlit','Vídeo','YouTube','—','EN',YT('73jOT3-TW8Y'),'De uma pasta vazia a um app Streamlit que o time abre. A lógica serve para Postgres.'],
 ['d-pptauto','Automate Your Reports with Claude AI in Excel & PowerPoint','Vídeo','YouTube','—','EN',YT('C64QTZlxmQc'),'Relatórios recorrentes montados com Claude em Excel e PowerPoint.'],
 ['d-pptskill','Claude Code Skills for Creating PowerPoint','Vídeo','YouTube','—','EN',YT('OzxTFBo6G-U'),'Gerar apresentações com skills e o SDK de agentes.'],
-['d-pptclaude','Building a PowerPoint with Claude','Vídeo','Claude','5 min','EN','https://claude.com/resources/tutorials/building-a-powerpoint-with-claude','Claude dentro do PowerPoint: criar e editar mantendo a identidade visual.'],
+['d-pptclaude','Building a PowerPoint with Claude','Vídeo','Claude','5 min','EN','https://academy.claude.com/tutorials/building-a-powerpoint-with-claude','Claude dentro do PowerPoint: criar e editar mantendo a identidade visual.'],
 ['d-squad','streamlit-claude-code-starter','Repo','Squadbase','código','EN','https://github.com/squadbase/streamlit-claude-code-starter','Projeto inicial com CLAUDE.md pronto para Streamlit. Bom para copiar a estrutura.'],
-['d-handbook','BI-as-Code com Streamlit e Claude Code (handbook)','Artigo','Fórum do Streamlit','leitura','EN','https://discuss.streamlit.io/t/new-handbook-bi-as-code-for-non-developers-streamlit-x-claude-code-one-click-codespace-starter/117700','Guia gratuito: limpar dados, gráficos Plotly, compartilhar com o time.'],
-['d-pod','Watch Me Do a Data Analyst Project in Minutes With Claude Code','Vídeo','Data Career Podcast','—','EN','https://datacareerpodcast.captivate.fm/episode/207','Um projeto de análise real feito ao vivo, com comentários honestos.'],
+['d-handbook','BI-as-Code com Streamlit e Claude Code (handbook)','Artigo','Fórum do Streamlit','leitura','EN','https://www.squadbase.dev/en/ebooks/streamlit-bi-claude-code','Guia gratuito: limpar dados, gráficos Plotly, compartilhar com o time.'],
+['d-pod','Watch Me Do a Data Analyst Project in Minutes With Claude Code','Vídeo','Data Career Podcast','—','EN',YT('rqyAELTyYfk'),'Um projeto de análise real feito ao vivo, com comentários honestos.'],
 ['d-pptx','python-pptx','Docs','python-pptx','consulta','EN','https://python-pptx.readthedocs.io/','A biblioteca que o Claude Code usa para gerar PowerPoint a partir de template.'],
 ['d-st','Documentação do Streamlit','Docs','Streamlit','consulta','EN','https://docs.streamlit.io/','Para conferir o que o agente gerou.']]},
 
 {id:'skills',name:'Skills',intro:'Skills são receitas que o agente carrega: um arquivo com instruções de como fazer um tipo de tarefa do seu jeito, para você não repetir as mesmas explicações.',items:[
 ['s-nickskills','Claude Skills Full Course: Automate Your Work','Vídeo','Nick Saraev','—','EN',YT('sduaTkhIm_w'),'Curso completo de skills aplicado a automações de trabalho.'],
 ['s-skilltut','How to Create & Use Claude Skills (Full Tutorial)','Vídeo','YouTube','—','EN',YT('LjHUa5f0Sog'),'O que é uma skill e como criar a primeira, passo a passo.'],
-['s-acad-skills','Introduction to Agent Skills','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial sobre como escrever skills.'],
+['s-acad-skills','Introduction to Agent Skills','Curso','Anthropic Academy','—','EN','https://academy.claude.com/courses/introduction-to-agent-skills','Curso oficial sobre como escrever skills.'],
 ['s-steer','Top Claude Code articles (inclui "Steering Claude Code")','Artigo','Claude','leitura','EN','https://claude.com/resources/collections/top-claude-code-articles','Quando usar CLAUDE.md, skills, hooks ou subagentes.'],
 ['s-anth','anthropics/skills','Repo','Anthropic','código','EN','https://github.com/anthropics/skills','Skills oficiais, incluindo pptx, xlsx e docx. Ótimo para ler como são escritas.'],
 ['s-pocock','mattpocock/skills','Repo','Matt Pocock','código','EN','https://github.com/mattpocock/skills','As skills que você já viu nos vídeos dele, abertas para copiar.'],
@@ -380,7 +379,7 @@ tips:['Use /clear entre tarefas sem relação e /compact quando quiser continuar
 ['m-how','How Model Context Protocol (MCP) actually works','Vídeo','YouTube','—','EN',YT('cGuyrANVi4A'),'O que acontece por baixo quando o Claude usa um conector.'],
 ['m-pgro','Connect Claude Code to PostgreSQL with DBHub (Read-Only)','Vídeo','YouTube','—','EN',YT('LmSRqKGr2p4'),'Ligar o Claude a um Postgres do jeito seguro: usuário que só lê, sem poder alterar nada.'],
 ['m-pg3','Connect PostgreSQL to Claude Code in 3 Mins','Vídeo','YouTube','3 min','EN',YT('Hizp7jLsAqQ'),'Configuração rápida para fazer perguntas ao banco em linguagem natural.'],
-['s-acad-mcp','Introduction to MCP','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial: servidores, ferramentas e recursos.'],
+['s-acad-mcp','Introduction to MCP','Curso','Anthropic Academy','—','EN','https://academy.claude.com/courses/introduction-to-model-context-protocol','Curso oficial: servidores, ferramentas e recursos.'],
 ['s-mcp','Model Context Protocol','Docs','modelcontextprotocol.io','consulta','EN','https://modelcontextprotocol.io','Site oficial do protocolo, com exemplos de servidores.']]},
 
 {id:'orq',name:'Orquestração e vários agentes',intro:'Depois que um agente funciona bem: vários em paralelo, cada um no seu worktree, e um painel para coordenar. Aqui entram T3 Code e agent teams.',items:[
@@ -406,8 +405,8 @@ tips:['Use /clear entre tarefas sem relação e /compact quando quiser continuar
 ['ot-3x','Cursor vs Claude Code vs Codex (I Built the Same App 3 Times)','Vídeo','YouTube','—','EN',YT('OnCep-HlMzI'),'A mesma tarefa nas três ferramentas, lado a lado.'],
 ['ot-fit','Claude Code vs Codex vs Cursor: which fits how you work','Vídeo','YouTube','—','EN',YT('nMm3cZkJJYI'),'Cada uma é melhor para um jeito de trabalhar: terminal, editor ou nuvem.'],
 ['ot-cost','Codex vs Claude Code vs Cursor: Cost & Models','Vídeo','YouTube','—','EN',YT('xSjF0ownP70'),'Preço, limites e modelos, explicados para quem está começando.'],
-['ot-codex','Documentação do Codex','Docs','OpenAI','consulta','EN','https://developers.openai.com/codex','Para quando quiser testar o agente da OpenAI.'],
-['ot-cursor','Documentação do Cursor','Docs','Cursor','consulta','EN','https://docs.cursor.com','O editor com agente embutido, baseado no VS Code.']]},
+['ot-codex','Documentação do Codex','Docs','OpenAI','consulta','EN','https://learn.chatgpt.com/codex','Para quando quiser testar o agente da OpenAI.'],
+['ot-cursor','Documentação do Cursor','Docs','Cursor','consulta','EN','https://docs.grok.com/build','O editor com agente embutido, baseado no VS Code.']]},
 
 {id:'auto',name:'Automatizar no app do Claude',intro:'Sem abrir terminal: o app do Claude trabalha com pastas do seu computador, conectores e tarefas agendadas. Os vídeos chamam isso de Cowork; hoje esses recursos fazem parte do próprio Claude.',items:[
 ['au-step','How to Use Claude Cowork (Step-by-Step Tutorial)','Vídeo','YouTube','—','EN',YT('YYr7hw5EAtk'),'Arquivos, análise de dados, conectores e tarefas repetitivas.'],
