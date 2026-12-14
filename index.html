@@ -231,6 +231,70 @@ body.theater .it.open .player .fr{border-radius:8px}
 .next .fw{margin-left:auto;text-align:right;background:var(--ink);border-color:var(--ink);color:#fff}
 .next .fw small{color:#c3c7d0}
 </style>
+<style>
+/* avaliação da estação (protótipo) */
+.av{margin:34px 0 0;border:1.5px solid var(--hair);border-radius:16px;overflow:hidden}
+.av-hd{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--soft);border-bottom:1.5px solid var(--hair)}
+.av-hd .term{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--lc);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.av-hd h3{font-size:20px}
+.av-hd small{display:block;font-size:13.5px;color:var(--mute);font-weight:600}
+.av-bd{padding:20px 22px 22px}
+.av-bd>p{margin:0 0 14px;color:#3b404b;max-width:66ch}
+.av-st{font-size:14px;color:var(--mute);margin:0 0 16px}
+.av-st b{color:var(--ink)}
+.av-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.av-modes{grid-template-columns:minmax(0,1fr)}}
+.av-mode{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--hair);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.av-mode:hover{border-color:var(--ink)}
+.av-mode:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.av-mode b{font-size:17px}
+.av-mode span{font-size:14.5px;color:#3b404b;line-height:1.45}
+.av-mode em{font-style:normal;font-size:13px;font-weight:700;color:var(--lt);margin-top:6px}
+.av-line{display:flex;align-items:center;margin:0 0 18px;position:relative;max-width:420px}
+.av-line::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:var(--hair)}
+.av-line i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #c9ccd3}
+.av-line i+i{margin-left:auto}
+.av-line i.cur{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.av-line i.ok{border-color:var(--lc);background:var(--lc)}
+.av-line i.no{border-color:#c4372b;background:#fff}
+.av-q{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 14px;max-width:60ch}
+.av-ops{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:680px}
+.av-op{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--hair);border-radius:10px;font-size:16px;line-height:1.4;background:#fff}
+.av-op:hover:not([disabled]){border-color:var(--ink)}
+.av-op:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.av-op .lt{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--hair);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.av-op[disabled]{cursor:default;color:var(--mute)}
+.av-op.ok{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 8%,#fff);color:var(--ink)}
+.av-op.ok .lt{background:var(--lc);border-color:var(--lc);color:#fff}
+.av-op.no{border-color:#c4372b;color:var(--ink)}
+.av-op.no .lt{background:#c4372b;border-color:#c4372b;color:#fff}
+.av-fb{margin:14px 0 0;max-width:680px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:15.5px;line-height:1.5}
+.av-fb b{display:block;margin-bottom:2px}
+.av-fb .rev{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--lt);border-bottom:2px solid currentColor}
+.av-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.av-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--hair);background:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.av-btn:hover{border-color:var(--ink)}
+.av-btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.av-btn.lnk{border:0;padding:0 4px;color:var(--mute);font-weight:600}
+.av-btn.lnk:hover{color:var(--ink)}
+.av-score{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.av-score b{font-size:44px;font-weight:800;line-height:1}
+.av-score span{font-size:17px;color:var(--mute);font-weight:600}
+.av-revlist{margin:10px 0 0;padding-left:20px}
+.av-revlist li{margin:0 0 6px}
+.av-revlist li::marker{color:var(--lc)}
+.av-oq{margin:0 0 18px;max-width:720px}
+.av-oq label{display:block;font-weight:700;font-size:16.5px;line-height:1.4;margin-bottom:8px}
+.av-oq label small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.av-oq textarea{width:100%;min-height:92px;resize:vertical;border:1.5px solid var(--hair);border-radius:10px;padding:10px 12px;font:inherit;font-size:15.5px;line-height:1.5}
+.av-oq textarea:focus{border-color:var(--blue);outline:none}
+.av-note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:68ch}
+.av-pv{margin-top:14px;max-width:720px}
+.av-pv summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--mute)}
+.av-pv pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);border-radius:10px;padding:14px;max-height:280px;overflow:auto;margin:8px 0 0}
+.it.flash{animation:flash 1.6s}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--lc) 14%,#fff)}100%{background:transparent}}
+</style>
 <div id="pg-trilhas" role="tabpanel" aria-labelledby="tab-trilhas" hidden>
 <section class="course" id="curso">
   <div class="wrap">
@@ -257,6 +321,10 @@ body.theater .it.open .player .fr{border-radius:8px}
    são calculados a partir desta lista. Para marcar um material, adicione o id dele aqui. */
 const ESTUDADOS=[
 ];
+/* AVALIAÇÕES: resultado do quiz de cada estação, registrado do mesmo jeito que ESTUDADOS.
+   Formato: idDaEstação:['acertos/total','AAAA-MM-DD']. */
+const AVALIACOES={
+};
 
 const YT=id=>'https://www.youtube.com/watch?v='+id;
 const LINES={
@@ -420,6 +488,24 @@ tips:['Dê ao agente só o acesso que a tarefa precisa. Para banco, use um usuá
 ['ch-fcc','freeCodeCamp','Canal','YouTube','—','EN','https://www.youtube.com/@freecodecamp','Cursos completos e gratuitos, inclusive de Claude Code.'],
 ['ch-simon','Simon Willison’s Weblog','Canal','Blog','—','EN','https://simonwillison.net/','O blog mais útil para separar novidade real de hype em IA.']]}
 ];
+
+/* AVALIAÇÃO por estação (protótipo: só Fundamentos).
+   mc: [pergunta, [alternativas], índice da certa, explicação, id do material para rever]
+   abertas: perguntas para responder com suas palavras e mandar ao Claude corrigir. */
+const QUIZ={
+fund:{mc:[
+['No fundo, o que um LLM faz quando escreve uma resposta?',['Procura a resposta pronta num banco de dados de textos.','Prevê o próximo pedaço de texto (token), um de cada vez, com base em tudo o que veio antes.','Entende a pergunta como uma pessoa e raciocina do zero.','Copia o trecho mais parecido que encontrou na internet.'],1,'O modelo é um preditor do próximo token. A resposta inteira sai desse chute repetido, token a token. Por isso ele soa fluente mesmo quando erra.','f-karpathy-intro'],
+['Por que um modelo às vezes inventa fatos com toda a confiança (alucina)?',['Porque foi programado para disfarçar quando não sabe.','Porque a internet que ele consulta em tempo real tem erros.','Porque gera o texto mais provável em vez de consultar uma fonte: sem a informação, ainda produz algo plausível.','Porque esquece a resposta depois de muito tempo de conversa.'],2,'Completar com algo plausível é o comportamento padrão; ele não tem um "não sei" natural. Dar a fonte no contexto ou deixar ele pesquisar reduz o problema.','f-karpathy-deep'],
+['Qual a diferença entre o que está nos pesos do modelo e o que está na janela de contexto?',['Os pesos são uma lembrança vaga do que ele leu no treino; o contexto é a memória de trabalho, que ele vê com precisão.','Nenhuma: os dois são a mesma memória.','O contexto guarda tudo o que você já conversou com ele, para sempre.','Os pesos mudam a cada conversa para aprender com você.'],0,'Karpathy compara: pesos são algo que você leu há meses; o contexto é o que está na sua frente agora. Por isso colar o documento funciona melhor do que perguntar de memória.','f-karpathy-deep'],
+['Como um modelo que só completa textos vira um assistente que conversa?',['Basta pedir com educação no prompt.','Ele é reescrito do zero com regras de conversa.','Um segundo modelo traduz o texto dele para o formato de chat.','Depois do pré-treinamento com textos da internet, ele é ajustado com muitos exemplos de boas conversas e com avaliações humanas.'],3,'O pré-treinamento dá o conhecimento; o ajuste fino com conversas exemplares e feedback humano dá o jeito de assistente.','f-karpathy-intro'],
+['O que Karpathy chama de Software 3.0?',['A terceira versão do Python.','Programar escrevendo prompts em linguagem natural para um LLM.','Código gerado sem nenhuma revisão humana.','Aplicativos que rodam só na nuvem.'],1,'1.0 é código escrito à mão, 2.0 são os pesos de redes neurais treinadas, 3.0 é o prompt: o inglês (ou o português) virou linguagem de programação.','f-software3'],
+['No transformer, o que o mecanismo de atenção faz?',['Decide quais usuários recebem resposta primeiro.','Apaga as palavras menos importantes do prompt.','Deixa cada token "olhar" para os outros tokens do texto e ajustar o próprio significado conforme o contexto.','Mede quanto tempo você passa lendo a resposta.'],2,'É assim que "banco" vira banco de praça ou banco de dados: o significado de cada token é atualizado pelos vizinhos.','f-3b1b'],
+['No curso AI Fluency, quais são os 4 Ds?',['Dados, Design, Deploy e Debug.','Delegação, Descrição, Discernimento e Diligência.','Documentar, Decidir, Delegar e Desligar.','Descoberta, Definição, Desenvolvimento e Divulgação.'],1,'Delegação: o que passar para a IA. Descrição: explicar bem o pedido. Discernimento: avaliar o que voltou. Diligência: usar com responsabilidade.','f-ai-fluency']],
+abertas:[
+['Explique para um colega de trabalho, em 3 ou 4 frases, o que é um LLM e como ele gera uma resposta.','Sem jargão, como se ele nunca tivesse ouvido falar.'],
+['Por que um modelo alucina? Dê um exemplo do seu dia a dia em que isso poderia acontecer e o que você faria para evitar.',''],
+['Pense numa tarefa do seu trabalho. Usando os 4 Ds, o que você delegaria para a IA e como conferiria o resultado?','']]}
+};
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const done=Object.fromEntries(ESTUDADOS.map(id=>[id,1]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -500,6 +586,7 @@ function panel(){
     <div class="tprog"><div class="tb"><b id="tb" style="width:${100*d/n}%"></b></div><span id="tn">${d} de ${n} estudados</span></div></div>
     ${t.tips?`<div class="tips" style="--lc:${l.c}"><h3>Na prática</h3><ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     ${rs.length?`<ul class="items">${rs.map(row).join('')}</ul>`:`<p class="empty">${filt==='done'?'Você ainda não marcou nada nesta trilha.':'Tudo desta trilha já foi estudado.'}</p>`}
+    ${QUIZ[cur]?`<section class="av" id="av" style="--lc:${l.c};--lt:${l.t}" aria-label="Avaliação da estação">${avHTML()}</section>`:''}
     <div class="next">${prev?`<button data-go="${prev}"><small>Estação anterior</small><b>${NAMES[prev]}</b></button>`:''}${next?`<button class="fw" data-go="${next}"><small>Próxima estação</small><b>${NAMES[next]}</b></button>`:''}</div>`;
 }
 function counts(){
@@ -538,6 +625,66 @@ function select(id,scroll){
   if(scroll){showTab('trilhas');if(scrollY>0)scrollTo(0,0)}
   else if(tab==='trilhas'&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   $('mnav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+/* avaliação da estação: quiz com correção na hora + perguntas abertas que viram prompt para o Claude */
+const AV={};
+const avS=()=>AV[cur]||(AV[cur]={mode:'start',i:0,picks:[],ord:[],ans:[]});
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtDate=s=>s.split('-').reverse().join('/');
+function avLine(s,qz){
+  return `<div class="av-line" aria-hidden="true">${qz.mc.map((m,k)=>{const p=s.picks[k];return`<i class="${p==null?(k===s.i&&s.mode==='mc'?'cur':''):(p===m[2]?'ok':'no')}"></i>`}).join('')}</div>`;
+}
+function avPrompt(){
+  const t=byId[cur],qz=QUIZ[cur],s=avS();
+  let p=`Você é meu tutor. Acabei de estudar a estação "${t.name}" da minha trilha de estudos de IA.\n\nMateriais da estação:\n`+t.items.map(i=>`- ${i[1]} (${i[3]})`).join('\n');
+  const n=s.picks.filter(x=>x!=null).length;
+  if(n===qz.mc.length){
+    const erros=qz.mc.filter((m,k)=>s.picks[k]!==m[2]);
+    p+=`\n\nNo quiz de múltipla escolha acertei ${n-erros.length} de ${n}.`+(erros.length?` Errei estas:\n`+erros.map(m=>`- ${m[0]}`).join('\n'):'');
+  }
+  p+=`\n\nAbaixo estão perguntas abertas e as minhas respostas, com as minhas palavras. Para cada uma:\n1. Diga se está certa, parcialmente certa ou errada.\n2. Corrija o que estiver errado ou faltando, em linguagem simples e com um exemplo.\n3. Dê uma nota de 0 a 10.\nNo fim, diga os 2 pontos que eu mais preciso rever e qual material da lista revisitar para cada um, e me faça uma pergunta de acompanhamento para eu responder em seguida. Responda em português.\n`;
+  p+=qz.abertas.map((o,k)=>`\nPergunta ${k+1}: ${o[0]}\nMinha resposta: ${(s.ans[k]||'').trim()||'(deixei em branco: me explique do zero)'}`).join('\n');
+  return p;
+}
+const claudeURL=p=>'https://claude.ai/new?q='+encodeURIComponent(p);
+function avHTML(){
+  const s=avS(),qz=QUIZ[cur],t=byId[cur],[d,n]=cnt(cur),N=qz.mc.length,reg=AVALIACOES[cur];
+  const hd=`<div class="av-hd"><span class="term" aria-hidden="true"></span><div><small>Fim da estação</small><h3>Avaliação: ${esc(t.name)}</h3></div></div>`;
+  if(s.mode==='mc'){
+    const m=qz.mc[s.i],ord=s.ord[s.i]||(s.ord[s.i]=shuffle(m[1].length)),pk=s.picks[s.i],ans=pk!=null,ref=byItem[m[4]];
+    return hd+`<div class="av-bd">${avLine(s,qz)}<p class="av-st">Pergunta <b>${s.i+1} de ${N}</b></p><p class="av-q">${esc(m[0])}</p>
+      <ul class="av-ops">${ord.map((o,k)=>`<li><button class="av-op${ans&&o===m[2]?' ok':''}${ans&&o===pk&&o!==m[2]?' no':''}" data-av="pick" data-o="${o}"${ans?' disabled':''}><span class="lt">${'ABCD'[k]}</span><span>${esc(m[1][o])}</span></button></li>`).join('')}</ul>
+      ${ans?`<div class="av-fb" role="status"><b>${pk===m[2]?'Isso mesmo.':'Não é essa.'}</b>${esc(m[3])}${ref?`<br><button class="rev" data-rev="${esc(ref.id)}">Rever: ${esc(ref.title)}</button>`:''}</div>
+      <div class="av-act"><button class="av-btn pri" data-av="${s.i+1<N?'next':'res'}">${s.i+1<N?'Próxima pergunta':'Ver resultado'}</button></div>`:`<div class="av-act"><button class="av-btn lnk" data-av="start">Sair do quiz</button></div>`}</div>`;
+  }
+  if(s.mode==='res'){
+    const ok=qz.mc.filter((m,k)=>s.picks[k]===m[2]).length,rev=[...new Set(qz.mc.filter((m,k)=>s.picks[k]!==m[2]).map(m=>m[4]))].map(id=>byItem[id]).filter(Boolean);
+    const msg=ok===N?'Gabaritou. Pode seguir para a próxima estação.':ok>=N*.7?'Bom resultado. Vale rever só o que errou.':'Vale rever os materiais abaixo antes de seguir.';
+    return hd+`<div class="av-bd">${avLine(s,qz)}<div class="av-score"><b>${ok} de ${N}</b><span>acertos</span></div><p>${msg}</p>
+      ${rev.length?`<p class="av-st" style="margin:14px 0 0"><b>Para rever</b></p><ul class="av-revlist">${rev.map(r=>`<li><button class="av-btn lnk" style="height:auto;padding:0" data-rev="${esc(r.id)}">${esc(r.title)}</button></li>`).join('')}</ul>`:''}
+      <div class="av-act"><button class="av-btn pri" data-av="open">Aprofundar com o Claude</button><button class="av-btn" data-av="mc">Refazer o quiz</button><button class="av-btn lnk" data-av="start">Voltar</button></div>
+      <p class="av-note">Para guardar este resultado no mapa, me diga no chat: “avaliação de ${esc(NAMES[cur])}: ${ok} de ${N}”. Eu registro no código, como o progresso.</p></div>`;
+  }
+  if(s.mode==='open'){
+    const p=avPrompt();
+    return hd+`<div class="av-bd"><p>Responda com as suas palavras, sem consultar. Depois mande para o Claude: ele corrige, dá nota e aponta o que rever. Pode deixar alguma em branco.</p>
+      ${qz.abertas.map((o,k)=>`<div class="av-oq"><label for="oq-${k}">${k+1}. ${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:''}</label><textarea id="oq-${k}" data-oq="${k}" placeholder="Sua resposta">${esc(s.ans[k]||'')}</textarea></div>`).join('')}
+      <div class="av-act"><a class="av-btn pri" id="av-claude" href="${esc(claudeURL(p))}" target="_blank" rel="noopener">Abrir no Claude${OUT}</a><button class="av-btn" data-av="copy">Copiar prompt</button><button class="av-btn lnk" data-av="start">Voltar</button></div>
+      <p class="av-note">O Claude abre numa nova guia com o prompt já escrito; é só enviar. Se não vier preenchido, use “Copiar prompt” e cole.</p>
+      <details class="av-pv"><summary>Ver o prompt</summary><pre id="av-pre">${esc(p)}</pre></details></div>`;
+  }
+  return hd+`<div class="av-bd"><p class="av-st">${d<n?`Você marcou <b>${d} de ${n}</b> materiais desta estação. Dá para fazer agora, mas rende mais no fim.`:'<b>Estação completa.</b> Hora de ver o que ficou.'}${reg?` Última avaliação registrada: <b>${esc(reg[0])}</b>, em ${fmtDate(reg[1])}.`:''}</p>
+    <div class="av-modes">
+      <button class="av-mode" data-av="mc"><b>Quiz rápido</b><span>${N} perguntas de múltipla escolha, com a resposta certa e o porquê logo depois de cada uma.</span><em>Uns 5 minutos</em></button>
+      <button class="av-mode" data-av="open"><b>Explicar com suas palavras</b><span>${qz.abertas.length} perguntas abertas. Você escreve, o Claude corrige, dá nota e diz o que rever.</span><em>Abre no Claude, com o prompt pronto</em></button>
+    </div></div>`;
+}
+function avRender(focus){
+  const box=$('av');if(!box)return;
+  box.innerHTML=avHTML();
+  if(box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
+  if(focus)box.querySelector(focus)?.focus({preventScroll:true});
 }
 
 drawMap();
@@ -590,6 +737,24 @@ $('panel').addEventListener('click',e=>{
   p.innerHTML=`<div class="fr"><iframe src="${esc(src)}" title="${esc(r.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="pa"><button class="yt" type="button" data-mode="lights" aria-pressed="false">${BULB}<span>Apagar a luz</span></button><button class="yt" type="button" data-mode="theater" aria-pressed="false">${WIDE}<span>Modo teatro</span></button><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir no YouTube${OUT}</a><span>Se o vídeo não tocar aqui, ele bloqueia incorporação: abra no YouTube.</span></div>`;
   p.hidden=false;li.classList.add('open');b.setAttribute('aria-expanded','true');
+});
+$('panel').addEventListener('click',e=>{
+  const rv=e.target.closest('[data-rev]');
+  if(rv){const li=document.querySelector(`.it[data-id="${CSS.escape(rv.dataset.rev)}"]`);if(li){li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}return}
+  const b=e.target.closest('[data-av]');if(!b)return;
+  const s=avS(),a=b.dataset.av,qz=QUIZ[cur];
+  if(a==='start'){s.mode='start';avRender('.av-mode')}
+  else if(a==='mc'){Object.assign(s,{mode:'mc',i:0,picks:[],ord:[]});avRender('.av-op')}
+  else if(a==='pick'){s.picks[s.i]=+b.dataset.o;avRender('[data-av=next],[data-av=res]')}
+  else if(a==='next'){s.i++;avRender('.av-op')}
+  else if(a==='res'){s.mode='res';avRender('[data-av=open]')}
+  else if(a==='open'){s.mode='open';avRender('textarea')}
+  else if(a==='copy'){navigator.clipboard?.writeText(avPrompt()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar prompt',1800)})}
+});
+$('panel').addEventListener('input',e=>{
+  const k=e.target.dataset.oq;if(k==null)return;
+  avS().ans[+k]=e.target.value;
+  const p=avPrompt();$('av-pre').textContent=p;$('av-claude').href=claudeURL(p);
 });
 const h0=location.hash.slice(1);
 select(byId[h0]?h0:'fund',false);
