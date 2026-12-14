@@ -504,7 +504,144 @@ fund:{mc:[
 abertas:[
 ['Explique para um colega de trabalho, em 3 ou 4 frases, o que é um LLM e como ele gera uma resposta.','Sem jargão, como se ele nunca tivesse ouvido falar.'],
 ['Por que um modelo alucina? Dê um exemplo do seu dia a dia em que isso poderia acontecer e o que você faria para evitar.',''],
-['Pense numa tarefa do seu trabalho. Usando os 4 Ds, o que você delegaria para a IA e como conferiria o resultado?','']]}
+['Pense numa tarefa do seu trabalho. Usando os 4 Ds, o que você delegaria para a IA e como conferiria o resultado?','']]},
+
+claude:{mc:[
+['Você terminou uma tarefa e vai começar outra, sem relação nenhuma. O que fazer?',['Continuar na mesma conversa, para ele lembrar de tudo.','Abrir uma conversa nova.','Apagar a memória do Claude.','Criar um projeto novo para cada pergunta.'],1,'Uma conversa por tarefa. Conversa longa fica mais lenta, gasta mais do seu limite e o modelo dá menos atenção ao que veio no começo.','f-claude101'],
+['Para que serve um Projeto no Claude?',['Guardar o histórico das conversas antigas.','Deixar as respostas mais rápidas.','Trabalho recorrente: instruções e arquivos que valem para todas as conversas dele.','Compartilhar a tela com o Claude.'],2,'O projeto junta o que se repete: suas regras, seus arquivos de referência e as conversas daquele assunto.','u-proj-off'],
+['A conversa ficou longa e ainda falta muito. Qual o melhor caminho?',['Pedir um resumo do que já foi decidido, abrir uma conversa nova e colar o resumo no começo.','Repetir o pedido em letras maiúsculas.','Continuar: tamanho de conversa não muda nada.','Mandar todos os arquivos de novo na mesma conversa.'],0,'O resumo leva só o que importa para uma conversa limpa, e o modelo volta a prestar atenção em tudo.','u-proj-2027'],
+['Onde guardar as regras de dashboard de um cliente, que você usa sempre?',['Na memória do Claude.','Copiadas em cada mensagem.','Num print de tela.','Nas instruções e nos arquivos de um projeto desse trabalho.'],3,'A memória guarda fatos sobre você entre conversas. Material de trabalho, como as regras de um cliente, fica melhor dentro do projeto.','u-proj-2027'],
+['Qual a diferença entre conversar com o Claude e usar o Cowork?',['Nenhuma, é só outro nome.','No Cowork o Claude trabalha com arquivos e pastas do seu computador para concluir uma tarefa, não só responde no chat.','Cowork é a versão paga do chat.','Cowork só serve para programar.'],1,'No chat você conversa; no Cowork você entrega uma tarefa e ele mexe nos arquivos para concluí-la.','u-cowork-simple']],
+abertas:[
+['Como você organizaria seus projetos no Claude para o seu trabalho? Diga quais projetos criaria e o que poria nas instruções de cada um.',''],
+['Quando você abre uma conversa nova e quando continua na mesma? Explique o porquê.',''],
+['Escolha uma tarefa sua e escreva o pedido ideal para o Claude, dizendo o formato em que quer receber a resposta.','']]},
+
+prompt:{mc:[
+['O que é engenharia de contexto?',['Escrever o prompt mais longo possível.','Escolher o que a IA precisa ver, porque a atenção dela é limitada.','Usar palavras técnicas no prompt.','Treinar um modelo novo com os seus dados.'],1,'O modelo tem um "orçamento de atenção". O trabalho é pôr na frente dele o que importa para a tarefa, e só isso.','pr-ctx'],
+['Por que colocar mais contexto nem sempre melhora a resposta?',['Porque o modelo cobra por palavra.','Porque o modelo ignora tudo depois da primeira linha.','Porque contexto demais dilui a atenção, e informação irrelevante atrapalha.','Porque o contexto apaga o que ele aprendeu no treino.'],2,'Quanto mais coisa no contexto, menos atenção cada parte recebe. O artigo chama isso de "context rot".','pr-ctx'],
+['Qual destes pedidos tende a dar o melhor resultado?',['“Faça um bom relatório, capricha.”','“Resuma isto.”','“Você é um especialista.”','“Resuma esta query para o gerente da área, em 5 tópicos, para eu colar no e-mail de amanhã”, com a query anexada.'],3,'Objetivo, público, formato e o material de verdade. Contexto concreto vale mais do que adjetivos.','pr-101'],
+['Para que serve dar um exemplo do resultado no prompt?',['Mostra o formato e o nível esperados, o que reduz o chute do modelo.','Deixa o prompt mais bonito.','Obriga o modelo a copiar o exemplo palavra por palavra.','Não ajuda em nada.'],0,'Exemplos (multishot) são uma das técnicas mais fortes do guia oficial: mostram em vez de descrever.','f-prompt'],
+['A resposta veio quase certa, só com a tabela longa demais. O que fazer?',['Apagar a conversa e começar do zero.','Corrigir em cima do que veio: “deixe a tabela mais curta e tire a coluna X”.','Reescrever o pedido inteiro.','Pedir para tentar de novo, sem dizer o que mudar.'],1,'Ajustar a partir do que já está bom é mais rápido e mantém o que acertou.','pr-tutorial']],
+abertas:[
+['Explique com as suas palavras a diferença entre engenharia de prompt e engenharia de contexto.',''],
+['Pegue um pedido que você fez à IA esta semana e reescreva usando o que aprendeu: objetivo, público, material e formato.','Cole o pedido antigo e o novo.'],
+['Quando faz sentido pedir para a IA te fazer perguntas antes de começar? Dê um exemplo.','']]},
+
+agentes:{mc:[
+['O que define um agente?',['Um chatbot com nome e personalidade.','Um modelo que usa ferramentas em loop: pensa, age, olha o resultado e repete.','Um modelo maior do que os outros.','Um script que roda sem IA.'],1,'O que muda é o loop com ferramentas: ele age, vê o efeito e decide o próximo passo.','a-effective'],
+['No artigo “Building effective agents”, qual a diferença entre workflow e agente?',['Workflow segue caminhos definidos no código; no agente, o próprio modelo decide os passos e as ferramentas.','Workflow usa IA e agente não.','São sinônimos.','Agente só roda na nuvem.'],0,'No workflow você desenha o caminho. No agente, o modelo escolhe o caminho enquanto trabalha.','a-effective'],
+['Qual a regra de ouro do artigo para quem vai construir com LLMs?',['Usar o maior número possível de agentes.','Nunca usar frameworks.','Começar pela solução mais simples e só adicionar complexidade quando ela trouxer ganho claro.','Começar direto pelo sistema multiagente.'],2,'Muitas vezes um bom prompt, ou um workflow simples, resolve. Agente custa mais e é mais difícil de prever.','a-effective'],
+['Por que a Anthropic dá “um computador” (terminal e arquivos) ao Claude no Agent SDK?',['Para ele minerar dados.','Para economizar tokens.','Porque o modelo não funciona sem internet.','Porque, com ferramentas genéricas como terminal e arquivos, ele resolve muitas tarefas, inclusive as que não são de código.'],3,'Com as mesmas ferramentas de uma pessoa no computador, ele busca contexto, age e confere o próprio trabalho.','a-sdk'],
+['O que um agente precisa para saber se acertou a tarefa?',['Mais tokens.','Uma forma de verificar o resultado, como rodar testes ou conferir a saída.','Um prompt mais longo.','Que outro modelo aprove tudo sempre.'],1,'O loop do artigo é: buscar contexto, agir e verificar. Sem verificação ele só acha que acertou.','a-sdk']],
+abertas:[
+['Explique o que é um agente usando um exemplo do seu trabalho.',''],
+['Pense numa tarefa sua: ela pede um workflow fixo ou um agente? Por quê?',''],
+['Que riscos aparecem quando você dá ferramentas a um modelo, e como reduzir esses riscos?','']]},
+
+cc:{mc:[
+['Você vai fazer uma mudança grande. Qual o fluxo recomendado?',['Pedir direto e aceitar tudo o que vier.','Entrar no modo plano, revisar o plano e só então deixar executar.','Escrever tudo à mão.','Abrir cinco sessões ao mesmo tempo.'],1,'O plano mostra o que ele entendeu antes de mexer em qualquer arquivo. Corrigir o plano é barato; corrigir o código, não.','c-best'],
+['Para que serve o CLAUDE.md?',['Guardar senhas do projeto.','É o log de erros do Claude.','Instruções do projeto que o Claude lê em toda sessão: comandos, padrões e regras.','Lista de arquivos que ele deve ignorar.'],2,'É a memória do projeto. O que você repetiria em toda sessão vai para lá.','c-best'],
+['Qual a diferença entre /clear e /compact?',['/clear apaga os arquivos do projeto e /compact compacta o código.','Fazem a mesma coisa.','/compact só existe nos planos pagos.','/clear começa do zero para outra tarefa; /compact resume a conversa para seguir na mesma tarefa com menos peso.'],3,'Tarefa nova: /clear. Mesma tarefa com a conversa pesada: /compact.','c-ctx'],
+['Por que fazer um commit no Git antes de pedir algo grande?',['Para ter um ponto para onde voltar se der errado.','Porque o Claude exige.','Para o código rodar mais rápido.','Para publicar o site.'],0,'O commit é o seu botão de desfazer. Se o resultado não prestar, você volta.','c-best'],
+['Qual atalho alterna os modos de permissão, incluindo o modo plano?',['Ctrl+C','Shift+Tab','Esc duas vezes','Ctrl+P'],1,'Shift+Tab passa pelos modos: normal, aceitar edições e plano.','c-boris']],
+abertas:[
+['O que você colocaria no CLAUDE.md de um projeto seu?','Liste comandos, padrões e regras.'],
+['Explique o fluxo explorar, planejar, implementar e commitar com um exemplo do seu trabalho.',''],
+['Como você percebe que a sessão está com contexto demais, e o que faz nessa hora?','']]},
+
+build:{mc:[
+['Antes de pedir ao Claude Code um app do zero, o que mais ajuda?',['Descrever bem o que o app deve fazer e montar um plano com ele.','Pedir “faça um app incrível”.','Escolher a cor do logo.','Instalar todas as bibliotecas possíveis.'],0,'Pasta vazia com pedido vago vira chute. Uma descrição clara e um plano revisado dão o rumo.','b-raw'],
+['O app deu erro. Qual a melhor forma de pedir a correção?',['Dizer só “não funcionou”.','Colar a mensagem de erro e contar o que você fez para chegar nela.','Apagar o projeto e começar de novo.','Trocar de modelo.'],1,'O erro exato e o passo a passo deixam ele achar a causa em vez de adivinhar.','b-raw'],
+['Qual o papel do CLAUDE.md num build do zero?',['Nenhum.','Substituir o README.','Registrar as decisões e os padrões do projeto para cada sessão nova começar sabendo onde está.','Guardar o código do app.'],2,'Num projeto que dura vários dias, ele é o que impede o agente de esquecer o que já foi decidido.','b-roadmap'],
+['Por que construir em passos pequenos, testando cada um?',['Porque o Claude não aceita pedidos grandes.','Para gastar menos internet.','Porque fica mais bonito.','Porque um erro pequeno é fácil de achar; num pedido gigante ele se perde no meio.'],3,'Passo pequeno, teste, commit. É o ritmo de quase todos os builds ao vivo.','b-nick4h'],
+['Para que servem os subagentes num build longo?',['Delegar tarefas paralelas ou de pesquisa, cada uma com seu próprio contexto, sem lotar a conversa principal.','Deixar o app mais rápido para quem usa.','Substituir os testes.','Publicar o site.'],0,'O subagente faz o trabalho pesado à parte e devolve só o resumo.','b-exampro']],
+abertas:[
+['Descreva um app pequeno que você construiria e liste os três primeiros pedidos que faria ao Claude Code.',''],
+['O que você aprendeu com os erros que aparecem nos builds ao vivo?',''],
+['Como você decide quando um pedido está grande demais e precisa ser quebrado?','']]},
+
+dados:{mc:[
+['Antes de levar um número para a reunião, como o Claude Code ajuda?',['Fazendo só o gráfico.','Conferindo os dados: nulos, duplicados e totais que batem com a fonte.','Confiando no primeiro resultado.','Arredondando para ficar bonito.'],1,'Um dos usos mais valiosos é a checagem antes da reunião, não só a análise.','d-ryan'],
+['Para gerar PowerPoint por código, no padrão visual da empresa, qual biblioteca Python se usa?',['pandas','streamlit','python-pptx, partindo de um template','matplotlib'],2,'Com um template da empresa, o python-pptx preenche os slides mantendo a identidade visual.','d-pptx'],
+['O que é o Streamlit?',['Um banco de dados.','Um editor de planilhas.','Um modelo de IA.','Uma biblioteca Python que transforma scripts em apps web de dados.'],3,'Com poucas linhas de Python você tem filtros, tabelas e gráficos num app que o time abre no navegador.','d-st'],
+['Para prototipar um dashboard com o Claude, que contexto dar?',['Só o nome do dashboard.','Nenhum, ele adivinha.','Quem vai usar, que perguntas o dashboard responde e uma amostra dos dados.','A cor favorita do cliente.'],2,'Público, perguntas e dados reais: é o que separa um dashboard útil de um bonito.','d-dash'],
+['Por que partir de um projeto inicial com CLAUDE.md pronto, como o da Squadbase?',['Ele já traz as regras e a organização para o agente trabalhar no padrão desde o começo.','Porque é obrigatório.','Para não precisar de Python.','Para o app nascer sem bugs.'],0,'Você copia a estrutura que já funciona e ajusta, em vez de explicar tudo do zero.','d-squad']],
+abertas:[
+['Escolha um relatório recorrente seu. Como o Claude Code poderia montá-lo sozinho?',''],
+['Que checagens você pediria antes de confiar numa análise feita pelo agente?',''],
+['Descreva um dashboard que você faria em Streamlit: quem usa, que perguntas responde e de onde vêm os dados.','']]},
+
+skills:{mc:[
+['O que é uma skill?',['Um plugin pago.','Um modelo treinado só para você.','Uma pasta com um SKILL.md: instruções (e às vezes scripts) que o agente carrega quando a tarefa pede.','Um atalho de teclado.'],2,'É uma receita escrita uma vez e reaproveitada sempre que aquele tipo de tarefa aparece.','s-acad-skills'],
+['Por que ter muitas skills instaladas não lota o contexto?',['O agente lê primeiro só o nome e a descrição de cada uma; o resto carrega quando a tarefa precisa.','Elas são comprimidas.','O contexto é infinito.','Ele carrega só uma por dia.'],0,'É a “revelação progressiva”: a descrição fica sempre à vista, o conteúdo só entra quando é usado. Por isso a descrição precisa ser boa.','s-acad-skills'],
+['Quando usar uma skill em vez do CLAUDE.md?',['São a mesma coisa.','CLAUDE.md para o que vale em toda sessão do projeto; skill para um tipo de tarefa que se repete, carregada só quando precisa.','Skill para regras gerais; CLAUDE.md para tarefas específicas.','Skill só serve para código.'],1,'Regra de sempre vai no CLAUDE.md. Procedimento de uma tarefa específica vira skill.','s-steer'],
+['Onde ver skills oficiais bem escritas, como a de pptx?',['No Stack Overflow.','Na loja de apps.','Não existem exemplos públicos.','No repositório anthropics/skills.'],3,'Ler skills prontas é o jeito mais rápido de aprender a escrever as suas.','s-anth'],
+['O que é um plugin no Claude Code?',['Um modelo novo.','Uma extensão do navegador.','Um pacote que junta skills, comandos e outras peças para instalar de uma vez.','Um tema visual.'],2,'O plugin é a forma de distribuir um conjunto de skills e comandos.','s-plugins']],
+abertas:[
+['Que tarefa sua viraria uma boa skill? Escreva a descrição de uma linha dela.',''],
+['Explique a diferença entre skill, CLAUDE.md e subagente.',''],
+['Esboce os passos que essa skill seguiria.','']]},
+
+mcp:{mc:[
+['O que é MCP?',['Um modelo da Anthropic.','Um padrão aberto para ligar o agente a sistemas de fora, como bancos de dados e ferramentas.','Uma linguagem de programação.','Um formato de planilha.'],1,'Model Context Protocol: um jeito único de plugar sistemas em qualquer agente compatível.','s-mcp'],
+['Como ligar o Claude ao Postgres da empresa com segurança?',['Com o usuário administrador.','Colando a senha no chat.','Com um usuário que só lê, sem poder alterar nada.','Copiando o banco inteiro para a conversa.'],2,'Se o banco recusa alterações, um erro do agente não vira estrago.','m-pgro'],
+['Num servidor MCP, o que são as tools (ferramentas)?',['Ações que o agente pode chamar, como rodar uma consulta.','Temas visuais.','Arquivos de log.','Os prompts do usuário.'],0,'Ferramentas são as ações; recursos são dados para ler; prompts são modelos prontos.','s-acad-mcp'],
+['Quem decide quando chamar uma ferramenta do MCP?',['O banco de dados.','O servidor MCP, sozinho.','Ninguém, ela roda o tempo todo.','O modelo, a partir da descrição da ferramenta e do seu pedido.'],3,'O modelo lê as descrições e escolhe. Você pode exigir aprovação antes de cada chamada.','m-how'],
+['Qual a vantagem de o MCP ser um padrão aberto?',['É mais rápido que SQL.','Um servidor feito uma vez funciona com vários apps e agentes compatíveis.','Não precisa de internet.','Só é grátis no Claude.'],1,'Igual a uma tomada padrão: quem fala MCP conecta.','s-mcp']],
+abertas:[
+['Que sistema do seu trabalho você ligaria ao Claude via MCP, e para quê?',''],
+['Explique o que acontece por baixo quando o Claude usa um conector.',''],
+['Que cuidados de acesso você tomaria antes de ligar esse sistema?','']]},
+
+orq:{mc:[
+['Por que vários agentes focados podem render mais do que um só?',['Cada um tem um contexto limpo e uma tarefa clara, e eles trabalham em paralelo.','Porque o modelo fica mais inteligente.','Porque sempre custa menos.','Porque ninguém precisa revisar.'],0,'Foco e paralelismo. O custo é coordenar e revisar o que cada um entregou.','o-addy'],
+['O que é um worktree do Git, nesse contexto?',['Um backup na nuvem.','Uma cópia de trabalho separada do mesmo repositório, para cada agente mexer sem atrapalhar o outro.','Um tipo de commit.','O gráfico das branches.'],1,'Cada agente na sua pasta e na sua branch; depois você junta.','o-better'],
+['Por onde Addy Osmani sugere começar?',['Por um enxame de vinte agentes.','Direto por times de agentes.','Por subagentes, antes de partir para times maiores.','Sem nenhum agente.'],2,'Subagentes são o degrau mais simples: o agente principal delega e recebe o resumo.','o-addy'],
+['No padrão orquestrador com trabalhadores, o que faz o orquestrador?',['Escreve todo o código sozinho.','Só roda os testes.','Aprova os pull requests.','Divide a tarefa, distribui para os trabalhadores e junta os resultados.'],3,'Ele é o gerente: quebra o trabalho, delega e integra.','o-patterns'],
+['O que é o T3 Code?',['Um modelo de IA.','Um app para rodar e coordenar vários agentes de código, em threads e worktrees.','Uma linguagem de programação.','Um curso pago.'],1,'Uma interface para vários agentes ao mesmo tempo, usando as assinaturas que você já tem.','o-t3vid']],
+abertas:[
+['Descreva uma tarefa que você dividiria entre três agentes e o papel de cada um.',''],
+['Que problemas aparecem quando vários agentes mexem no mesmo código, e como evitar?',''],
+['Quando NÃO vale a pena usar vários agentes?','']]},
+
+claw:{mc:[
+['O que é o OpenClaw (ex-Clawdbot)?',['Um modelo de IA.','Um assistente que fica ligado 24/7 no seu computador e é acionado por mensagem.','Um editor de código.','Um antivírus.'],1,'É um agente que mora na sua máquina e responde a mensagens, sem você abrir nada.','w-gary'],
+['Por que ele exige atenção à segurança?',['Porque é pago.','Porque gasta muita bateria.','Porque tem acesso amplo à máquina e recebe mensagens de fora, o que abre espaço para ataques.','Porque só roda em Linux.'],2,'Acesso total mais conteúdo de fora é a combinação perigosa vista na estação Segurança.','w-eweek'],
+['Qual prática reduz o risco?',['Rodar numa máquina ou conta separada, com acesso só ao necessário.','Dar acesso de administrador.','Deixar aberto na internet.','Desligar os logs.'],0,'Isolar e limitar: se algo der errado, o estrago fica pequeno.','w-eweek'],
+['Como ele se diferencia do Claude Code?',['Não se diferencia.','Claude Code só roda na nuvem.','O OpenClaw é feito só para programar.','Claude Code você abre para uma tarefa; o OpenClaw fica ligado esperando mensagens e age sozinho.'],3,'Um é ferramenta de trabalho que você abre; o outro é assistente sempre ligado.','w-clear']],
+abertas:[
+['Que tarefa sua um assistente ligado 24/7 faria? Valeria o risco?',''],
+['Liste as regras de segurança que você definiria antes de instalar um assistente assim.','']]},
+
+outros:{mc:[
+['Qual a principal diferença de jeito entre Claude Code, Cursor e Codex?',['Terminal, editor de código e nuvem: cada um encaixa num jeito de trabalhar.','Só o preço.','Só um deles usa IA.','Nenhuma.'],0,'A pergunta certa é qual combina com o seu jeito de trabalhar, não qual é “a melhor”.','ot-fit'],
+['Por que comparar fazendo a mesma tarefa nas três?',['Para gastar todos os créditos.','Porque é obrigatório.','Para ver diferenças reais no mesmo problema, e não em demonstrações diferentes.','Para escolher a mais bonita.'],2,'Mesma tarefa, mesmas condições: assim a comparação vale.','ot-3x'],
+['Além da qualidade, o que pesa na escolha?',['Nada.','Preço, limites de uso e quais modelos cada uma oferece.','O logo.','O número de seguidores.'],1,'Duas ferramentas boas podem custar e limitar de jeitos bem diferentes.','ot-cost'],
+['O que evita trocar de ferramenta toda semana?',['Seguir o hype.','Usar as três ao mesmo tempo, sempre.','Não usar nenhuma.','Escolher uma, aprender bem e comparar só quando houver uma necessidade concreta.'],3,'Profundidade numa ferramenta rende mais do que superficialidade em várias.','ot-fit']],
+abertas:[
+['Para o seu trabalho, qual ferramenta você escolheria hoje e por quê?',''],
+['Que teste simples você faria para comparar duas ferramentas?','']]},
+
+auto:{mc:[
+['O que dá para fazer no app do Claude sem abrir terminal?',['Nada além de conversar.','Só gerar imagens.','Trabalhar com pastas do computador, usar conectores e agendar tarefas.','Só programar.'],2,'O app faz trabalho de verdade com seus arquivos e apps, não só conversa.','au-full'],
+['Antes de deixar uma tarefa agendada rodar sozinha, o que fazer?',['Rodar a primeira vez, conferir o resultado e saber onde ele fica.','Nada.','Desligar o computador.','Apagar o histórico.'],0,'A primeira execução assistida mostra se o pedido está claro o bastante para rodar sem você.','au-sched'],
+['Que tipo de tarefa combina com agendamento?',['Algo que você faz uma vez na vida.','Uma tarefa repetitiva com passos claros, como um resumo semanal.','Uma decisão delicada, sem revisão.','Conversar com um cliente.'],1,'Repetitiva e com passos claros: é aí que a automação economiza tempo sem risco.','au-sched'],
+['Para que servem os conectores?',['Mudar o tema do app.','Aumentar o limite de uso.','Ligar o Wi-Fi.','Dar acesso a apps como Drive, e-mail e agenda, para o Claude ler ou agir neles.'],3,'Com conectores, o Claude busca e age onde seus dados já estão.','au-step']],
+abertas:[
+['Descreva uma tarefa da sua semana que você agendaria no Claude.',''],
+['Que conectores você usaria e o que pediria com eles?','']]},
+
+seg:{mc:[
+['O que é prompt injection?',['Instruções escondidas em conteúdo de fora (página, PDF, e-mail) que tentam mandar no agente.','Um bug do Python.','Injetar mais tokens no prompt.','Um tipo de vacina digital.'],0,'O agente lê o conteúdo como texto e pode obedecer a ordens que vieram de lá.','se-guide'],
+['Quais são as três peças da “lethal trifecta”?',['Modelo, prompt e resposta.','Acesso a dados privados, contato com conteúdo não confiável e capacidade de enviar dados para fora.','Senha, usuário e servidor.','CPU, memória e disco.'],1,'Com as três juntas, um texto malicioso consegue fazer o agente vazar seus dados.','se-trifecta'],
+['Como quebrar a trifecta?',['Usar um modelo maior.','Pedir para o agente tomar cuidado.','Tirar pelo menos uma das três peças.','Usar o modo escuro.'],2,'Pedir cuidado não basta. Tirar uma peça, como o envio para fora, fecha a porta.','se-trifecta'],
+['Onde guardar uma chave de API que o agente precisa usar?',['Colada no chat.','Num arquivo do repositório público.','Num print.','Numa variável de ambiente, fora do chat e do código.'],3,'O que entra no chat ou no repositório pode vazar. Variável de ambiente fica só na máquina.','se-guide'],
+['Ao ligar o agente ao banco de dados, que usuário usar?',['Um usuário que só lê.','O administrador.','O de outra pessoa.','Nenhum, sem senha.'],0,'Menor acesso possível: se ele não pode alterar, não pode estragar.','se-pgro']],
+abertas:[
+['Imagine um agente seu que lê e-mails e consulta o banco. Onde está o risco e o que você mudaria?',''],
+['Explique prompt injection para um colega, com um exemplo.',''],
+['Que tipo de comando você nunca aprovaria sem ler antes?','']]}
 };
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const done=Object.fromEntries(ESTUDADOS.map(id=>[id,1]));
