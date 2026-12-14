@@ -24,7 +24,7 @@ html{scroll-padding-top:24px}
 <body>
 
 <style>
-.top{padding:34px 0 8px}
+.top{padding:24px 0 4px}
 .top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
 .top h1{font-size:clamp(32px,4.6vw,48px)}
 .top p{margin:10px 0 0;color:var(--mute);max-width:58ch}
@@ -40,7 +40,7 @@ html{scroll-padding-top:24px}
   <div class="wrap">
     <div>
       <h1>Mapa de estudos: IA, agentes e Claude Code</h1>
-      <p>Cada estação é uma trilha de materiais gratuitos. Siga a linha azul na ordem; as linhas amarela e verde saem dela quando você estiver pronto. Clique numa estação para abrir.</p>
+      <p>Cada estação é uma trilha de materiais gratuitos. Siga a linha azul na ordem; as linhas amarela e verde saem dela quando você estiver pronto. Clique numa estação para abrir os materiais.</p>
     </div>
     <div class="prog" aria-live="polite">
       <strong id="pNum">0 de 0</strong> <span>materiais estudados</span>
@@ -51,7 +51,24 @@ html{scroll-padding-top:24px}
 </header>
 
 <style>
-.mapbox{padding:18px 0 8px}
+.tabs{border-bottom:1px solid var(--hair);margin-top:8px}
+.tabs .wrap{display:flex;gap:6px}
+.tabs button{border:0;background:none;cursor:pointer;height:48px;padding:0 16px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+.tabs button i{width:10px;height:10px;border-radius:50%;border:2.5px solid currentColor}
+.tabs button[aria-selected=true] i{border-color:var(--blue)}
+[hidden]{display:none!important}
+</style>
+<nav class="tabs" aria-label="Seções do site"><div class="wrap" role="tablist">
+  <button role="tab" id="tab-mapa" data-tab="mapa" aria-controls="pg-mapa" aria-selected="true"><i></i>Mapa</button>
+  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i>Trilhas e materiais</button>
+</div></nav>
+
+<div id="pg-mapa" role="tabpanel" aria-labelledby="tab-mapa">
+
+<style>
+.mapbox{padding:8px 0 8px}
 .mapbox svg{display:block;width:100%;min-width:900px;height:auto}
 .mapbox .scroll{margin:0 calc(-1*clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px)}
 .track{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
@@ -112,14 +129,25 @@ html{scroll-padding-top:24px}
     </ul>
   </div>
 </section>
+</div>
 
 <style>
-.course{padding:40px 0 56px}
+.course{padding:28px 0 56px}
 .course>.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
 @media(max-width:900px){.course>.wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
 .rail{position:sticky;top:20px}
 @media(max-width:900px){.rail{position:static}}
 .rail h2{font-size:15px;color:var(--mute);font-weight:700;margin:0 0 10px}
+.rail details{margin:0 0 6px}
+.rail summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14.5px;font-weight:700;color:var(--mute);border-radius:6px}
+.rail summary::-webkit-details-marker{display:none}
+.rail summary:hover{color:var(--ink)}
+.rail summary i{flex:none;width:25px;height:5px;border-radius:3px;background:var(--lc)}
+.rail summary b{flex:1;font-weight:700}
+.rail summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .2s}
+.rail details[open] summary{color:var(--ink)}
+.rail details[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.rail details ol{margin:4px 0 12px}
 .rail ol{list-style:none;margin:0 0 18px;padding:0;position:relative}
 .rail ol::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--lc)}
 .rail button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:7px 8px 7px 0;cursor:pointer;border-radius:6px;position:relative}
@@ -200,6 +228,7 @@ button.tt:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border
 .next .fw{margin-left:auto;text-align:right;background:var(--ink);border-color:var(--ink);color:#fff}
 .next .fw small{color:#c3c7d0}
 </style>
+<div id="pg-trilhas" role="tabpanel" aria-labelledby="tab-trilhas" hidden>
 <section class="course" id="curso">
   <div class="wrap">
     <aside class="rail" id="rail" aria-label="Estações"></aside>
@@ -217,6 +246,7 @@ button.tt:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border
     </div>
   </div>
 </section>
+</div>
 
 <style>
 footer{border-top:1px solid var(--hair);padding:26px 0 46px;color:var(--mute);font-size:14px}
@@ -452,7 +482,7 @@ function drawMap(){
 /* state */
 let cur='fund',filt='all',q='';
 function railHTML(){
-  return GROUPS.map(([ln,ids])=>`<h2>${LINES[ln].name}</h2><ol style="--lc:${LINES[ln].c}">${ids.map(id=>`<li><button data-go="${id}" id="r-${id}"><span class="dot"></span><span class="rn">${NAMES[id]}</span><span class="rc" id="rc-${id}"></span></button></li>`).join('')}</ol>`).join('');
+  return GROUPS.map(([ln,ids])=>`<details data-ln="${ln}" style="--lc:${LINES[ln].c}"><summary><i></i><b>${LINES[ln].name}</b></summary><ol>${ids.map(id=>`<li><button data-go="${id}" id="r-${id}"><span class="dot"></span><span class="rn">${NAMES[id]}</span><span class="rc" id="rc-${id}"></span></button></li>`).join('')}</ol></details>`).join('');
 }
 function row(r){
   const d=!!done[r.id],l=lc(r.t);
@@ -498,27 +528,39 @@ function counts(){
 function mnav(){
   $('mnav').innerHTML=ORDER.map(id=>`<button data-go="${id}" style="--lc:${lc(id).c}" aria-current="${id===cur}"><i></i>${NAMES[id]}</button>`).join('');
 }
+/* abas: Mapa e Trilhas */
+let tab='mapa';
+function showTab(t){
+  tab=t;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $('pg-mapa').hidden=t!=='mapa';$('pg-trilhas').hidden=t!=='trilhas';
+  const h=t==='trilhas'?'#'+cur:location.pathname+location.search;
+  if(location.hash!==(t==='trilhas'?'#'+cur:''))history.replaceState(null,'',h);
+}
 function select(id,scroll){
   if(!byId[id])return;
+  const ln=ST[id][0],lineChanged=!byId[cur]||ST[cur][0]!==ln||!document.querySelector('.rail details[open]');
   cur=id;q='';$('q').value='';
+  if(lineChanged)document.querySelectorAll('.rail details').forEach(d=>d.open=d.dataset.ln===ln);
   document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.dataset.t===id));
   document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
   mnav();panel();counts();
-  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
-  if(scroll)$('curso').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  if(scroll){showTab('trilhas');if(scrollY>0)scrollTo(0,0)}
+  else if(tab==='trilhas'&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   $('mnav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});
 }
 
 drawMap();
 $('rail').innerHTML=railHTML();
 document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,!g.closest('.rail')&&!g.closest('.mnav'));return}
+  const tb=e.target.closest('[data-tab]');if(tb){if(tb.dataset.tab!==tab){showTab(tb.dataset.tab);scrollTo(0,0)}return}
+  const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,true);return}
   const s=e.target.closest('.st');if(s)select(s.dataset.t,true);
   const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));panel()}
 });
 $('map').addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(s.dataset.t,true)}});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();panel()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==cur)select(h,true)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h])select(h,true);else if(h==='trilhas')showTab('trilhas')});
 
 /* player: um aberto por vez, iframe criado só no clique */
 const byItem=Object.fromEntries(all.map(r=>[r.id,r]));
@@ -542,6 +584,7 @@ $('panel').addEventListener('click',e=>{
 });
 const h0=location.hash.slice(1);
 select(byId[h0]?h0:'fund',false);
+if(byId[h0]||h0==='trilhas')showTab('trilhas');
 }
 </script>
 </body>
