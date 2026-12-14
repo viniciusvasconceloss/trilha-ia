@@ -45,7 +45,8 @@ html{scroll-padding-top:24px}
 
 <style>
 .tabs{border-bottom:1px solid var(--hair);margin-top:8px}
-.tabs .wrap{display:flex;gap:6px}
+.tabs .wrap{display:flex;gap:6px;align-items:center}
+.tabs .tl{display:flex;gap:6px}
 .tabs button{border:0;background:none;cursor:pointer;height:48px;padding:0 16px;font-size:16px;font-weight:700;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
@@ -53,9 +54,10 @@ html{scroll-padding-top:24px}
 .tabs button[aria-selected=true] i{border-color:var(--blue)}
 [hidden]{display:none!important}
 </style>
-<nav class="tabs" aria-label="Seções do site"><div class="wrap" role="tablist">
+<nav class="tabs" aria-label="Seções do site"><div class="wrap"><div class="tl" role="tablist">
   <button role="tab" id="tab-mapa" data-tab="mapa" aria-controls="pg-mapa" aria-selected="true"><i></i>Mapa</button>
-  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i>Trilhas e materiais</button>
+  <button role="tab" id="tab-trilhas" data-tab="trilhas" aria-controls="pg-trilhas" aria-selected="false"><i></i><span>Trilhas<span class="tx"> e materiais</span></span></button></div>
+  <button type="button" class="aibtn" id="ai-open" aria-controls="ai" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" fill="currentColor"/></svg><span class="tx">Perguntar à IA</span></button>
 </div></nav>
 
 <div id="pg-mapa" role="tabpanel" aria-labelledby="tab-mapa">
@@ -672,6 +674,7 @@ function ytEmbed(url){
   if(u.pathname==='/playlist'&&l)return'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(l)+'&autoplay=1&rel=0';
   return null;
 }
+const SPARK='<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.4 4.4 1.6-4.4 1.6L8 13.5 6.4 9.1 2 7.5l4.4-1.6z" fill="currentColor"/></svg>';
 const PLAY='<svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
 
 /* map */
@@ -704,7 +707,7 @@ function row(r){
   return `<li class="it${d?' done':''}" style="--lc:${l.c}" data-id="${r.id}">
   <span class="mk" role="img" aria-label="${d?'Estudado':'Ainda não estudado'}"></span>
   <div>${ytEmbed(r.url)?`<button class="tt" type="button" data-play="${esc(r.id)}" aria-expanded="false" aria-controls="pv-${esc(r.id)}">${esc(r.title)}<span class="pl">${PLAY}</span></button>`:`<a class="tt" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}${OUT}</a>`}
-  <div class="mt"><span class="k">${ico(r.kind)}${esc(r.kind)}</span>${r.by!=='YouTube'||r.kind==='Canal'?`<span>${esc(r.by)}</span>`:''}${r.dur!=='—'&&r.dur!=='leitura'&&r.dur!=='consulta'&&r.dur!=='código'?`<span>${esc(r.dur)}</span>`:''}${r.lang==='PT'?'<span>em português</span>':''}</div>
+  <div class="mt"><span class="k">${ico(r.kind)}${esc(r.kind)}</span>${r.by!=='YouTube'||r.kind==='Canal'?`<span>${esc(r.by)}</span>`:''}${r.dur!=='—'&&r.dur!=='leitura'&&r.dur!=='consulta'&&r.dur!=='código'?`<span>${esc(r.dur)}</span>`:''}${r.lang==='PT'?'<span>em português</span>':''}<button class="ask" type="button" data-ask="${esc(r.id)}">${SPARK}Perguntar à IA</button></div>
   <p class="wy">${esc(r.why)}</p><div class="player" id="pv-${esc(r.id)}" hidden></div></div></li>`;
 }
 const pass=r=>filt==='all'||(filt==='done')===!!done[r.id];
@@ -893,10 +896,130 @@ $('panel').addEventListener('input',e=>{
   avS().ans[+k]=e.target.value;
   const p=avPrompt();$('av-pre').textContent=p;$('av-claude').href=claudeURL(p);
 });
+window.TRILHA={get cur(){return cur},byItem,byId,NAMES,LINES,ST};
 const h0=location.hash.slice(1);
 select(byId[h0]?h0:'fund',false);
 if(byId[h0]||h0==='trilhas')showTab('trilhas');
 }
 </script>
+<!-- Perguntar à IA: monta a pergunta com o contexto da estação e do material e abre no Claude.ai ou no ChatGPT (usa as assinaturas, sem chave). -->
+<style>
+.tabs .aibtn{margin-left:auto;height:38px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;color:var(--ink);font-size:15px;margin-bottom:0}
+.tabs .aibtn:hover{border-color:var(--ink)}
+@media(max-width:560px){.tabs .tl{min-width:0;overflow-x:auto;scrollbar-width:none}.tabs .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.tabs .aibtn{width:40px;padding:0;justify-content:center}}
+.tabs .aibtn[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mt .ask{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:var(--blue);padding:2px 0}
+.mt .ask:hover{text-decoration:underline}
+.mt .ask:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+@media(min-width:900px){body.ai-on{padding-right:min(420px,40vw)}}
+.ai{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);z-index:40;background:#fff;border-left:1px solid var(--hair);box-shadow:-12px 0 32px rgba(20,25,40,.08);display:flex;flex-direction:column;font-size:15px;overflow-y:auto}
+.ai-h{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--hair)}
+.ai-h h2{font-size:19px;flex:1}
+.ai-x{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:8px}
+.ai-x:hover{background:var(--soft)}
+.ai-x:focus-visible{outline:3px solid var(--focus)}
+.ai-b{padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px}
+.ai-c{padding:10px 12px;background:var(--soft);border-radius:10px;font-size:14px;color:var(--mute);border-left:4px solid var(--lc,#2350d8);line-height:1.45}
+.ai-c b{color:var(--ink)}
+.ai-lb{font-size:13.5px;font-weight:800;color:var(--mute);margin:0 0 -6px}
+.ai-q{display:flex;flex-wrap:wrap;gap:6px}
+.ai-q button{border:1.5px solid var(--hair);background:#fff;border-radius:20px;height:34px;padding:0 12px;font-size:14px;font-weight:700;cursor:pointer}
+.ai-q button:hover{border-color:var(--ink)}
+.ai-q button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ai-b textarea{width:100%;min-height:150px;resize:vertical;border:1.5px solid var(--hair);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;line-height:1.5}
+.ai-b textarea:focus{border-color:var(--blue);outline:none}
+.ai-go{display:flex;flex-wrap:wrap;gap:8px}
+.ai-go a,.ai-go button{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1.5px solid var(--hair);background:#fff;color:var(--ink)}
+.ai-go a:hover,.ai-go button:hover{border-color:var(--ink)}
+.ai-go .pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.ai-go .pri:hover{background:#000}
+.ai-go i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.ai-n{margin:0;font-size:13px;color:var(--mute);line-height:1.45}
+.ai details{font-size:13.5px;color:var(--mute)}
+.ai summary{cursor:pointer;font-weight:700}
+.ai pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0 0;color:#2f343e}
+</style>
+
+<aside class="ai" id="ai" hidden aria-labelledby="ai-title">
+  <div class="ai-h"><h2 id="ai-title">Perguntar à IA</h2>
+    <button class="ai-x" id="ai-close" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="ai-b">
+    <div class="ai-c" id="ai-c"></div>
+    <p class="ai-lb" id="ai-lb">O que você quer?</p>
+    <div class="ai-q" id="ai-q" role="group" aria-labelledby="ai-lb">
+      <button data-q="explicar">Explicar simples</button><button data-q="quiz">Me fazer perguntas</button><button data-q="termo">Definir um termo</button><button data-q="mapa">Onde isso entra?</button>
+    </div>
+    <textarea id="ai-t" aria-label="Sua pergunta" placeholder="Escreva sua pergunta ou escolha uma opção acima"></textarea>
+    <div class="ai-go">
+      <a class="pri" id="ai-claude" target="_blank" rel="noopener" style="--c:#d97757"><i></i>Abrir no Claude</a>
+      <a id="ai-gpt" target="_blank" rel="noopener" style="--c:#10a37f"><i></i>Abrir no ChatGPT</a>
+      <button type="button" id="ai-copy">Copiar</button>
+    </div>
+    <p class="ai-n" id="ai-n">Abre numa nova guia com a pergunta e o contexto já escritos. Confira e envie por lá: usa a sua assinatura, sem custo extra.</p>
+    <details><summary>Ver o texto completo</summary><pre id="ai-pre"></pre></details>
+  </div>
+</aside>
+
+<script>
+{
+const $=id=>document.getElementById(id),D=window.TRILHA;
+let item=null,st=null;
+const TPL={
+  explicar:'Me explique isso de forma simples, como para quem está começando, com um exemplo concreto.',
+  quiz:'Me faça 3 perguntas para checar se eu entendi. Uma por vez: espere minha resposta, corrija com calma e só então faça a próxima.',
+  termo:'Defina o termo "" para o meu glossário: uma frase curta, depois uma explicação simples, um exemplo e como ele se liga a esta estação.',
+  mapa:'Como este assunto se liga ao resto da minha trilha? O que eu preciso saber antes e o que ele prepara para depois?'};
+function context(){
+  const L=[];
+  if(st){const t=D.byId[st],l=D.LINES[D.ST[st][0]];L.push(`Estação: ${t.name} (${l.name}). ${t.intro}`)}
+  if(item)L.push(`Material: "${item.title}" (${item.kind}, ${item.by}): ${item.url}\nSobre ele: ${item.why}`);
+  if(st&&!item&&D.byId[st].items.length)L.push('Materiais da estação: '+D.byId[st].items.map(i=>i[1]).join('; ')+'.');
+  return L;
+}
+function full(){
+  const q=$('ai-t').value.trim();
+  return ['Estou estudando IA, agentes e Claude Code numa trilha pessoal em formato de mapa de metrô (https://viniciusvasconceloss.github.io/trilha-ia/).',
+    ...context(),'Responda em português, de forma simples e direta.',q?'\nMinha pergunta: '+q:''].filter(Boolean).join('\n');
+}
+function sync(){
+  const p=full();
+  $('ai-claude').href='https://claude.ai/new?q='+encodeURIComponent(p);
+  $('ai-gpt').href='https://chatgpt.com/?q='+encodeURIComponent(p);
+  $('ai-pre').textContent=p;
+}
+function showCtx(){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('ai-c').style.setProperty('--lc',st?D.LINES[D.ST[st][0]].c:'#1c1f26');
+  $('ai-c').innerHTML=st?`Vai junto com a pergunta: <b>Estação ${esc(D.NAMES[st])}</b>${item?`, material <b>${esc(item.title)}</b>`:''}.`:'Pergunta geral, sem estação. Abra pela aba Trilhas ou por um material para mandar o contexto junto.';
+}
+function open(it){
+  item=it||null;
+  st=item?item.t:($('pg-trilhas').hidden?null:D.cur);
+  $('ai').hidden=false;document.body.classList.add('ai-on');$('ai-open').setAttribute('aria-expanded','true');
+  showCtx();sync();$('ai-t').focus();
+}
+function close(){$('ai').hidden=true;document.body.classList.remove('ai-on');$('ai-open').setAttribute('aria-expanded','false');$('ai-open').focus()}
+$('ai-open').onclick=()=>$('ai').hidden?open(null):close();
+$('ai-close').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ai').hidden&&!document.body.classList.contains('theater')&&!document.body.classList.contains('lights'))close()});
+$('ai-q').onclick=e=>{
+  const b=e.target.closest('[data-q]');if(!b)return;
+  $('ai-q').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const t=$('ai-t');t.value=TPL[b.dataset.q];t.focus();
+  const k=t.value.indexOf('""');if(k>=0)t.setSelectionRange(k+1,k+1);
+  sync();
+};
+$('ai-t').addEventListener('input',()=>{$('ai-q').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));sync()});
+$('ai-copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(full());$('ai-copy').textContent='Copiado'}catch(e){$('ai-copy').textContent='Não deu para copiar'}
+  setTimeout(()=>$('ai-copy').textContent='Copiar',1800);
+};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-ask]');if(a){open(D.byItem[a.dataset.ask]);return}
+  if(!$('ai').hidden&&e.target.closest('[data-go],.st,[data-tab]'))setTimeout(()=>{item=null;st=$('pg-trilhas').hidden?null:D.cur;showCtx();sync()});
+});
+}
+</script>
+
 </body>
 </html>
