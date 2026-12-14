@@ -352,7 +352,7 @@ body.theater .it.open .player .fr{border-radius:8px}
 .dic-az{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 0;padding:0;list-style:none}
 .dic-az a,.dic-az span{display:grid;place-items:center;width:30px;height:32px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}
 .dic-az a:hover{background:var(--soft)}
-.dic-az span{color:var(--hair)}
+.dic-az span{color:var(--hair2,var(--hair))}
 .dic-n{margin:14px 0 0;font-size:13.5px;color:var(--mute)}
 .dic-l{margin:0;padding:0}
 .dic-l h3{font-family:var(--g-serif);font-size:30px;font-weight:700;margin:26px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink);scroll-margin-top:20px}
@@ -365,7 +365,7 @@ body.theater .it.open .player .fr{border-radius:8px}
 .hw-tema{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);vertical-align:2px}
 .dic-row .df{display:block;margin-top:3px;font-family:var(--g-serif);font-size:16.5px;line-height:1.5;color:var(--g-ink2)}
 .dic-hits+.gask{margin-top:22px}
-.gask{margin:4px 0 0;border:1.5px dashed var(--hair);border-radius:14px;padding:20px 22px;background:var(--g-card)}
+.gask{margin:4px 0 0;border:1.5px dashed var(--hair2,var(--hair));border-radius:14px;padding:20px 22px;background:var(--g-card)}
 .gask h3{font-family:var(--g-serif);font-size:21px;margin:0 0 6px}
 .gask p{margin:0 0 14px;color:var(--g-ink2);font-size:15.5px}
 .gask small{display:block;margin-top:10px;color:var(--mute);font-size:13.5px}
@@ -417,7 +417,7 @@ body.theater .it.open .player .fr{border-radius:8px}
 .gterm:hover{background:var(--soft);border-radius:3px}
 .gterm:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:3px}
 /* gaveta lateral: redimensionável no computador (alça na borda esquerda) */
-#gdrawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(var(--gw,32vw),100vw);min-width:min(400px,100vw);background:var(--g-card);border-left:1px solid var(--hair);box-shadow:-12px 0 32px rgba(0,0,0,.14);transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column}
+#gdrawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(var(--gw,32vw),100vw);min-width:min(400px,100vw);background:var(--g-card);border-left:1px solid var(--hair);box-shadow:-12px 0 32px var(--shadow,rgba(0,0,0,.14));transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility 0s .25s;display:flex;flex-direction:column}
 #gdrawer.open{transform:none;visibility:visible;transition:transform .25s}
 #gdrawer.drag{transition:none;user-select:none}
 #gdrawer>header{display:flex;align-items:center;gap:8px;padding:14px 16px 12px 22px;border-bottom:1px solid var(--hair)}
@@ -1348,14 +1348,6 @@ document.addEventListener('click',e=>{
 html[data-theme=dark] .thbtn .sun{display:block}
 html[data-theme=dark] body{-webkit-font-smoothing:antialiased}
 html[data-theme=dark] .logo rect{fill:#1f232a}
-/* glossário atual no escuro (o bloco dele não usa variáveis ainda) */
-html[data-theme=dark] .gopen,html[data-theme=dark] .gcards button,html[data-theme=dark] #gdrawer,html[data-theme=dark] #gdrawer .x,html[data-theme=dark] #gdrawer .gq2,html[data-theme=dark] .gchips button{background:var(--card)}
-html[data-theme=dark] #gdrawer{box-shadow:-12px 0 32px var(--shadow)}
-html[data-theme=dark] .gsec h3 i{background:var(--bg)}
-html[data-theme=dark] .gintro p,html[data-theme=dark] .gcards span,html[data-theme=dark] .gsec p,html[data-theme=dark] .gsec .tips p{color:var(--ink2)}
-html[data-theme=dark] .gbtn{color:var(--on-ink)}
-html[data-theme=dark] .gbtn:hover{background:var(--ink);opacity:.9}
-html[data-theme=dark] .gask{border-color:var(--hair2)}
 </style>
 <script>
 {
