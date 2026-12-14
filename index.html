@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha de IA e Claude Code</title>
+<meta name="claude:search" content="Mapa de estudos sobre IA, agentes, orquestração e Claude Code desenhado como um mapa de metrô: cada estação é uma trilha com vídeos, cursos, artigos e repositórios gratuitos. A pessoa clica numa estação, abre a lista de materiais e marca o que já estudou, e as estações se preenchem conforme o progresso. Parece um roadmap, um curso online e uma checklist de estudos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f4f5f7;--ink:#1c1f26;--mute:#5d6371;--hair:#e3e5ea;--blue:#2350d8;--yel:#f0a500;--yeltx:#9a6400;--gray:#8d939e;--focus:#2350d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:34px 0 8px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(32px,4.6vw,48px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:58ch}
+.prog{flex:0 1 340px;width:100%}
+.prog strong{font-size:17px;font-weight:700}
+.prog span{color:var(--mute);font-size:14px}
+.seg{display:flex;gap:3px;margin-top:8px;height:8px}
+.seg i{display:block;height:100%;border-radius:2px;background:var(--hair);position:relative;overflow:hidden}
+.seg i b{position:absolute;inset:0 auto 0 0;width:0;transition:width .35s}
+.save{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Mapa de estudos: IA, agentes e Claude Code</h1>
+      <p>Cada estação é uma trilha de materiais gratuitos. Siga a linha azul na ordem; as linhas amarela e verde saem dela quando você estiver pronto. Clique numa estação para abrir.</p>
+    </div>
+    <div class="prog" aria-live="polite">
+      <strong id="pNum">0 de 0</strong> <span>materiais estudados</span>
+      <div class="seg" id="seg"></div>
+      <div class="save" id="saveMsg">Progresso atualizado a cada material concluído.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.mapbox{padding:18px 0 8px}
+.mapbox svg{display:block;width:100%;min-width:900px;height:auto}
+.mapbox .scroll{margin:0 calc(-1*clamp(16px,4vw,40px));padding:0 clamp(16px,4vw,40px)}
+.track{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.st{cursor:pointer}
+.st .halo{fill:none;stroke:var(--ink);stroke-width:2;opacity:0;transition:opacity .2s}
+.st.on .halo{opacity:1}
+.st:hover .halo{opacity:.35}
+.st:focus{outline:none}
+.st:focus-visible .halo{opacity:1;stroke:var(--focus);stroke-width:3}
+.st .ring{fill:#fff;stroke-width:5}
+.st .pie{fill:none;stroke-width:13;transition:stroke-dasharray .4s}
+.st .ck{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.st.full .ck{opacity:1}
+.st .nm{font:700 15px Overpass,sans-serif;fill:var(--ink)}
+.st .ct{font:500 12.5px Overpass,sans-serif;fill:var(--mute)}
+.lname{font:700 13px Overpass,sans-serif}
+.start{font:600 12.5px Overpass,sans-serif;fill:var(--blue)}
+.legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0;padding:0;font-size:14.5px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:8px}.legend b{color:var(--ink);font-weight:700}
+.legend i{width:28px;height:7px;border-radius:4px}.legend .dash{background:radial-gradient(circle,#8d939e 2.5px,transparent 3px) 0 50%/9px 7px repeat-x}
+.hint{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+@media(min-width:900px){.hint{display:none}}
+</style>
+<section class="mapbox" aria-label="Mapa das trilhas">
+  <div class="wrap">
+    <div class="scroll"><svg id="map" viewBox="0 0 1320 400" role="img" aria-label="Mapa em forma de metrô. Linha azul, na ordem: Fundamentos, Claude no dia a dia, Prompt e contexto, Agentes, Claude Code, Builds do zero, Seu trabalho. Linha amarela, saindo de Claude Code: Skills, MCP e dados, Orquestração, OpenClaw. Linha verde, saindo de Agentes: Outros agentes, Automatizar, Segurança. Ramal cinza: Em português e Canais."></svg></div>
+    <ul class="legend"><li><i style="background:#2350d8"></i><b>Linha azul</b> o essencial, na ordem</li><li><i style="background:#f0a500"></i><b>Linha amarela</b> avançado, sai do Claude Code</li><li><i style="background:#1e9e5a"></i><b>Linha verde</b> além do Claude, sai de Agentes</li><li><i class="dash"></i><b>Ramal cinza</b> extras</li></ul>
+    <p class="hint">Arraste o mapa para o lado para ver todas as estações.</p>
+  </div>
+</section>
+
+<style>
+.how{background:var(--soft);padding:34px 0 38px;margin-top:20px}
+.how h2{font-size:24px;margin-bottom:6px}
+.how>.wrap>p{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
+.layers li{padding:4px 22px 4px 0;margin-right:22px;border-right:1px solid #d9dce2}
+.layers li:last-child{border:0;margin:0}
+.layers h3{font-size:18px;margin-bottom:6px}
+.layers p{margin:0 0 10px;font-size:15px;line-height:1.5;color:#3b404b}
+.layers button{all:unset;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--blue);border-bottom:2px solid currentColor;padding-bottom:1px}
+.layers button.y{color:var(--yeltx)}
+.layers button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.layers small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+@media(max-width:1000px){.layers{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}.layers li{border:0;margin:0}}
+@media(max-width:560px){.layers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how">
+  <div class="wrap">
+    <h2>Como as peças se encaixam</h2>
+    <p>Cada camada usa a anterior. O agente é um modelo com mãos; o orquestrador comanda vários agentes.</p>
+    <ul class="layers">
+      <li><small>Camada 1</small><h3>Modelo</h3><p>Claude, GPT, Grok. Lê texto e devolve texto ou código. Sozinho, não mexe em nada.</p><button data-go="fund">Estação Fundamentos</button></li>
+      <li><small>Camada 2</small><h3>Agente</h3><p>O modelo num loop: lê seus arquivos, roda comandos, testa e corrige. Claude Code e Codex são agentes.</p><button data-go="cc">Estação Claude Code</button></li>
+      <li><small>Dentro do agente</small><h3>Skills e MCP</h3><p>Skills são receitas reutilizáveis, MCP conecta o agente a sistemas, CLAUDE.md é a memória do projeto.</p><button class="y" data-go="skills">Estação Skills</button></li>
+      <li><small>Camada 3</small><h3>Orquestrador</h3><p>Coordena vários agentes em paralelo, cada um num worktree do Git. T3 Code e agent teams.</p><button class="y" data-go="orq">Estação Orquestração</button></li>
+      <li><small>À parte</small><h3>Assistente autônomo</h3><p>Um agente ligado 24/7 no seu computador, acionado por mensagem. É o OpenClaw, ex-Clawdbot.</p><button class="y" data-go="claw">Estação OpenClaw</button></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.course{padding:40px 0 56px}
+.course>.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:900px){.course>.wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+.rail{position:sticky;top:20px}
+@media(max-width:900px){.rail{position:static}}
+.rail h2{font-size:15px;color:var(--mute);font-weight:700;margin:0 0 10px}
+.rail ol{list-style:none;margin:0 0 18px;padding:0;position:relative}
+.rail ol::before{content:"";position:absolute;left:10px;top:12px;bottom:12px;width:5px;border-radius:3px;background:var(--lc)}
+.rail button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:7px 8px 7px 0;cursor:pointer;border-radius:6px;position:relative}
+.rail button:hover .rn{text-decoration:underline}
+.rail button:focus-visible{outline:3px solid var(--focus)}
+.dot{flex:none;width:25px;height:25px;border-radius:50%;background:#fff;border:4px solid var(--lc);display:grid;place-items:center;z-index:1}
+.rail .on .dot{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.rail .full .dot{background:var(--lc)}
+.rn{font-weight:600;font-size:15.5px;line-height:1.25;flex:1}
+.rail .on .rn{font-weight:800}
+.rc{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.rail{display:none}}
+</style>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.pills{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px}
+.pills button{border:0;background:none;padding:0 14px;height:40px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:600;color:var(--mute)}
+.pills button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,25,40,.12)}
+.q{flex:1 1 220px;max-width:340px;height:46px;border:1.5px solid var(--hair);border-radius:10px;padding:0 14px;font-size:16px;background:#fff}
+.q:focus{border-color:var(--blue);outline:none}
+.mnav{display:none;gap:6px;margin:0 0 18px}
+.mnav button{flex:none;height:40px;padding:0 14px;border-radius:20px;border:1.5px solid var(--hair);background:#fff;font-size:14.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.mnav button i{width:10px;height:10px;border-radius:50%;background:var(--lc)}
+.mnav button[aria-current=true]{border-color:var(--ink)}
+@media(max-width:900px){.mnav{display:flex}}
+</style>
+<style>
+.th{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.badge{grid-row:span 3;width:54px;height:54px;border-radius:14px;background:var(--lc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.badge.dk{color:var(--ink)}
+.th .ln{font-size:14px;font-weight:700;color:var(--lt)}
+.th h2{font-size:clamp(28px,3.4vw,38px)}
+.th p{margin:6px 0 0;color:#3b404b;max-width:64ch}
+.tprog{grid-column:2;margin-top:12px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.tprog .tb{flex:0 1 220px;height:6px;border-radius:3px;background:var(--hair);overflow:hidden}
+.tprog .tb b{display:block;height:100%;width:0;background:var(--lc);transition:width .35s}
+.items{list-style:none;margin:0;padding:0}
+.tips{margin:22px 0 4px;background:var(--soft);border-radius:14px;padding:18px 22px 16px;border-left:5px solid var(--lc)}
+.tips h3{font-size:17px;margin:0 0 8px}
+.tips ul{margin:0;padding-left:20px}
+.tips li{margin:0 0 7px;font-size:15.5px;line-height:1.5;color:#2f343e;max-width:76ch}
+.tips li::marker{color:var(--lc)}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:18px 0;border-bottom:1px solid var(--hair)}
+.it .mk{margin:2px 0 0;width:30px;height:30px;border-radius:50%;border:4px solid var(--lc);background:#fff;display:grid;place-items:center}
+.it .mk::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg);opacity:0}
+.it.done .mk{background:var(--lc)}
+.it.done .mk::after{opacity:1}
+.it.done .tt{color:var(--mute)}
+.tt{font-size:18px;font-weight:700;line-height:1.3;text-decoration:none;text-underline-offset:3px}
+.tt:hover{text-decoration:underline;text-decoration-color:var(--lc);text-decoration-thickness:2px}
+.tt svg{display:inline-block;vertical-align:-2px;margin-left:5px;opacity:.45}
+button.tt{all:unset;font-size:18px;font-weight:700;line-height:1.3;cursor:pointer;text-underline-offset:3px}
+button.tt:hover{text-decoration:underline;text-decoration-color:var(--lc);text-decoration-thickness:2px}
+button.tt:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.it.done button.tt{color:var(--mute)}
+.tt .pl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lc);color:#fff;vertical-align:-3px;margin-left:8px;transition:transform .2s}
+.tt .pl svg{opacity:1;margin:0 0 0 1px;vertical-align:0}
+.it.open .tt .pl{transform:rotate(90deg)}
+.player{margin:12px 0 4px;max-width:720px}
+.player .fr{position:relative;aspect-ratio:16/9;background:#0e1014;border-radius:12px;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .pa{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px;color:var(--mute)}
+.player .yt{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink);text-decoration:none;background:#fff}
+.player .yt:hover{border-color:var(--ink)}
+.mt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:4px;font-size:14px;color:var(--mute)}
+.mt .k{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.mt .k svg{flex:none}
+.mt .s{color:var(--yeltx);font-weight:600}
+.wy{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:#3b404b;max-width:68ch}
+.grp{font-size:15px;font-weight:800;margin:30px 0 0;display:flex;align-items:center;gap:10px}
+.grp i{width:12px;height:12px;border-radius:50%;background:var(--lc)}
+.empty{padding:30px 0;color:var(--mute)}
+.next{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:28px}
+.next button{border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:12px 18px;cursor:pointer;text-align:left;min-height:44px}
+.next button:hover{border-color:var(--ink)}
+.next small{display:block;font-size:13px;color:var(--mute)}
+.next b{font-size:16px}
+.next .fw{margin-left:auto;text-align:right;background:var(--ink);border-color:var(--ink);color:#fff}
+.next .fw small{color:#c3c7d0}
+</style>
+<section class="course" id="curso">
+  <div class="wrap">
+    <aside class="rail" id="rail" aria-label="Estações"></aside>
+    <div>
+      <div class="mnav scroll" id="mnav"></div>
+      <div class="bar">
+        <div class="pills" role="group" aria-label="Mostrar">
+          <button data-f="all" aria-pressed="true">Todos</button>
+          <button data-f="todo" aria-pressed="false">A estudar</button>
+          <button data-f="done" aria-pressed="false">Estudados</button>
+        </div>
+        <input class="q" id="q" type="search" placeholder="Buscar em todas as trilhas" aria-label="Buscar em todas as trilhas">
+      </div>
+      <div id="panel"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--hair);padding:26px 0 46px;color:var(--mute);font-size:14px}
+footer p{margin:0 0 8px;max-width:84ch}
+</style>
+<footer><div class="wrap">
+  <p>Todos os links levam direto ao vídeo, curso ou página. Estações com o quadro “Na prática” trazem as regras rápidas para usar no dia a dia.</p>
+  <p>Os cursos da Anthropic Academy (Claude 101, Claude Code 101, Claude Code in Action, Agent Skills, MCP) estão no mesmo catálogo gratuito: procure o nome lá dentro.</p>
+  <p>Seleção de dezembro de 2026. Se um vídeo parecer desatualizado, procure o mais recente do mesmo autor.</p>
+</div></footer>
+
+<script>
+{
+/* PROGRESSO: ids dos materiais já estudados. O mapa, as barras e os checks
+   são calculados a partir desta lista. Para marcar um material, adicione o id dele aqui. */
+const ESTUDADOS=[
+];
+
+const YT=id=>'https://www.youtube.com/watch?v='+id;
+const ACAD='https://anthropic.skilljar.com/';
+const LINES={
+blue:{c:'#2350d8',t:'#2350d8',name:'Linha azul: o essencial, na ordem',dk:0},
+yel:{c:'#f0a500',t:'#9a6400',name:'Linha amarela: avançado',dk:1},
+grn:{c:'#1e9e5a',t:'#16794a',name:'Linha verde: além do Claude',dk:0},
+gray:{c:'#8d939e',t:'#5d6371',name:'Ramal cinza: extras',dk:0}};
+const GROUPS=[['blue',['fund','claude','prompt','agentes','cc','build','dados']],['yel',['skills','mcp','orq','claw']],['grn',['outros','auto','seg']],['gray',['pt','canais']]];
+/* id: [linha, código, x, y, posição do rótulo] */
+const ST={
+fund:['blue','E1',90,90],claude:['blue','E2',265,90],prompt:['blue','E3',440,90],
+agentes:['blue','E4',640,220,'u'],cc:['blue','E5',800,220],build:['blue','E6',960,220],dados:['blue','E7',1130,220],
+skills:['yel','A1',930,330],mcp:['yel','A2',1040,330],orq:['yel','A3',1150,330],claw:['yel','A4',1265,330],
+outros:['grn','V1',480,330],auto:['grn','V2',320,330],seg:['grn','V3',160,330],
+pt:['gray','X1',900,90],canais:['gray','X2',1090,90]};
+const PATHS=[
+['gray','M480 90H1090',1],
+['grn','M640 220L530 330H160'],
+['yel','M800 220H820L930 330H1265'],
+['blue','M90 90H480L610 220H1130']];
+const NAMES={fund:'Fundamentos',claude:'Claude no dia a dia',prompt:'Prompt e contexto',agentes:'Agentes',cc:'Claude Code',build:'Builds do zero',dados:'Seu trabalho',skills:'Skills',mcp:'MCP e dados',orq:'Orquestração',claw:'OpenClaw',outros:'Outros agentes',auto:'Automatizar',seg:'Segurança',pt:'Em português',canais:'Canais'};
+
+const T=[
+{id:'fund',name:'Fundamentos de IA',intro:'O que é um modelo de linguagem, como ele "pensa" e por que às vezes inventa coisas. Base para entender todo o resto.',items:[
+['f-karpathy-intro','Intro to Large Language Models','Vídeo','Andrej Karpathy','1h','EN',YT('zjkBMFhNj_g'),'A explicação mais clara do que é um LLM, sem matemática pesada. Comece por aqui.'],
+['f-software3','Software Is Changing (Again)','Vídeo','Andrej Karpathy','40 min','EN',YT('LCEmiRjPEtQ'),'A palestra do "software 3.0": o prompt em inglês virou uma forma de programar.'],
+['f-karpathy-deep','Deep Dive into LLMs like ChatGPT','Vídeo','Andrej Karpathy','3h30','EN',YT('7xTGNNLPyMI'),'Versão longa: treinamento, tokens, alucinação e uso de ferramentas.'],
+['f-3b1b','Neural networks (série)','Playlist','3Blue1Brown','série','EN','https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi','Animações que mostram transformers e atenção. Opcional, para quem quer o porquê.'],
+['f-ai-fluency','AI Fluency: Framework & Foundations','Curso','Anthropic Academy','—','EN',ACAD,'Como trabalhar com IA de forma eficiente e segura. Grátis, com certificado.']]},
+
+{id:'claude',name:'Claude no dia a dia',intro:'Projetos, conversas, memória e arquivos: como organizar o uso do Claude para não se perder. É a estação que resolve a dúvida de "abro outra conversa ou continuo nesta?".',
+tips:['Uma conversa por tarefa. Mudou de assunto, abra outra: conversa longa fica mais lenta, gasta mais do seu limite e o modelo dá menos atenção ao que veio no começo.','Projeto é para trabalho recorrente: instruções e arquivos que valem para todas as conversas dele. Exemplo: um projeto "BI Superset" com seu padrão de dashboards e as tabelas que você usa.','Conversa ficou longa e ainda falta muito? Peça um resumo do que já foi decidido, abra uma conversa nova e cole o resumo no começo.','A memória guarda fatos sobre você entre conversas. Material de trabalho (arquivos, regras de um cliente) fica melhor dentro do projeto.','Diga o formato que você quer receber (tabela, passo a passo, arquivo, documento) logo no pedido.'],items:[
+['f-claude101','Claude 101','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial dos recursos do Claude no dia a dia: projetos, artifacts, conectores.'],
+['u-proj-off','Getting started with projects in Claude.ai','Vídeo','Claude','curto','EN',YT('GJ5jTgcbRHA'),'Criar o primeiro projeto com instruções próprias e contexto que persiste.'],
+['u-proj-2027','How to Use Claude Projects (2027 Update)','Vídeo','YouTube','—','EN',YT('U-WtXdXdcKY'),'O que pôr num projeto, como escrever as instruções e como a memória funciona de verdade.'],
+['u-cowork-simple','Claude Cowork explained simply in under 10 minutes','Vídeo','YouTube','10 min','EN',YT('rMayHcEPyjg'),'A diferença entre conversar, trabalhar com arquivos e programar no app do Claude, e quando usar cada um.'],
+['u-1h','Claude FULL COURSE in 1 Hour (Build & Automate Anything)','Vídeo','YouTube','1h','EN',YT('YwirePuPpok'),'Panorama do Claude usado como ferramenta de trabalho: pesquisa, escrita, código e automação.']]},
+
+{id:'prompt',name:'Prompt e contexto',intro:'Como falar com a IA. Hoje se fala em "engenharia de contexto": escolher o que a IA precisa ver, porque o espaço de atenção dela é limitado.',
+tips:['Diga o objetivo, para quem é e o que você vai fazer com a resposta, não só a tarefa.','Entregue material de verdade: o arquivo, a query, o print do erro. Contexto concreto vale mais do que adjetivos como "faça um bom trabalho".','Mostre um exemplo do resultado que você quer. Se puder, mostre também um exemplo do que não quer.','Peça para ela perguntar antes de começar se faltar alguma informação.','Corrija em cima do que veio ("deixa a tabela mais curta e tira a coluna X") em vez de reescrever o pedido inteiro.'],items:[
+['pr-101','Prompting 101','Vídeo','Anthropic (time de Applied AI)','25 min','EN',YT('FMWRfZ_VNdw'),'Dois engenheiros da Anthropic montam um prompt bom do zero, a partir de um caso real.'],
+['f-prompt','Prompt engineering overview','Docs','Anthropic','leitura','EN','https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview','Guia oficial de técnicas: clareza, exemplos, papel, formato de saída.'],
+['pr-tutorial','Prompt engineering interactive tutorial','Repo','Anthropic','curso','EN','https://github.com/anthropics/prompt-eng-interactive-tutorial','Exercícios práticos, capítulo por capítulo, do básico ao avançado.'],
+['pr-ctx','Effective context engineering for AI agents','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents','Por que mais contexto nem sempre é melhor, e como escolher o que entra.'],
+['pr-self','You’re not supposed to prompt Claude, build a system that prompts itself','Vídeo','Anthropic','—','EN',YT('A333HU0eLVs'),'Avançado: em vez de escrever prompts um a um, montar um sistema que se instrui sozinho.']]},
+
+{id:'agentes',name:'Agentes: o conceito',intro:'Agente é o modelo usando ferramentas em loop: pensa, age, olha o resultado, repete. Aqui você entende a ideia antes da ferramenta.',items:[
+['a-effective','Building effective agents','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/building-effective-agents','Diferença entre workflow e agente, e a regra de ouro: comece pelo mais simples.'],
+['a-sdk','Building agents with the Claude Agent SDK','Artigo','Anthropic Engineering','leitura','EN','https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk','Por que dar "um computador" ao Claude o torna bom até em tarefas que não são código.'],
+['a-armin','Agentic Coding (palestra de Armin Ronacher)','Vídeo','via Simon Willison','37 min','EN','https://simonwillison.net/2025/Jun/29/agentic-coding/','Um dev experiente contando o que funciona e o que não funciona com agentes.'],
+['a-ebook','Building Effective AI Agents (e-book)','Artigo','Anthropic','PDF','EN','https://resources.anthropic.com/building-effective-ai-agents','Padrões de arquitetura com casos reais. Pede só um cadastro.']]},
+
+{id:'cc',name:'Claude Code: primeiros passos',intro:'Instalar, usar o modo plano, o CLAUDE.md e cuidar do contexto da sessão. Sem isso os builds longos parecem mágica.',
+tips:['Use /clear entre tarefas sem relação e /compact quando quiser continuar a mesma tarefa com a conversa mais leve.','Antes de uma mudança grande, entre no modo plano (Shift+Tab), revise o plano e só depois deixe executar.','Crie um CLAUDE.md na raiz do projeto com os comandos, padrões e regras que ele deve seguir sempre.','Faça um commit no Git antes de pedir algo grande. Se der errado, você volta.','Peça para ele rodar e testar o que fez, não só escrever o código.'],items:[
+['c-desk','Claude Code Tutorial for Beginners: Build a Real App With No Terminal (Part 1)','Vídeo','YouTube','—','EN',YT('O7dq_VLUi_M'),'Claude Code pelo app do Claude, sem terminal. Bom ponto de partida para quem programa pouco.'],
+['c-boris','Mastering Claude Code in 30 Minutes','Vídeo','Boris Cherny (criador do Claude Code)','30 min','EN',YT('B_KAEqiC-0Q'),'As dicas de quem criou a ferramenta, na palestra do evento Code w/ Claude.'],
+['c-ctx','Context Management in Claude Code','Vídeo','YouTube','curto','EN',YT('eW3oTyfeWZ0'),'Quando usar /compact e quando usar /clear para manter a sessão produtiva.'],
+['c-dlai','Claude Code: A Highly Agentic Coding Assistant','Curso','DeepLearning.AI + Anthropic','—','EN','https://learn.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant','Curso gratuito; tem aula transformando notebook Jupyter em dashboard Streamlit.'],
+['c-cc101','Claude Code 101','Curso','Anthropic Academy','—','EN',ACAD,'Fundamentos oficiais, do jeito que a própria Anthropic ensina.'],
+['c-inaction','Claude Code in Action','Curso','Anthropic Academy','3h','EN',ACAD,'Sessões longas e confiáveis: configurar, automatizar, hooks e verificação.'],
+['c-1h','Claude Code Full Course: Zero to Pro in One Hour','Vídeo','YouTube','1h','EN',YT('q4NP2_ROvPU'),'Da instalação a um app publicado, sem exigir experiência com código.'],
+['c-basics','Claude Code for Beginners: The Complete Basics Course','Vídeo','YouTube','—','EN',YT('QEA3S9wg-XI'),'Como ele difere de um chat, estrutura de projeto e como escrever bons pedidos.'],
+['c-best','Best practices for Claude Code','Docs','Anthropic','leitura','EN','https://code.claude.com/docs/en/best-practices','Explorar, planejar, implementar, commitar. E por que o contexto enche rápido.'],
+['c-docs','Documentação do Claude Code','Docs','Anthropic','consulta','EN','https://code.claude.com/docs','Para consultar comandos, configurações e recursos novos.']]},
+
+{id:'build',name:'Builds do zero',intro:'Gente abrindo uma pasta vazia e construindo tudo na frente da câmera, com os prompts à vista.',items:[
+['b-raw','How To Build an App From Scratch With Claude Code','Vídeo','YouTube','—','EN',YT('Vr07cso_ZKg'),'Sem cortes: cada prompt e cada erro, do zero ao app funcionando.'],
+['b-nick4h','Claude Code Full Course 4 hours: Build & Sell','Vídeo','Nick Saraev','4h10','EN',YT('QoQBzR1NIqI'),'Começa com um web app pronto em ~15 min e vai até subagentes, worktrees e deploy.'],
+['b-nickapps','Build Apps w/ Claude Code FULL COURSE 2027','Vídeo','Nick Saraev','—','EN',YT('BMMcmmnjrM8'),'Curso focado em construir apps do início ao fim.'],
+['b-nickadv','Claude Code Advanced Full Course (3 hours)','Vídeo','Nick Saraev','3h','EN',YT('UPtmKh1vMN8'),'Continuação para depois que o básico estiver firme.'],
+['b-nate','Build & Sell with Claude Code (10+ Hour Course)','Vídeo','Nate Herk','10h+','EN',YT('mpALXah_PBg'),'Maratona completa, do terminal ao nível profissional. Para assistir em partes.'],
+['b-exampro','Claude Code Essentials','Vídeo','freeCodeCamp + ExamPro','12h','EN',YT('brLhhkUqcn4'),'O mais completo: loop do agente, MCP, Playwright, subagentes e times de agentes.'],
+['b-neuron','Claude Code Full Course Guide (resumo escrito)','Artigo','The Neuron','leitura','EN','https://theneuron.ai/explainer-articles/claude-code-complete-guide-best-tutorials-2026','Resumo escrito de dois cursos longos, bom para revisar depois de assistir.'],
+['b-roadmap','Vibe coding tutorial: build your first app','Artigo','roadmap.sh','leitura','EN','https://roadmap.sh/vibe-coding/tutorial','Passo a passo escrito de um primeiro app, com o papel do CLAUDE.md.']]},
+
+{id:'dados',name:'Seu trabalho: dados, dashboards e relatórios',intro:'Onde tudo encosta no dia a dia da EVOLV: Python, SQL, dashboards, Streamlit e PowerPoint gerado por código.',items:[
+['d-ryan','How I Use Claude Code as a Data Analyst (10 Real Use Cases)','Vídeo','Ryan & Matt Data Science','59 min','EN',YT('XzpgAzLWjmQ'),'Limpeza de CSV, SQL quebrado, conferência de dados antes de reunião, apps Streamlit.'],
+['d-domain','Claude Code Full Course For Beginners (Data Domain Edition)','Vídeo','YouTube','—','EN',YT('lkc-F5I8gFE'),'Curso completo de Claude Code com exemplos só da área de dados.'],
+['d-dash','Dashboard design with Claude Code','Vídeo','YouTube','—','EN',YT('e8dqghHNHhU'),'Processo em quatro passos para prototipar dashboards dando o contexto certo.'],
+['d-fin','I Built a Financial Analysis Dashboard with Claude Code in Real-Time','Vídeo','YouTube','—','EN',YT('DV4WysEaVjo'),'Um dashboard de análise construído do zero, ao vivo.'],
+['d-snow','Build Dashboards with Claude and Snowflake Streamlit','Vídeo','YouTube','—','EN',YT('73jOT3-TW8Y'),'De uma pasta vazia a um app Streamlit que o time abre. A lógica serve para Postgres.'],
+['d-pptauto','Automate Your Reports with Claude AI in Excel & PowerPoint','Vídeo','YouTube','—','EN',YT('C64QTZlxmQc'),'Relatórios recorrentes montados com Claude em Excel e PowerPoint.'],
+['d-pptskill','Claude Code Skills for Creating PowerPoint','Vídeo','YouTube','—','EN',YT('OzxTFBo6G-U'),'Gerar apresentações com skills e o SDK de agentes.'],
+['d-pptclaude','Building a PowerPoint with Claude','Vídeo','Claude','5 min','EN','https://claude.com/resources/tutorials/building-a-powerpoint-with-claude','Claude dentro do PowerPoint: criar e editar mantendo a identidade visual.'],
+['d-squad','streamlit-claude-code-starter','Repo','Squadbase','código','EN','https://github.com/squadbase/streamlit-claude-code-starter','Projeto inicial com CLAUDE.md pronto para Streamlit. Bom para copiar a estrutura.'],
+['d-handbook','BI-as-Code com Streamlit e Claude Code (handbook)','Artigo','Fórum do Streamlit','leitura','EN','https://discuss.streamlit.io/t/new-handbook-bi-as-code-for-non-developers-streamlit-x-claude-code-one-click-codespace-starter/117700','Guia gratuito: limpar dados, gráficos Plotly, compartilhar com o time.'],
+['d-pod','Watch Me Do a Data Analyst Project in Minutes With Claude Code','Vídeo','Data Career Podcast','—','EN','https://datacareerpodcast.captivate.fm/episode/207','Um projeto de análise real feito ao vivo, com comentários honestos.'],
+['d-pptx','python-pptx','Docs','python-pptx','consulta','EN','https://python-pptx.readthedocs.io/','A biblioteca que o Claude Code usa para gerar PowerPoint a partir de template.'],
+['d-st','Documentação do Streamlit','Docs','Streamlit','consulta','EN','https://docs.streamlit.io/','Para conferir o que o agente gerou.']]},
+
+{id:'skills',name:'Skills',intro:'Skills são receitas que o agente carrega: um arquivo com instruções de como fazer um tipo de tarefa do seu jeito, para você não repetir as mesmas explicações.',items:[
+['s-nickskills','Claude Skills Full Course: Automate Your Work','Vídeo','Nick Saraev','—','EN',YT('sduaTkhIm_w'),'Curso completo de skills aplicado a automações de trabalho.'],
+['s-skilltut','How to Create & Use Claude Skills (Full Tutorial)','Vídeo','YouTube','—','EN',YT('LjHUa5f0Sog'),'O que é uma skill e como criar a primeira, passo a passo.'],
+['s-acad-skills','Introduction to Agent Skills','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial sobre como escrever skills.'],
+['s-steer','Top Claude Code articles (inclui "Steering Claude Code")','Artigo','Claude','leitura','EN','https://claude.com/resources/collections/top-claude-code-articles','Quando usar CLAUDE.md, skills, hooks ou subagentes.'],
+['s-anth','anthropics/skills','Repo','Anthropic','código','EN','https://github.com/anthropics/skills','Skills oficiais, incluindo pptx, xlsx e docx. Ótimo para ler como são escritas.'],
+['s-pocock','mattpocock/skills','Repo','Matt Pocock','código','EN','https://github.com/mattpocock/skills','As skills que você já viu nos vídeos dele, abertas para copiar.'],
+['s-plugins','Plugins do Claude Code','Docs','Anthropic','leitura','EN','https://code.claude.com/docs/en/plugins','Como empacotar e instalar conjuntos de skills e comandos.']]},
+
+{id:'mcp',name:'MCP e conexão com dados',intro:'MCP é o padrão que liga o agente a sistemas de fora: banco de dados, Google Drive, Jira. É assim que o Claude consulta seu Postgres direto.',items:[
+['m-how','How Model Context Protocol (MCP) actually works','Vídeo','YouTube','—','EN',YT('cGuyrANVi4A'),'O que acontece por baixo quando o Claude usa um conector.'],
+['m-pgro','Connect Claude Code to PostgreSQL with DBHub (Read-Only)','Vídeo','YouTube','—','EN',YT('LmSRqKGr2p4'),'Ligar o Claude a um Postgres do jeito seguro: usuário que só lê, sem poder alterar nada.'],
+['m-pg3','Connect PostgreSQL to Claude Code in 3 Mins','Vídeo','YouTube','3 min','EN',YT('Hizp7jLsAqQ'),'Configuração rápida para fazer perguntas ao banco em linguagem natural.'],
+['s-acad-mcp','Introduction to MCP','Curso','Anthropic Academy','—','EN',ACAD,'Curso oficial: servidores, ferramentas e recursos.'],
+['s-mcp','Model Context Protocol','Docs','modelcontextprotocol.io','consulta','EN','https://modelcontextprotocol.io','Site oficial do protocolo, com exemplos de servidores.']]},
+
+{id:'orq',name:'Orquestração e vários agentes',intro:'Depois que um agente funciona bem: vários em paralelo, cada um no seu worktree, e um painel para coordenar. Aqui entram T3 Code e agent teams.',items:[
+['o-addy','The Code Agent Orchestra','Artigo','Addy Osmani','leitura','EN','https://addyosmani.com/blog/code-agent-orchestra/','Por que vários agentes focados rendem mais, e por que começar por subagentes.'],
+['o-patterns','Multi-Agent System Design: 5 Patterns AI Engineers Need','Vídeo','YouTube','—','EN',YT('RLSKG-OuTmk'),'Pipeline, roteador, orquestrador com trabalhadores, loop de avaliação e enxame.'],
+['o-t3vid','T3 Code broke me','Vídeo','Theo (t3.gg)','—','EN',YT('uLGxb4F3SyI'),'O criador mostrando o T3 Code na prática: threads, worktrees, acesso remoto.'],
+['o-t3v2','T3 Code: The ONE App That Runs All Your Coding Agents','Vídeo','YouTube','—','EN',YT('_t9pA4s5raY'),'Visão de fora do T3 Code, com o orquestrador rodando vários modelos lado a lado.'],
+['o-theohow','How I code with AI changed a lot','Vídeo','Theo (t3.gg)','47 min','EN',YT('xJaMTo2YgO8'),'Fluxo real de quem trabalha com várias threads de agente ao mesmo tempo.'],
+['o-t3site','T3 Code (site oficial)','Docs','t3.codes','consulta','EN','https://t3.codes/','Download e guias de uso. Grátis, usa a assinatura que você já tem.'],
+['o-t3repo','pingdotgg/t3code','Repo','Theo e Julius','código','EN','https://github.com/pingdotgg/t3code','Código aberto. O AGENTS.md dele é um bom exemplo de instrução para agentes.'],
+['o-flavio','A deep dive into T3 Code','Artigo','Flavio Copes','leitura','EN','https://flaviocopes.com/t3-code','Guia longo e honesto: onde encaixa no fluxo e onde tomar cuidado.'],
+['o-better','T3 Code: GUI para gerenciar agentes','Artigo','Better Stack','leitura','EN','https://betterstack.com/community/guides/ai/t3-code/','Tutorial curto de instalação e uso de worktrees.'],
+['o-teams','30 Tips for Claude Code Agent Teams','Artigo','Push to Prod','leitura','EN','https://getpushtoprod.substack.com/p/30-tips-for-claude-code-agent-teams','O sistema multiagente nativo do Claude Code, com dicas de quem usa.'],
+['o-indybets','My TOP 5 Agentic Bets','Vídeo','IndyDevDan','—','EN',YT('d3rtOcwnqz0'),'Para onde a engenharia com agentes está indo. Avançado.']]},
+
+{id:'claw',name:'Assistentes autônomos (OpenClaw)',intro:'O "Clawdbot" que aparece no feed: um agente que fica ligado 24/7 no seu computador e que você aciona por mensagem. Entenda, mas com atenção à segurança.',items:[
+['w-gary','OpenClaw (ex-Clawdbot) num Raspberry Pi','Vídeo','Gary Explains','—','EN',YT('qePhufA1hSE'),'Explicação calma com exemplos crescentes do que ele consegue fazer.'],
+['w-clear','Clawdbot/OpenClaw Clearly Explained (and how to use it)','Vídeo','YouTube','—','EN',YT('U8kXfk8enrY'),'Casos de uso reais de automação com modelos locais.'],
+['w-site','OpenClaw (site oficial)','Docs','openclaw.ai','consulta','EN','https://openclaw.ai','Documentação e instalação.'],
+['w-eweek','What Is Clawdbot? Os riscos de segurança','Artigo','eWeek / The Neuron','leitura','EN','https://www.eweek.com/news/clawdbot-self-hosted-ai-security-risks-neuron/','Leia antes de instalar: por que dar acesso total à máquina exige cuidado.']]},
+
+{id:'outros',name:'Outros agentes: Codex, Cursor e cia.',intro:'Claude Code não é o único. Codex (OpenAI) e Cursor fazem coisas parecidas de jeitos diferentes. Saber comparar evita trocar de ferramenta toda semana.',items:[
+['ot-3x','Cursor vs Claude Code vs Codex (I Built the Same App 3 Times)','Vídeo','YouTube','—','EN',YT('OnCep-HlMzI'),'A mesma tarefa nas três ferramentas, lado a lado.'],
+['ot-fit','Claude Code vs Codex vs Cursor: which fits how you work','Vídeo','YouTube','—','EN',YT('nMm3cZkJJYI'),'Cada uma é melhor para um jeito de trabalhar: terminal, editor ou nuvem.'],
+['ot-cost','Codex vs Claude Code vs Cursor: Cost & Models','Vídeo','YouTube','—','EN',YT('xSjF0ownP70'),'Preço, limites e modelos, explicados para quem está começando.'],
+['ot-codex','Documentação do Codex','Docs','OpenAI','consulta','EN','https://developers.openai.com/codex','Para quando quiser testar o agente da OpenAI.'],
+['ot-cursor','Documentação do Cursor','Docs','Cursor','consulta','EN','https://docs.cursor.com','O editor com agente embutido, baseado no VS Code.']]},
+
+{id:'auto',name:'Automatizar no app do Claude',intro:'Sem abrir terminal: o app do Claude trabalha com pastas do seu computador, conectores e tarefas agendadas. Os vídeos chamam isso de Cowork; hoje esses recursos fazem parte do próprio Claude.',items:[
+['au-step','How to Use Claude Cowork (Step-by-Step Tutorial)','Vídeo','YouTube','—','EN',YT('YYr7hw5EAtk'),'Arquivos, análise de dados, conectores e tarefas repetitivas.'],
+['au-full','Claude Cowork Tutorial for Beginners (2026): Full Course','Vídeo','YouTube','—','EN',YT('mR7R0J3OCmU'),'Projetos, conectores, skills, uso do computador e tarefas agendadas num só curso.'],
+['au-sched','How to Schedule Tasks in Claude (Automate Your Work)','Vídeo','YouTube','—','EN',YT('wR6eGke0JbU'),'Montar uma tarefa recorrente, testar a primeira execução e achar o resultado.']]},
+
+{id:'seg',name:'Segurança ao usar agentes',intro:'Agentes leem conteúdo de fora e executam ações, e isso abre portas. Vale entender os riscos antes de ligar o agente a dados de clientes.',
+tips:['Dê ao agente só o acesso que a tarefa precisa. Para banco, use um usuário que só lê.','Desconfie de conteúdo externo (páginas, PDFs, e-mails): ele pode trazer instruções escondidas para o agente. Isso se chama prompt injection.','O risco é maior quando um mesmo agente tem dados privados, lê conteúdo de fora e consegue enviar coisas para fora. Tire uma dessas três peças.','Nunca cole senhas ou chaves no chat. Use variáveis de ambiente.','Leia antes de aprovar comandos que apagam, publicam ou enviam algo.'],items:[
+['se-trifecta','What Is the Lethal Trifecta in AI Agent Security?','Artigo','MindStudio','leitura','EN','https://www.mindstudio.ai/blog/lethal-trifecta-prompt-injection','As três condições que tornam um agente perigoso, explicadas sem jargão.'],
+['se-guide','The Comprehensive Guide to Prompt Injection Attacks','Artigo','Sysdig','leitura','EN','https://www.sysdig.com/learn-cloud-native/prompt-injection','Guia completo de prompt injection e de como se defender em camadas.'],
+['se-pgro','Connect Claude Code to PostgreSQL with DBHub (Read-Only)','Vídeo','YouTube','—','EN',YT('LmSRqKGr2p4'),'Na prática: criar um usuário só leitura e provar que o banco recusa alterações.']]},
+
+{id:'pt',name:'Em português',intro:'Para quando quiser descansar o inglês.',items:[
+['p-vo','Claude Code Tutorial Completo em Português: Do Zero ao Primeiro Projeto','Vídeo','YouTube','—','PT',YT('Vo5ePeM3C3U'),'Instalação e primeiro projeto rodando, sem assumir que você sabe usar terminal.'],
+['p-curso','Claude Code: Curso Completo para Iniciantes (do zero ao primeiro agente)','Vídeo','YouTube','—','PT',YT('I5RLz75eKU4'),'Um projeto que vai do básico ao avançado, com casos práticos.'],
+['p-lesnocode','Como eu aprenderia Claude do zero (se tivesse que recomeçar hoje)','Vídeo','YouTube','—','PT',YT('ohwbA0vxDOE'),'Roteiro de aprendizado do Claude como um todo, não só do Claude Code.'],
+['p-dummies','Claude For Dummies','Canal','YouTube','—','PT','https://www.youtube.com/channel/UCYEaYxnqBu7XzLspWTSW5RQ','47 aulas em ordem: prompts, Excel, apresentações, Projetos, Artifacts, Claude Code e MCPs.'],
+['p-dio','Claude Code do Zero ao Expert (live)','Vídeo','Felipão (DIO)','2h+','PT','https://www.dio.me/en/articles/claude-code-do-zero-ao-expert-o-que-construimos-ao-vivo-e-o-que-voce-leva-dessa-liv-d4bf35071494','Live construindo projetos de verdade no terminal, sem slides.'],
+['p-hora','Curso de Claude Code: por onde começar','Curso','Hora de Codar','playlist','PT','https://horadecodar.com.br/curso-claude-code/','Trilha do zero, com link para a playlist gratuita no canal.'],
+['p-hora2','Claude Code para iniciantes','Artigo','Hora de Codar','leitura','PT','https://horadecodar.com.br/claude-code-iniciantes/','Instalação, custo e primeiros comandos.']]},
+
+{id:'canais',name:'Canais e blogs para acompanhar',intro:'Para continuar atualizado depois da trilha. Marque quando já estiver inscrito.',items:[
+['ch-anth','Anthropic','Canal','YouTube','—','EN','https://www.youtube.com/@anthropic-ai','Lançamentos e palestras do time que faz o Claude.'],
+['ch-theo','Theo (t3.gg)','Canal','YouTube','—','EN','https://www.youtube.com/@t3dotgg','Notícias de IA e ferramentas quase todo dia. Opinativo.'],
+['ch-nick','Nick Saraev','Canal','YouTube','—','EN','https://www.youtube.com/@nicksaraev','Cursos longos de Claude Code voltados a automação de negócio.'],
+['ch-sabrina','Sabrina Ramonov','Canal','YouTube','—','EN','https://www.youtube.com/@sabrina_ramonov','IA aplicada para quem não é dev, com muito Claude.'],
+['ch-indy','IndyDevDan','Canal','YouTube','—','EN','https://www.youtube.com/@indydevdan','Engenharia com agentes, mais avançado e com projetos.'],
+['ch-cole','Cole Medin','Canal','YouTube','—','EN','https://www.youtube.com/@colemedin','Agentes de código na prática, fluxos e dicas.'],
+['ch-karpathy','Andrej Karpathy','Canal','YouTube','—','EN','https://www.youtube.com/@AndrejKarpathy','Poucos vídeos, todos excelentes, sobre como os modelos funcionam.'],
+['ch-fcc','freeCodeCamp','Canal','YouTube','—','EN','https://www.youtube.com/@freecodecamp','Cursos completos e gratuitos, inclusive de Claude Code.'],
+['ch-simon','Simon Willison’s Weblog','Canal','Blog','—','EN','https://simonwillison.net/','O blog mais útil para separar novidade real de hype em IA.']]}
+];
+const ORDER=GROUPS.flatMap(g=>g[1]);
+const done=Object.fromEntries(ESTUDADOS.map(id=>[id,1]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const byId=Object.fromEntries(T.map(t=>[t.id,t]));
+const all=T.flatMap(t=>t.items.map(i=>({t:t.id,id:i[0],title:i[1],kind:i[2],by:i[3],dur:i[4],lang:i[5],url:i[6],why:i[7],s:!!i[8]})));
+const cnt=id=>{const t=byId[id];return[t.items.filter(i=>done[i[0]]).length,t.items.length]};
+const lc=id=>LINES[ST[id][0]];
+
+const ICON={
+'Vídeo':'<path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/>',
+'Playlist':'<path d="M2 3h8M2 6.5h8M2 10h5M10.5 8.5v6l4.5-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+'Curso':'<path d="M2 4.5 8 2l6 2.5L8 7zM4.5 6v4c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8V6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+'Artigo':'<path d="M4 2h6l3 3v9H4zM6.5 8h4M6.5 11h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+'Docs':'<path d="M3 3h4.5c.8 0 1.5.7 1.5 1.5V14c0-.8-.7-1.5-1.5-1.5H3zM13 3H10.5C9.7 3 9 3.7 9 4.5V14c0-.8.7-1.5 1.5-1.5H13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+'Repo':'<path d="M6 4 2.5 8 6 12M10 4l3.5 4-3.5 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
+'Canal':'<circle cx="8" cy="8" r="2" fill="currentColor"/><path d="M4.2 4.2a5.4 5.4 0 0 0 0 7.6M11.8 4.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'};
+const ico=k=>`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${ICON[k]||''}</svg>`;
+const OUT='<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* YouTube: vídeo (watch?v=) ou playlist vira player embutido */
+function ytEmbed(url){
+  let u;try{u=new URL(url)}catch(e){return null}
+  if(!/(^|\.)youtube\.com$/.test(u.hostname))return null;
+  const v=u.searchParams.get('v'),l=u.searchParams.get('list');
+  if(u.pathname==='/watch'&&v)return'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v)+'?autoplay=1&rel=0';
+  if(u.pathname==='/playlist'&&l)return'https://www.youtube-nocookie.com/embed/videoseries?list='+encodeURIComponent(l)+'&autoplay=1&rel=0';
+  return null;
+}
+const PLAY='<svg width="10" height="10" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+
+/* map */
+const C=2*Math.PI*6.5;
+function drawMap(){
+  let h='';
+  for(const [ln,d,dash] of PATHS)h+=`<path class="track" d="${d}" stroke="${LINES[ln].c}"${dash?' stroke-dasharray="2 16" stroke-width="8"':''}/>`;
+  h+=`<text class="start" x="90" y="44" text-anchor="middle">comece aqui</text><path d="M90 50v14" stroke="#2350d8" stroke-width="2"/>`;
+  for(const id of ORDER){
+    const [ln,code,x,y,pos]=ST[id],l=LINES[ln];
+    const r=pos==='r',u=pos==='u',tx=r?x+26:x,ty=r?y+5:u?y-46:y+40,an=r?'start':'middle';
+    h+=`<g class="st" id="st-${id}" data-t="${id}" tabindex="0" role="button" aria-label="Abrir estação ${NAMES[id]}">
+      <circle class="halo" cx="${x}" cy="${y}" r="21"/>
+      <circle class="ring" cx="${x}" cy="${y}" r="13" stroke="${l.c}"/>
+      <circle class="pie" cx="${x}" cy="${y}" r="6.5" stroke="${l.c}" stroke-dasharray="0 ${C}" transform="rotate(-90 ${x} ${y})"/>
+      <path class="ck" d="M${x-5} ${y}l3.5 3.5 6.5-7"/>
+      <text class="nm" x="${tx}" y="${ty}" text-anchor="${an}">${NAMES[id]}</text>
+      <text class="ct" x="${tx}" y="${ty+18}" text-anchor="${an}" id="mc-${id}"></text></g>`;
+  }
+  $('map').innerHTML=h;
+}
+
+/* state */
+let cur='fund',filt='all',q='';
+function railHTML(){
+  return GROUPS.map(([ln,ids])=>`<h2>${LINES[ln].name}</h2><ol style="--lc:${LINES[ln].c}">${ids.map(id=>`<li><button data-go="${id}" id="r-${id}"><span class="dot"></span><span class="rn">${NAMES[id]}</span><span class="rc" id="rc-${id}"></span></button></li>`).join('')}</ol>`).join('');
+}
+function row(r){
+  const d=!!done[r.id],l=lc(r.t);
+  return `<li class="it${d?' done':''}" style="--lc:${l.c}" data-id="${r.id}">
+  <span class="mk" role="img" aria-label="${d?'Estudado':'Ainda não estudado'}"></span>
+  <div>${ytEmbed(r.url)?`<button class="tt" type="button" data-play="${esc(r.id)}" aria-expanded="false" aria-controls="pv-${esc(r.id)}">${esc(r.title)}<span class="pl">${PLAY}</span></button>`:`<a class="tt" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}${OUT}</a>`}
+  <div class="mt"><span class="k">${ico(r.kind)}${esc(r.kind)}</span>${r.by!=='YouTube'||r.kind==='Canal'?`<span>${esc(r.by)}</span>`:''}${r.dur!=='—'&&r.dur!=='leitura'&&r.dur!=='consulta'&&r.dur!=='código'?`<span>${esc(r.dur)}</span>`:''}${r.lang==='PT'?'<span>em português</span>':''}</div>
+  <p class="wy">${esc(r.why)}</p><div class="player" id="pv-${esc(r.id)}" hidden></div></div></li>`;
+}
+const pass=r=>filt==='all'||(filt==='done')===!!done[r.id];
+function panel(){
+  const P=$('panel');
+  if(q){
+    const ql=q.toLowerCase(),hits=all.filter(r=>pass(r)&&(r.title+' '+r.by+' '+r.why+' '+r.kind).toLowerCase().includes(ql));
+    if(!hits.length){P.innerHTML=`<p class="empty">Nenhum material encontrado para “${esc(q)}”. Tente outra palavra ou limpe a busca.</p>`;return}
+    P.innerHTML=`<h2 style="font-size:28px">${hits.length} resultado${hits.length>1?'s':''} para “${esc(q)}”</h2>`+ORDER.filter(id=>hits.some(h=>h.t===id)).map(id=>`<p class="grp" style="--lc:${lc(id).c}"><i></i>${NAMES[id]}</p><ul class="items">${hits.filter(h=>h.t===id).map(row).join('')}</ul>`).join('');
+    return;
+  }
+  const t=byId[cur],l=lc(cur),[d,n]=cnt(cur),rs=all.filter(r=>r.t===cur&&pass(r));
+  const i=ORDER.indexOf(cur),prev=ORDER[i-1],next=ORDER[i+1];
+  P.innerHTML=`<div class="th" style="--lc:${l.c};--lt:${l.t}"><div class="badge${l.dk?' dk':''}">${ST[cur][1]}</div>
+    <div class="ln">${l.name}</div><h2>${t.name}</h2><p>${t.intro}</p>
+    <div class="tprog"><div class="tb"><b id="tb" style="width:${100*d/n}%"></b></div><span id="tn">${d} de ${n} estudados</span></div></div>
+    ${t.tips?`<div class="tips" style="--lc:${l.c}"><h3>Na prática</h3><ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${rs.length?`<ul class="items">${rs.map(row).join('')}</ul>`:`<p class="empty">${filt==='done'?'Você ainda não marcou nada nesta trilha.':'Tudo desta trilha já foi estudado.'}</p>`}
+    <div class="next">${prev?`<button data-go="${prev}"><small>Estação anterior</small><b>${NAMES[prev]}</b></button>`:''}${next?`<button class="fw" data-go="${next}"><small>Próxima estação</small><b>${NAMES[next]}</b></button>`:''}</div>`;
+}
+function counts(){
+  let tot=0,dn=0;
+  for(const id of ORDER){
+    const [d,n]=cnt(id);tot+=n;dn+=d;
+    const p=d/n,pie=document.querySelector(`#st-${id} .pie`);
+    if(pie)pie.setAttribute('stroke-dasharray',`${p*C} ${C}`);
+    $('st-'+id)?.classList.toggle('full',d===n);
+    const m=$('mc-'+id);if(m)m.textContent=d+' de '+n;
+    const r=$('rc-'+id);if(r)r.textContent=d+'/'+n;
+    $('r-'+id)?.classList.toggle('full',d===n);
+  }
+  $('pNum').textContent=dn+' de '+tot;
+  $('seg').innerHTML=ORDER.map(id=>{const[d,n]=cnt(id);return`<i style="flex:${n}"><b style="width:${100*d/n}%;background:${lc(id).c}"></b></i>`}).join('');
+  if(!q&&$('tb')){const[d,n]=cnt(cur);$('tb').style.width=(100*d/n)+'%';$('tn').textContent=d+' de '+n+' estudados'}
+}
+function mnav(){
+  $('mnav').innerHTML=ORDER.map(id=>`<button data-go="${id}" style="--lc:${lc(id).c}" aria-current="${id===cur}"><i></i>${NAMES[id]}</button>`).join('');
+}
+function select(id,scroll){
+  if(!byId[id])return;
+  cur=id;q='';$('q').value='';
+  document.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',s.dataset.t===id));
+  document.querySelectorAll('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  mnav();panel();counts();
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+  if(scroll)$('curso').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  $('mnav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+drawMap();
+$('rail').innerHTML=railHTML();
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){select(g.dataset.go,!g.closest('.rail')&&!g.closest('.mnav'));return}
+  const s=e.target.closest('.st');if(s)select(s.dataset.t,true);
+  const f=e.target.closest('[data-f]');if(f){filt=f.dataset.f;document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b===f));panel()}
+});
+$('map').addEventListener('keydown',e=>{const s=e.target.closest('.st');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(s.dataset.t,true)}});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();panel()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(byId[h]&&h!==cur)select(h,true)});
+
+/* player: um aberto por vez, iframe criado só no clique */
+const byItem=Object.fromEntries(all.map(r=>[r.id,r]));
+ESTUDADOS.filter(id=>!byItem[id]).forEach(id=>console.warn('ESTUDADOS: id desconhecido',id));
+function closePlayer(){
+  document.querySelectorAll('.it.open').forEach(li=>{
+    li.classList.remove('open');
+    const p=li.querySelector('.player');p.hidden=true;p.innerHTML='';
+    li.querySelector('[data-play]')?.setAttribute('aria-expanded','false');
+  });
+}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('[data-play]');if(!b)return;
+  const li=b.closest('.it'),wasOpen=li.classList.contains('open');
+  closePlayer();
+  if(wasOpen)return;
+  const r=byItem[b.dataset.play],src=ytEmbed(r.url),p=li.querySelector('.player');
+  p.innerHTML=`<div class="fr"><iframe src="${esc(src)}" title="${esc(r.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="pa"><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir no YouTube${OUT}</a><span>Se o vídeo não tocar aqui, ele bloqueia incorporação: abra no YouTube.</span></div>`;
+  p.hidden=false;li.classList.add('open');b.setAttribute('aria-expanded','true');
+});
+const h0=location.hash.slice(1);
+select(byId[h0]?h0:'fund',false);
+}
+</script>
+</body>
+</html>
