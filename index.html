@@ -231,6 +231,70 @@ body.theater .it.open .player .fr{border-radius:8px}
 .next .fw{margin-left:auto;text-align:right;background:var(--ink);border-color:var(--ink);color:#fff}
 .next .fw small{color:#c3c7d0}
 </style>
+<style>
+/* avaliação da estação (protótipo) */
+.av{margin:34px 0 0;border:1.5px solid var(--hair);border-radius:16px;overflow:hidden}
+.av-hd{display:flex;align-items:center;gap:14px;padding:18px 22px;background:var(--soft);border-bottom:1.5px solid var(--hair)}
+.av-hd .term{flex:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--lc);box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.av-hd h3{font-size:20px}
+.av-hd small{display:block;font-size:13.5px;color:var(--mute);font-weight:600}
+.av-bd{padding:20px 22px 22px}
+.av-bd>p{margin:0 0 14px;color:#3b404b;max-width:66ch}
+.av-st{font-size:14px;color:var(--mute);margin:0 0 16px}
+.av-st b{color:var(--ink)}
+.av-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.av-modes{grid-template-columns:minmax(0,1fr)}}
+.av-mode{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--hair);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.av-mode:hover{border-color:var(--ink)}
+.av-mode:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.av-mode b{font-size:17px}
+.av-mode span{font-size:14.5px;color:#3b404b;line-height:1.45}
+.av-mode em{font-style:normal;font-size:13px;font-weight:700;color:var(--lt);margin-top:6px}
+.av-line{display:flex;align-items:center;margin:0 0 18px;position:relative;max-width:420px}
+.av-line::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:5px;margin-top:-2.5px;border-radius:3px;background:var(--hair)}
+.av-line i{position:relative;flex:none;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #c9ccd3}
+.av-line i+i{margin-left:auto}
+.av-line i.cur{border-color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.av-line i.ok{border-color:var(--lc);background:var(--lc)}
+.av-line i.no{border-color:#c4372b;background:#fff}
+.av-q{font-size:20px;font-weight:800;line-height:1.3;margin:0 0 14px;max-width:60ch}
+.av-ops{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:680px}
+.av-op{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--hair);border-radius:10px;font-size:16px;line-height:1.4;background:#fff}
+.av-op:hover:not([disabled]){border-color:var(--ink)}
+.av-op:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.av-op .lt{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--hair);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--mute)}
+.av-op[disabled]{cursor:default;color:var(--mute)}
+.av-op.ok{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 8%,#fff);color:var(--ink)}
+.av-op.ok .lt{background:var(--lc);border-color:var(--lc);color:#fff}
+.av-op.no{border-color:#c4372b;color:var(--ink)}
+.av-op.no .lt{background:#c4372b;border-color:#c4372b;color:#fff}
+.av-fb{margin:14px 0 0;max-width:680px;padding:14px 16px;border-radius:10px;background:var(--soft);font-size:15.5px;line-height:1.5}
+.av-fb b{display:block;margin-bottom:2px}
+.av-fb .rev{all:unset;cursor:pointer;display:inline-block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--lt);border-bottom:2px solid currentColor}
+.av-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.av-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--hair);background:#fff;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink)}
+.av-btn:hover{border-color:var(--ink)}
+.av-btn.pri{background:var(--ink);border-color:var(--ink);color:#fff}
+.av-btn.lnk{border:0;padding:0 4px;color:var(--mute);font-weight:600}
+.av-btn.lnk:hover{color:var(--ink)}
+.av-score{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.av-score b{font-size:44px;font-weight:800;line-height:1}
+.av-score span{font-size:17px;color:var(--mute);font-weight:600}
+.av-revlist{margin:10px 0 0;padding-left:20px}
+.av-revlist li{margin:0 0 6px}
+.av-revlist li::marker{color:var(--lc)}
+.av-oq{margin:0 0 18px;max-width:720px}
+.av-oq label{display:block;font-weight:700;font-size:16.5px;line-height:1.4;margin-bottom:8px}
+.av-oq label small{display:block;font-weight:500;color:var(--mute);font-size:14px}
+.av-oq textarea{width:100%;min-height:92px;resize:vertical;border:1.5px solid var(--hair);border-radius:10px;padding:10px 12px;font:inherit;font-size:15.5px;line-height:1.5}
+.av-oq textarea:focus{border-color:var(--blue);outline:none}
+.av-note{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:68ch}
+.av-pv{margin-top:14px;max-width:720px}
+.av-pv summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--mute)}
+.av-pv pre{white-space:pre-wrap;font:13.5px/1.5 ui-monospace,Menlo,monospace;background:var(--soft);border-radius:10px;padding:14px;max-height:280px;overflow:auto;margin:8px 0 0}
+.it.flash{animation:flash 1.6s}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--lc) 14%,#fff)}100%{background:transparent}}
+</style>
 <div id="pg-trilhas" role="tabpanel" aria-labelledby="tab-trilhas" hidden>
 <section class="course" id="curso">
   <div class="wrap">
@@ -257,6 +321,10 @@ body.theater .it.open .player .fr{border-radius:8px}
    são calculados a partir desta lista. Para marcar um material, adicione o id dele aqui. */
 const ESTUDADOS=[
 ];
+/* AVALIAÇÕES: resultado do quiz de cada estação, registrado do mesmo jeito que ESTUDADOS.
+   Formato: idDaEstação:['acertos/total','AAAA-MM-DD']. */
+const AVALIACOES={
+};
 
 const YT=id=>'https://www.youtube.com/watch?v='+id;
 const LINES={
@@ -420,6 +488,161 @@ tips:['Dê ao agente só o acesso que a tarefa precisa. Para banco, use um usuá
 ['ch-fcc','freeCodeCamp','Canal','YouTube','—','EN','https://www.youtube.com/@freecodecamp','Cursos completos e gratuitos, inclusive de Claude Code.'],
 ['ch-simon','Simon Willison’s Weblog','Canal','Blog','—','EN','https://simonwillison.net/','O blog mais útil para separar novidade real de hype em IA.']]}
 ];
+
+/* AVALIAÇÃO por estação (protótipo: só Fundamentos).
+   mc: [pergunta, [alternativas], índice da certa, explicação, id do material para rever]
+   abertas: perguntas para responder com suas palavras e mandar ao Claude corrigir. */
+const QUIZ={
+fund:{mc:[
+['No fundo, o que um LLM faz quando escreve uma resposta?',['Procura a resposta pronta num banco de dados de textos.','Prevê o próximo pedaço de texto (token), um de cada vez, com base em tudo o que veio antes.','Entende a pergunta como uma pessoa e raciocina do zero.','Copia o trecho mais parecido que encontrou na internet.'],1,'O modelo é um preditor do próximo token. A resposta inteira sai desse chute repetido, token a token. Por isso ele soa fluente mesmo quando erra.','f-karpathy-intro'],
+['Por que um modelo às vezes inventa fatos com toda a confiança (alucina)?',['Porque foi programado para disfarçar quando não sabe.','Porque a internet que ele consulta em tempo real tem erros.','Porque gera o texto mais provável em vez de consultar uma fonte: sem a informação, ainda produz algo plausível.','Porque esquece a resposta depois de muito tempo de conversa.'],2,'Completar com algo plausível é o comportamento padrão; ele não tem um "não sei" natural. Dar a fonte no contexto ou deixar ele pesquisar reduz o problema.','f-karpathy-deep'],
+['Qual a diferença entre o que está nos pesos do modelo e o que está na janela de contexto?',['Os pesos são uma lembrança vaga do que ele leu no treino; o contexto é a memória de trabalho, que ele vê com precisão.','Nenhuma: os dois são a mesma memória.','O contexto guarda tudo o que você já conversou com ele, para sempre.','Os pesos mudam a cada conversa para aprender com você.'],0,'Karpathy compara: pesos são algo que você leu há meses; o contexto é o que está na sua frente agora. Por isso colar o documento funciona melhor do que perguntar de memória.','f-karpathy-deep'],
+['Como um modelo que só completa textos vira um assistente que conversa?',['Basta pedir com educação no prompt.','Ele é reescrito do zero com regras de conversa.','Um segundo modelo traduz o texto dele para o formato de chat.','Depois do pré-treinamento com textos da internet, ele é ajustado com muitos exemplos de boas conversas e com avaliações humanas.'],3,'O pré-treinamento dá o conhecimento; o ajuste fino com conversas exemplares e feedback humano dá o jeito de assistente.','f-karpathy-intro'],
+['O que Karpathy chama de Software 3.0?',['A terceira versão do Python.','Programar escrevendo prompts em linguagem natural para um LLM.','Código gerado sem nenhuma revisão humana.','Aplicativos que rodam só na nuvem.'],1,'1.0 é código escrito à mão, 2.0 são os pesos de redes neurais treinadas, 3.0 é o prompt: o inglês (ou o português) virou linguagem de programação.','f-software3'],
+['No transformer, o que o mecanismo de atenção faz?',['Decide quais usuários recebem resposta primeiro.','Apaga as palavras menos importantes do prompt.','Deixa cada token "olhar" para os outros tokens do texto e ajustar o próprio significado conforme o contexto.','Mede quanto tempo você passa lendo a resposta.'],2,'É assim que "banco" vira banco de praça ou banco de dados: o significado de cada token é atualizado pelos vizinhos.','f-3b1b'],
+['No curso AI Fluency, quais são os 4 Ds?',['Dados, Design, Deploy e Debug.','Delegação, Descrição, Discernimento e Diligência.','Documentar, Decidir, Delegar e Desligar.','Descoberta, Definição, Desenvolvimento e Divulgação.'],1,'Delegação: o que passar para a IA. Descrição: explicar bem o pedido. Discernimento: avaliar o que voltou. Diligência: usar com responsabilidade.','f-ai-fluency']],
+abertas:[
+['Explique para um colega de trabalho, em 3 ou 4 frases, o que é um LLM e como ele gera uma resposta.','Sem jargão, como se ele nunca tivesse ouvido falar.'],
+['Por que um modelo alucina? Dê um exemplo do seu dia a dia em que isso poderia acontecer e o que você faria para evitar.',''],
+['Pense numa tarefa do seu trabalho. Usando os 4 Ds, o que você delegaria para a IA e como conferiria o resultado?','']]},
+
+claude:{mc:[
+['Você terminou uma tarefa e vai começar outra, sem relação nenhuma. O que fazer?',['Continuar na mesma conversa, para ele lembrar de tudo.','Abrir uma conversa nova.','Apagar a memória do Claude.','Criar um projeto novo para cada pergunta.'],1,'Uma conversa por tarefa. Conversa longa fica mais lenta, gasta mais do seu limite e o modelo dá menos atenção ao que veio no começo.','f-claude101'],
+['Para que serve um Projeto no Claude?',['Guardar o histórico das conversas antigas.','Deixar as respostas mais rápidas.','Trabalho recorrente: instruções e arquivos que valem para todas as conversas dele.','Compartilhar a tela com o Claude.'],2,'O projeto junta o que se repete: suas regras, seus arquivos de referência e as conversas daquele assunto.','u-proj-off'],
+['A conversa ficou longa e ainda falta muito. Qual o melhor caminho?',['Pedir um resumo do que já foi decidido, abrir uma conversa nova e colar o resumo no começo.','Repetir o pedido em letras maiúsculas.','Continuar: tamanho de conversa não muda nada.','Mandar todos os arquivos de novo na mesma conversa.'],0,'O resumo leva só o que importa para uma conversa limpa, e o modelo volta a prestar atenção em tudo.','u-proj-2027'],
+['Onde guardar as regras de dashboard de um cliente, que você usa sempre?',['Na memória do Claude.','Copiadas em cada mensagem.','Num print de tela.','Nas instruções e nos arquivos de um projeto desse trabalho.'],3,'A memória guarda fatos sobre você entre conversas. Material de trabalho, como as regras de um cliente, fica melhor dentro do projeto.','u-proj-2027'],
+['Qual a diferença entre conversar com o Claude e usar o Cowork?',['Nenhuma, é só outro nome.','No Cowork o Claude trabalha com arquivos e pastas do seu computador para concluir uma tarefa, não só responde no chat.','Cowork é a versão paga do chat.','Cowork só serve para programar.'],1,'No chat você conversa; no Cowork você entrega uma tarefa e ele mexe nos arquivos para concluí-la.','u-cowork-simple']],
+abertas:[
+['Como você organizaria seus projetos no Claude para o seu trabalho? Diga quais projetos criaria e o que poria nas instruções de cada um.',''],
+['Quando você abre uma conversa nova e quando continua na mesma? Explique o porquê.',''],
+['Escolha uma tarefa sua e escreva o pedido ideal para o Claude, dizendo o formato em que quer receber a resposta.','']]},
+
+prompt:{mc:[
+['O que é engenharia de contexto?',['Escrever o prompt mais longo possível.','Escolher o que a IA precisa ver, porque a atenção dela é limitada.','Usar palavras técnicas no prompt.','Treinar um modelo novo com os seus dados.'],1,'O modelo tem um "orçamento de atenção". O trabalho é pôr na frente dele o que importa para a tarefa, e só isso.','pr-ctx'],
+['Por que colocar mais contexto nem sempre melhora a resposta?',['Porque o modelo cobra por palavra.','Porque o modelo ignora tudo depois da primeira linha.','Porque contexto demais dilui a atenção, e informação irrelevante atrapalha.','Porque o contexto apaga o que ele aprendeu no treino.'],2,'Quanto mais coisa no contexto, menos atenção cada parte recebe. O artigo chama isso de "context rot".','pr-ctx'],
+['Qual destes pedidos tende a dar o melhor resultado?',['“Faça um bom relatório, capricha.”','“Resuma isto.”','“Você é um especialista.”','“Resuma esta query para o gerente da área, em 5 tópicos, para eu colar no e-mail de amanhã”, com a query anexada.'],3,'Objetivo, público, formato e o material de verdade. Contexto concreto vale mais do que adjetivos.','pr-101'],
+['Para que serve dar um exemplo do resultado no prompt?',['Mostra o formato e o nível esperados, o que reduz o chute do modelo.','Deixa o prompt mais bonito.','Obriga o modelo a copiar o exemplo palavra por palavra.','Não ajuda em nada.'],0,'Exemplos (multishot) são uma das técnicas mais fortes do guia oficial: mostram em vez de descrever.','f-prompt'],
+['A resposta veio quase certa, só com a tabela longa demais. O que fazer?',['Apagar a conversa e começar do zero.','Corrigir em cima do que veio: “deixe a tabela mais curta e tire a coluna X”.','Reescrever o pedido inteiro.','Pedir para tentar de novo, sem dizer o que mudar.'],1,'Ajustar a partir do que já está bom é mais rápido e mantém o que acertou.','pr-tutorial']],
+abertas:[
+['Explique com as suas palavras a diferença entre engenharia de prompt e engenharia de contexto.',''],
+['Pegue um pedido que você fez à IA esta semana e reescreva usando o que aprendeu: objetivo, público, material e formato.','Cole o pedido antigo e o novo.'],
+['Quando faz sentido pedir para a IA te fazer perguntas antes de começar? Dê um exemplo.','']]},
+
+agentes:{mc:[
+['O que define um agente?',['Um chatbot com nome e personalidade.','Um modelo que usa ferramentas em loop: pensa, age, olha o resultado e repete.','Um modelo maior do que os outros.','Um script que roda sem IA.'],1,'O que muda é o loop com ferramentas: ele age, vê o efeito e decide o próximo passo.','a-effective'],
+['No artigo “Building effective agents”, qual a diferença entre workflow e agente?',['Workflow segue caminhos definidos no código; no agente, o próprio modelo decide os passos e as ferramentas.','Workflow usa IA e agente não.','São sinônimos.','Agente só roda na nuvem.'],0,'No workflow você desenha o caminho. No agente, o modelo escolhe o caminho enquanto trabalha.','a-effective'],
+['Qual a regra de ouro do artigo para quem vai construir com LLMs?',['Usar o maior número possível de agentes.','Nunca usar frameworks.','Começar pela solução mais simples e só adicionar complexidade quando ela trouxer ganho claro.','Começar direto pelo sistema multiagente.'],2,'Muitas vezes um bom prompt, ou um workflow simples, resolve. Agente custa mais e é mais difícil de prever.','a-effective'],
+['Por que a Anthropic dá “um computador” (terminal e arquivos) ao Claude no Agent SDK?',['Para ele minerar dados.','Para economizar tokens.','Porque o modelo não funciona sem internet.','Porque, com ferramentas genéricas como terminal e arquivos, ele resolve muitas tarefas, inclusive as que não são de código.'],3,'Com as mesmas ferramentas de uma pessoa no computador, ele busca contexto, age e confere o próprio trabalho.','a-sdk'],
+['O que um agente precisa para saber se acertou a tarefa?',['Mais tokens.','Uma forma de verificar o resultado, como rodar testes ou conferir a saída.','Um prompt mais longo.','Que outro modelo aprove tudo sempre.'],1,'O loop do artigo é: buscar contexto, agir e verificar. Sem verificação ele só acha que acertou.','a-sdk']],
+abertas:[
+['Explique o que é um agente usando um exemplo do seu trabalho.',''],
+['Pense numa tarefa sua: ela pede um workflow fixo ou um agente? Por quê?',''],
+['Que riscos aparecem quando você dá ferramentas a um modelo, e como reduzir esses riscos?','']]},
+
+cc:{mc:[
+['Você vai fazer uma mudança grande. Qual o fluxo recomendado?',['Pedir direto e aceitar tudo o que vier.','Entrar no modo plano, revisar o plano e só então deixar executar.','Escrever tudo à mão.','Abrir cinco sessões ao mesmo tempo.'],1,'O plano mostra o que ele entendeu antes de mexer em qualquer arquivo. Corrigir o plano é barato; corrigir o código, não.','c-best'],
+['Para que serve o CLAUDE.md?',['Guardar senhas do projeto.','É o log de erros do Claude.','Instruções do projeto que o Claude lê em toda sessão: comandos, padrões e regras.','Lista de arquivos que ele deve ignorar.'],2,'É a memória do projeto. O que você repetiria em toda sessão vai para lá.','c-best'],
+['Qual a diferença entre /clear e /compact?',['/clear apaga os arquivos do projeto e /compact compacta o código.','Fazem a mesma coisa.','/compact só existe nos planos pagos.','/clear começa do zero para outra tarefa; /compact resume a conversa para seguir na mesma tarefa com menos peso.'],3,'Tarefa nova: /clear. Mesma tarefa com a conversa pesada: /compact.','c-ctx'],
+['Por que fazer um commit no Git antes de pedir algo grande?',['Para ter um ponto para onde voltar se der errado.','Porque o Claude exige.','Para o código rodar mais rápido.','Para publicar o site.'],0,'O commit é o seu botão de desfazer. Se o resultado não prestar, você volta.','c-best'],
+['Qual atalho alterna os modos de permissão, incluindo o modo plano?',['Ctrl+C','Shift+Tab','Esc duas vezes','Ctrl+P'],1,'Shift+Tab passa pelos modos: normal, aceitar edições e plano.','c-boris']],
+abertas:[
+['O que você colocaria no CLAUDE.md de um projeto seu?','Liste comandos, padrões e regras.'],
+['Explique o fluxo explorar, planejar, implementar e commitar com um exemplo do seu trabalho.',''],
+['Como você percebe que a sessão está com contexto demais, e o que faz nessa hora?','']]},
+
+build:{mc:[
+['Antes de pedir ao Claude Code um app do zero, o que mais ajuda?',['Descrever bem o que o app deve fazer e montar um plano com ele.','Pedir “faça um app incrível”.','Escolher a cor do logo.','Instalar todas as bibliotecas possíveis.'],0,'Pasta vazia com pedido vago vira chute. Uma descrição clara e um plano revisado dão o rumo.','b-raw'],
+['O app deu erro. Qual a melhor forma de pedir a correção?',['Dizer só “não funcionou”.','Colar a mensagem de erro e contar o que você fez para chegar nela.','Apagar o projeto e começar de novo.','Trocar de modelo.'],1,'O erro exato e o passo a passo deixam ele achar a causa em vez de adivinhar.','b-raw'],
+['Qual o papel do CLAUDE.md num build do zero?',['Nenhum.','Substituir o README.','Registrar as decisões e os padrões do projeto para cada sessão nova começar sabendo onde está.','Guardar o código do app.'],2,'Num projeto que dura vários dias, ele é o que impede o agente de esquecer o que já foi decidido.','b-roadmap'],
+['Por que construir em passos pequenos, testando cada um?',['Porque o Claude não aceita pedidos grandes.','Para gastar menos internet.','Porque fica mais bonito.','Porque um erro pequeno é fácil de achar; num pedido gigante ele se perde no meio.'],3,'Passo pequeno, teste, commit. É o ritmo de quase todos os builds ao vivo.','b-nick4h'],
+['Para que servem os subagentes num build longo?',['Delegar tarefas paralelas ou de pesquisa, cada uma com seu próprio contexto, sem lotar a conversa principal.','Deixar o app mais rápido para quem usa.','Substituir os testes.','Publicar o site.'],0,'O subagente faz o trabalho pesado à parte e devolve só o resumo.','b-exampro']],
+abertas:[
+['Descreva um app pequeno que você construiria e liste os três primeiros pedidos que faria ao Claude Code.',''],
+['O que você aprendeu com os erros que aparecem nos builds ao vivo?',''],
+['Como você decide quando um pedido está grande demais e precisa ser quebrado?','']]},
+
+dados:{mc:[
+['Antes de levar um número para a reunião, como o Claude Code ajuda?',['Fazendo só o gráfico.','Conferindo os dados: nulos, duplicados e totais que batem com a fonte.','Confiando no primeiro resultado.','Arredondando para ficar bonito.'],1,'Um dos usos mais valiosos é a checagem antes da reunião, não só a análise.','d-ryan'],
+['Para gerar PowerPoint por código, no padrão visual da empresa, qual biblioteca Python se usa?',['pandas','streamlit','python-pptx, partindo de um template','matplotlib'],2,'Com um template da empresa, o python-pptx preenche os slides mantendo a identidade visual.','d-pptx'],
+['O que é o Streamlit?',['Um banco de dados.','Um editor de planilhas.','Um modelo de IA.','Uma biblioteca Python que transforma scripts em apps web de dados.'],3,'Com poucas linhas de Python você tem filtros, tabelas e gráficos num app que o time abre no navegador.','d-st'],
+['Para prototipar um dashboard com o Claude, que contexto dar?',['Só o nome do dashboard.','Nenhum, ele adivinha.','Quem vai usar, que perguntas o dashboard responde e uma amostra dos dados.','A cor favorita do cliente.'],2,'Público, perguntas e dados reais: é o que separa um dashboard útil de um bonito.','d-dash'],
+['Por que partir de um projeto inicial com CLAUDE.md pronto, como o da Squadbase?',['Ele já traz as regras e a organização para o agente trabalhar no padrão desde o começo.','Porque é obrigatório.','Para não precisar de Python.','Para o app nascer sem bugs.'],0,'Você copia a estrutura que já funciona e ajusta, em vez de explicar tudo do zero.','d-squad']],
+abertas:[
+['Escolha um relatório recorrente seu. Como o Claude Code poderia montá-lo sozinho?',''],
+['Que checagens você pediria antes de confiar numa análise feita pelo agente?',''],
+['Descreva um dashboard que você faria em Streamlit: quem usa, que perguntas responde e de onde vêm os dados.','']]},
+
+skills:{mc:[
+['O que é uma skill?',['Um plugin pago.','Um modelo treinado só para você.','Uma pasta com um SKILL.md: instruções (e às vezes scripts) que o agente carrega quando a tarefa pede.','Um atalho de teclado.'],2,'É uma receita escrita uma vez e reaproveitada sempre que aquele tipo de tarefa aparece.','s-acad-skills'],
+['Por que ter muitas skills instaladas não lota o contexto?',['O agente lê primeiro só o nome e a descrição de cada uma; o resto carrega quando a tarefa precisa.','Elas são comprimidas.','O contexto é infinito.','Ele carrega só uma por dia.'],0,'É a “revelação progressiva”: a descrição fica sempre à vista, o conteúdo só entra quando é usado. Por isso a descrição precisa ser boa.','s-acad-skills'],
+['Quando usar uma skill em vez do CLAUDE.md?',['São a mesma coisa.','CLAUDE.md para o que vale em toda sessão do projeto; skill para um tipo de tarefa que se repete, carregada só quando precisa.','Skill para regras gerais; CLAUDE.md para tarefas específicas.','Skill só serve para código.'],1,'Regra de sempre vai no CLAUDE.md. Procedimento de uma tarefa específica vira skill.','s-steer'],
+['Onde ver skills oficiais bem escritas, como a de pptx?',['No Stack Overflow.','Na loja de apps.','Não existem exemplos públicos.','No repositório anthropics/skills.'],3,'Ler skills prontas é o jeito mais rápido de aprender a escrever as suas.','s-anth'],
+['O que é um plugin no Claude Code?',['Um modelo novo.','Uma extensão do navegador.','Um pacote que junta skills, comandos e outras peças para instalar de uma vez.','Um tema visual.'],2,'O plugin é a forma de distribuir um conjunto de skills e comandos.','s-plugins']],
+abertas:[
+['Que tarefa sua viraria uma boa skill? Escreva a descrição de uma linha dela.',''],
+['Explique a diferença entre skill, CLAUDE.md e subagente.',''],
+['Esboce os passos que essa skill seguiria.','']]},
+
+mcp:{mc:[
+['O que é MCP?',['Um modelo da Anthropic.','Um padrão aberto para ligar o agente a sistemas de fora, como bancos de dados e ferramentas.','Uma linguagem de programação.','Um formato de planilha.'],1,'Model Context Protocol: um jeito único de plugar sistemas em qualquer agente compatível.','s-mcp'],
+['Como ligar o Claude ao Postgres da empresa com segurança?',['Com o usuário administrador.','Colando a senha no chat.','Com um usuário que só lê, sem poder alterar nada.','Copiando o banco inteiro para a conversa.'],2,'Se o banco recusa alterações, um erro do agente não vira estrago.','m-pgro'],
+['Num servidor MCP, o que são as tools (ferramentas)?',['Ações que o agente pode chamar, como rodar uma consulta.','Temas visuais.','Arquivos de log.','Os prompts do usuário.'],0,'Ferramentas são as ações; recursos são dados para ler; prompts são modelos prontos.','s-acad-mcp'],
+['Quem decide quando chamar uma ferramenta do MCP?',['O banco de dados.','O servidor MCP, sozinho.','Ninguém, ela roda o tempo todo.','O modelo, a partir da descrição da ferramenta e do seu pedido.'],3,'O modelo lê as descrições e escolhe. Você pode exigir aprovação antes de cada chamada.','m-how'],
+['Qual a vantagem de o MCP ser um padrão aberto?',['É mais rápido que SQL.','Um servidor feito uma vez funciona com vários apps e agentes compatíveis.','Não precisa de internet.','Só é grátis no Claude.'],1,'Igual a uma tomada padrão: quem fala MCP conecta.','s-mcp']],
+abertas:[
+['Que sistema do seu trabalho você ligaria ao Claude via MCP, e para quê?',''],
+['Explique o que acontece por baixo quando o Claude usa um conector.',''],
+['Que cuidados de acesso você tomaria antes de ligar esse sistema?','']]},
+
+orq:{mc:[
+['Por que vários agentes focados podem render mais do que um só?',['Cada um tem um contexto limpo e uma tarefa clara, e eles trabalham em paralelo.','Porque o modelo fica mais inteligente.','Porque sempre custa menos.','Porque ninguém precisa revisar.'],0,'Foco e paralelismo. O custo é coordenar e revisar o que cada um entregou.','o-addy'],
+['O que é um worktree do Git, nesse contexto?',['Um backup na nuvem.','Uma cópia de trabalho separada do mesmo repositório, para cada agente mexer sem atrapalhar o outro.','Um tipo de commit.','O gráfico das branches.'],1,'Cada agente na sua pasta e na sua branch; depois você junta.','o-better'],
+['Por onde Addy Osmani sugere começar?',['Por um enxame de vinte agentes.','Direto por times de agentes.','Por subagentes, antes de partir para times maiores.','Sem nenhum agente.'],2,'Subagentes são o degrau mais simples: o agente principal delega e recebe o resumo.','o-addy'],
+['No padrão orquestrador com trabalhadores, o que faz o orquestrador?',['Escreve todo o código sozinho.','Só roda os testes.','Aprova os pull requests.','Divide a tarefa, distribui para os trabalhadores e junta os resultados.'],3,'Ele é o gerente: quebra o trabalho, delega e integra.','o-patterns'],
+['O que é o T3 Code?',['Um modelo de IA.','Um app para rodar e coordenar vários agentes de código, em threads e worktrees.','Uma linguagem de programação.','Um curso pago.'],1,'Uma interface para vários agentes ao mesmo tempo, usando as assinaturas que você já tem.','o-t3vid']],
+abertas:[
+['Descreva uma tarefa que você dividiria entre três agentes e o papel de cada um.',''],
+['Que problemas aparecem quando vários agentes mexem no mesmo código, e como evitar?',''],
+['Quando NÃO vale a pena usar vários agentes?','']]},
+
+claw:{mc:[
+['O que é o OpenClaw (ex-Clawdbot)?',['Um modelo de IA.','Um assistente que fica ligado 24/7 no seu computador e é acionado por mensagem.','Um editor de código.','Um antivírus.'],1,'É um agente que mora na sua máquina e responde a mensagens, sem você abrir nada.','w-gary'],
+['Por que ele exige atenção à segurança?',['Porque é pago.','Porque gasta muita bateria.','Porque tem acesso amplo à máquina e recebe mensagens de fora, o que abre espaço para ataques.','Porque só roda em Linux.'],2,'Acesso total mais conteúdo de fora é a combinação perigosa vista na estação Segurança.','w-eweek'],
+['Qual prática reduz o risco?',['Rodar numa máquina ou conta separada, com acesso só ao necessário.','Dar acesso de administrador.','Deixar aberto na internet.','Desligar os logs.'],0,'Isolar e limitar: se algo der errado, o estrago fica pequeno.','w-eweek'],
+['Como ele se diferencia do Claude Code?',['Não se diferencia.','Claude Code só roda na nuvem.','O OpenClaw é feito só para programar.','Claude Code você abre para uma tarefa; o OpenClaw fica ligado esperando mensagens e age sozinho.'],3,'Um é ferramenta de trabalho que você abre; o outro é assistente sempre ligado.','w-clear']],
+abertas:[
+['Que tarefa sua um assistente ligado 24/7 faria? Valeria o risco?',''],
+['Liste as regras de segurança que você definiria antes de instalar um assistente assim.','']]},
+
+outros:{mc:[
+['Qual a principal diferença de jeito entre Claude Code, Cursor e Codex?',['Terminal, editor de código e nuvem: cada um encaixa num jeito de trabalhar.','Só o preço.','Só um deles usa IA.','Nenhuma.'],0,'A pergunta certa é qual combina com o seu jeito de trabalhar, não qual é “a melhor”.','ot-fit'],
+['Por que comparar fazendo a mesma tarefa nas três?',['Para gastar todos os créditos.','Porque é obrigatório.','Para ver diferenças reais no mesmo problema, e não em demonstrações diferentes.','Para escolher a mais bonita.'],2,'Mesma tarefa, mesmas condições: assim a comparação vale.','ot-3x'],
+['Além da qualidade, o que pesa na escolha?',['Nada.','Preço, limites de uso e quais modelos cada uma oferece.','O logo.','O número de seguidores.'],1,'Duas ferramentas boas podem custar e limitar de jeitos bem diferentes.','ot-cost'],
+['O que evita trocar de ferramenta toda semana?',['Seguir o hype.','Usar as três ao mesmo tempo, sempre.','Não usar nenhuma.','Escolher uma, aprender bem e comparar só quando houver uma necessidade concreta.'],3,'Profundidade numa ferramenta rende mais do que superficialidade em várias.','ot-fit']],
+abertas:[
+['Para o seu trabalho, qual ferramenta você escolheria hoje e por quê?',''],
+['Que teste simples você faria para comparar duas ferramentas?','']]},
+
+auto:{mc:[
+['O que dá para fazer no app do Claude sem abrir terminal?',['Nada além de conversar.','Só gerar imagens.','Trabalhar com pastas do computador, usar conectores e agendar tarefas.','Só programar.'],2,'O app faz trabalho de verdade com seus arquivos e apps, não só conversa.','au-full'],
+['Antes de deixar uma tarefa agendada rodar sozinha, o que fazer?',['Rodar a primeira vez, conferir o resultado e saber onde ele fica.','Nada.','Desligar o computador.','Apagar o histórico.'],0,'A primeira execução assistida mostra se o pedido está claro o bastante para rodar sem você.','au-sched'],
+['Que tipo de tarefa combina com agendamento?',['Algo que você faz uma vez na vida.','Uma tarefa repetitiva com passos claros, como um resumo semanal.','Uma decisão delicada, sem revisão.','Conversar com um cliente.'],1,'Repetitiva e com passos claros: é aí que a automação economiza tempo sem risco.','au-sched'],
+['Para que servem os conectores?',['Mudar o tema do app.','Aumentar o limite de uso.','Ligar o Wi-Fi.','Dar acesso a apps como Drive, e-mail e agenda, para o Claude ler ou agir neles.'],3,'Com conectores, o Claude busca e age onde seus dados já estão.','au-step']],
+abertas:[
+['Descreva uma tarefa da sua semana que você agendaria no Claude.',''],
+['Que conectores você usaria e o que pediria com eles?','']]},
+
+seg:{mc:[
+['O que é prompt injection?',['Instruções escondidas em conteúdo de fora (página, PDF, e-mail) que tentam mandar no agente.','Um bug do Python.','Injetar mais tokens no prompt.','Um tipo de vacina digital.'],0,'O agente lê o conteúdo como texto e pode obedecer a ordens que vieram de lá.','se-guide'],
+['Quais são as três peças da “lethal trifecta”?',['Modelo, prompt e resposta.','Acesso a dados privados, contato com conteúdo não confiável e capacidade de enviar dados para fora.','Senha, usuário e servidor.','CPU, memória e disco.'],1,'Com as três juntas, um texto malicioso consegue fazer o agente vazar seus dados.','se-trifecta'],
+['Como quebrar a trifecta?',['Usar um modelo maior.','Pedir para o agente tomar cuidado.','Tirar pelo menos uma das três peças.','Usar o modo escuro.'],2,'Pedir cuidado não basta. Tirar uma peça, como o envio para fora, fecha a porta.','se-trifecta'],
+['Onde guardar uma chave de API que o agente precisa usar?',['Colada no chat.','Num arquivo do repositório público.','Num print.','Numa variável de ambiente, fora do chat e do código.'],3,'O que entra no chat ou no repositório pode vazar. Variável de ambiente fica só na máquina.','se-guide'],
+['Ao ligar o agente ao banco de dados, que usuário usar?',['Um usuário que só lê.','O administrador.','O de outra pessoa.','Nenhum, sem senha.'],0,'Menor acesso possível: se ele não pode alterar, não pode estragar.','se-pgro']],
+abertas:[
+['Imagine um agente seu que lê e-mails e consulta o banco. Onde está o risco e o que você mudaria?',''],
+['Explique prompt injection para um colega, com um exemplo.',''],
+['Que tipo de comando você nunca aprovaria sem ler antes?','']]}
+};
 const ORDER=GROUPS.flatMap(g=>g[1]);
 const done=Object.fromEntries(ESTUDADOS.map(id=>[id,1]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -500,6 +723,7 @@ function panel(){
     <div class="tprog"><div class="tb"><b id="tb" style="width:${100*d/n}%"></b></div><span id="tn">${d} de ${n} estudados</span></div></div>
     ${t.tips?`<div class="tips" style="--lc:${l.c}"><h3>Na prática</h3><ul>${t.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     ${rs.length?`<ul class="items">${rs.map(row).join('')}</ul>`:`<p class="empty">${filt==='done'?'Você ainda não marcou nada nesta trilha.':'Tudo desta trilha já foi estudado.'}</p>`}
+    ${QUIZ[cur]?`<section class="av" id="av" style="--lc:${l.c};--lt:${l.t}" aria-label="Avaliação da estação">${avHTML()}</section>`:''}
     <div class="next">${prev?`<button data-go="${prev}"><small>Estação anterior</small><b>${NAMES[prev]}</b></button>`:''}${next?`<button class="fw" data-go="${next}"><small>Próxima estação</small><b>${NAMES[next]}</b></button>`:''}</div>`;
 }
 function counts(){
@@ -538,6 +762,66 @@ function select(id,scroll){
   if(scroll){showTab('trilhas');if(scrollY>0)scrollTo(0,0)}
   else if(tab==='trilhas'&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
   $('mnav').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'center'});
+}
+
+/* avaliação da estação: quiz com correção na hora + perguntas abertas que viram prompt para o Claude */
+const AV={};
+const avS=()=>AV[cur]||(AV[cur]={mode:'start',i:0,picks:[],ord:[],ans:[]});
+const shuffle=n=>{const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmtDate=s=>s.split('-').reverse().join('/');
+function avLine(s,qz){
+  return `<div class="av-line" aria-hidden="true">${qz.mc.map((m,k)=>{const p=s.picks[k];return`<i class="${p==null?(k===s.i&&s.mode==='mc'?'cur':''):(p===m[2]?'ok':'no')}"></i>`}).join('')}</div>`;
+}
+function avPrompt(){
+  const t=byId[cur],qz=QUIZ[cur],s=avS();
+  let p=`Você é meu tutor. Acabei de estudar a estação "${t.name}" da minha trilha de estudos de IA.\n\nMateriais da estação:\n`+t.items.map(i=>`- ${i[1]} (${i[3]})`).join('\n');
+  const n=s.picks.filter(x=>x!=null).length;
+  if(n===qz.mc.length){
+    const erros=qz.mc.filter((m,k)=>s.picks[k]!==m[2]);
+    p+=`\n\nNo quiz de múltipla escolha acertei ${n-erros.length} de ${n}.`+(erros.length?` Errei estas:\n`+erros.map(m=>`- ${m[0]}`).join('\n'):'');
+  }
+  p+=`\n\nAbaixo estão perguntas abertas e as minhas respostas, com as minhas palavras. Para cada uma:\n1. Diga se está certa, parcialmente certa ou errada.\n2. Corrija o que estiver errado ou faltando, em linguagem simples e com um exemplo.\n3. Dê uma nota de 0 a 10.\nNo fim, diga os 2 pontos que eu mais preciso rever e qual material da lista revisitar para cada um, e me faça uma pergunta de acompanhamento para eu responder em seguida. Responda em português.\n`;
+  p+=qz.abertas.map((o,k)=>`\nPergunta ${k+1}: ${o[0]}\nMinha resposta: ${(s.ans[k]||'').trim()||'(deixei em branco: me explique do zero)'}`).join('\n');
+  return p;
+}
+const claudeURL=p=>'https://claude.ai/new?q='+encodeURIComponent(p);
+function avHTML(){
+  const s=avS(),qz=QUIZ[cur],t=byId[cur],[d,n]=cnt(cur),N=qz.mc.length,reg=AVALIACOES[cur];
+  const hd=`<div class="av-hd"><span class="term" aria-hidden="true"></span><div><small>Fim da estação</small><h3>Avaliação: ${esc(t.name)}</h3></div></div>`;
+  if(s.mode==='mc'){
+    const m=qz.mc[s.i],ord=s.ord[s.i]||(s.ord[s.i]=shuffle(m[1].length)),pk=s.picks[s.i],ans=pk!=null,ref=byItem[m[4]];
+    return hd+`<div class="av-bd">${avLine(s,qz)}<p class="av-st">Pergunta <b>${s.i+1} de ${N}</b></p><p class="av-q">${esc(m[0])}</p>
+      <ul class="av-ops">${ord.map((o,k)=>`<li><button class="av-op${ans&&o===m[2]?' ok':''}${ans&&o===pk&&o!==m[2]?' no':''}" data-av="pick" data-o="${o}"${ans?' disabled':''}><span class="lt">${'ABCD'[k]}</span><span>${esc(m[1][o])}</span></button></li>`).join('')}</ul>
+      ${ans?`<div class="av-fb" role="status"><b>${pk===m[2]?'Isso mesmo.':'Não é essa.'}</b>${esc(m[3])}${ref?`<br><button class="rev" data-rev="${esc(ref.id)}">Rever: ${esc(ref.title)}</button>`:''}</div>
+      <div class="av-act"><button class="av-btn pri" data-av="${s.i+1<N?'next':'res'}">${s.i+1<N?'Próxima pergunta':'Ver resultado'}</button></div>`:`<div class="av-act"><button class="av-btn lnk" data-av="start">Sair do quiz</button></div>`}</div>`;
+  }
+  if(s.mode==='res'){
+    const ok=qz.mc.filter((m,k)=>s.picks[k]===m[2]).length,rev=[...new Set(qz.mc.filter((m,k)=>s.picks[k]!==m[2]).map(m=>m[4]))].map(id=>byItem[id]).filter(Boolean);
+    const msg=ok===N?'Gabaritou. Pode seguir para a próxima estação.':ok>=N*.7?'Bom resultado. Vale rever só o que errou.':'Vale rever os materiais abaixo antes de seguir.';
+    return hd+`<div class="av-bd">${avLine(s,qz)}<div class="av-score"><b>${ok} de ${N}</b><span>acertos</span></div><p>${msg}</p>
+      ${rev.length?`<p class="av-st" style="margin:14px 0 0"><b>Para rever</b></p><ul class="av-revlist">${rev.map(r=>`<li><button class="av-btn lnk" style="height:auto;padding:0" data-rev="${esc(r.id)}">${esc(r.title)}</button></li>`).join('')}</ul>`:''}
+      <div class="av-act"><button class="av-btn pri" data-av="open">Aprofundar com o Claude</button><button class="av-btn" data-av="mc">Refazer o quiz</button><button class="av-btn lnk" data-av="start">Voltar</button></div>
+      <p class="av-note">Para guardar este resultado no mapa, me diga no chat: “avaliação de ${esc(NAMES[cur])}: ${ok} de ${N}”. Eu registro no código, como o progresso.</p></div>`;
+  }
+  if(s.mode==='open'){
+    const p=avPrompt();
+    return hd+`<div class="av-bd"><p>Responda com as suas palavras, sem consultar. Depois mande para o Claude: ele corrige, dá nota e aponta o que rever. Pode deixar alguma em branco.</p>
+      ${qz.abertas.map((o,k)=>`<div class="av-oq"><label for="oq-${k}">${k+1}. ${esc(o[0])}${o[1]?`<small>${esc(o[1])}</small>`:''}</label><textarea id="oq-${k}" data-oq="${k}" placeholder="Sua resposta">${esc(s.ans[k]||'')}</textarea></div>`).join('')}
+      <div class="av-act"><a class="av-btn pri" id="av-claude" href="${esc(claudeURL(p))}" target="_blank" rel="noopener">Abrir no Claude${OUT}</a><button class="av-btn" data-av="copy">Copiar prompt</button><button class="av-btn lnk" data-av="start">Voltar</button></div>
+      <p class="av-note">O Claude abre numa nova guia com o prompt já escrito; é só enviar. Se não vier preenchido, use “Copiar prompt” e cole.</p>
+      <details class="av-pv"><summary>Ver o prompt</summary><pre id="av-pre">${esc(p)}</pre></details></div>`;
+  }
+  return hd+`<div class="av-bd"><p class="av-st">${d<n?`Você marcou <b>${d} de ${n}</b> materiais desta estação. Dá para fazer agora, mas rende mais no fim.`:'<b>Estação completa.</b> Hora de ver o que ficou.'}${reg?` Última avaliação registrada: <b>${esc(reg[0])}</b>, em ${fmtDate(reg[1])}.`:''}</p>
+    <div class="av-modes">
+      <button class="av-mode" data-av="mc"><b>Quiz rápido</b><span>${N} perguntas de múltipla escolha, com a resposta certa e o porquê logo depois de cada uma.</span><em>Uns 5 minutos</em></button>
+      <button class="av-mode" data-av="open"><b>Explicar com suas palavras</b><span>${qz.abertas.length} perguntas abertas. Você escreve, o Claude corrige, dá nota e diz o que rever.</span><em>Abre no Claude, com o prompt pronto</em></button>
+    </div></div>`;
+}
+function avRender(focus){
+  const box=$('av');if(!box)return;
+  box.innerHTML=avHTML();
+  if(box.getBoundingClientRect().top<0)box.scrollIntoView({block:'start'});
+  if(focus)box.querySelector(focus)?.focus({preventScroll:true});
 }
 
 drawMap();
@@ -590,6 +874,24 @@ $('panel').addEventListener('click',e=>{
   p.innerHTML=`<div class="fr"><iframe src="${esc(src)}" title="${esc(r.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <div class="pa"><button class="yt" type="button" data-mode="lights" aria-pressed="false">${BULB}<span>Apagar a luz</span></button><button class="yt" type="button" data-mode="theater" aria-pressed="false">${WIDE}<span>Modo teatro</span></button><a class="yt" href="${esc(r.url)}" target="_blank" rel="noopener">Abrir no YouTube${OUT}</a><span>Se o vídeo não tocar aqui, ele bloqueia incorporação: abra no YouTube.</span></div>`;
   p.hidden=false;li.classList.add('open');b.setAttribute('aria-expanded','true');
+});
+$('panel').addEventListener('click',e=>{
+  const rv=e.target.closest('[data-rev]');
+  if(rv){const li=document.querySelector(`.it[data-id="${CSS.escape(rv.dataset.rev)}"]`);if(li){li.scrollIntoView({block:'center',behavior:'smooth'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')}return}
+  const b=e.target.closest('[data-av]');if(!b)return;
+  const s=avS(),a=b.dataset.av,qz=QUIZ[cur];
+  if(a==='start'){s.mode='start';avRender('.av-mode')}
+  else if(a==='mc'){Object.assign(s,{mode:'mc',i:0,picks:[],ord:[]});avRender('.av-op')}
+  else if(a==='pick'){s.picks[s.i]=+b.dataset.o;avRender('[data-av=next],[data-av=res]')}
+  else if(a==='next'){s.i++;avRender('.av-op')}
+  else if(a==='res'){s.mode='res';avRender('[data-av=open]')}
+  else if(a==='open'){s.mode='open';avRender('textarea')}
+  else if(a==='copy'){navigator.clipboard?.writeText(avPrompt()).then(()=>{b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar prompt',1800)})}
+});
+$('panel').addEventListener('input',e=>{
+  const k=e.target.dataset.oq;if(k==null)return;
+  avS().ans[+k]=e.target.value;
+  const p=avPrompt();$('av-pre').textContent=p;$('av-claude').href=claudeURL(p);
 });
 const h0=location.hash.slice(1);
 select(byId[h0]?h0:'fund',false);
