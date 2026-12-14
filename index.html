@@ -329,18 +329,20 @@ body.theater .it.open .player .fr{border-radius:8px}
 .gopen{height:46px;padding:0 14px;border:1.5px solid var(--hair);border-radius:10px;background:var(--g-card);cursor:pointer;font-size:15px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .gopen:hover{border-color:var(--ink)}
 .gaa{font-family:var(--g-serif);font-weight:700;font-size:17px;line-height:1;letter-spacing:-.02em}
-.dic{max-width:780px;margin:0 auto;padding:34px clamp(16px,4vw,40px) 60px}
-.dic-head h2{font-family:var(--g-serif);font-size:clamp(34px,4.4vw,46px);font-weight:700;letter-spacing:-.02em}
-.dic-head p{margin:8px 0 0;color:var(--g-ink2);font-size:17px;max-width:60ch}
-.dic-q{position:relative;margin:24px 0 0}
-.dic-q svg{position:absolute;left:18px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
-.dic-q input{width:100%;height:58px;padding:0 18px 0 50px;border:1.5px solid var(--hair);border-radius:14px;background:var(--g-card);font-size:18px}
+.dic{max-width:1240px;margin:0 auto;padding:30px clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:290px minmax(0,780px);gap:56px;align-items:start}
+.dic-side{position:sticky;top:20px}
+.dic-side h2{font-family:var(--g-serif);font-size:40px;font-weight:700;letter-spacing:-.02em}
+.dic-main>.dic-l:first-child h3{margin-top:4px}
+.dic-main>.gback{margin-top:10px}
+.dic-q{position:relative;margin:18px 0 0}
+.dic-q svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--mute);pointer-events:none}
+.dic-q input{width:100%;height:52px;padding:0 14px 0 46px;border:1.5px solid var(--hair);border-radius:12px;background:var(--g-card);font-size:17px}
 .dic-q input:focus{border-color:var(--ink);outline:none}
 .dic-az{display:flex;flex-wrap:wrap;gap:2px;margin:14px 0 0;padding:0;list-style:none}
 .dic-az a,.dic-az span{display:grid;place-items:center;width:30px;height:32px;border-radius:7px;font-size:14px;font-weight:700;text-decoration:none}
 .dic-az a:hover{background:var(--soft)}
 .dic-az span{color:var(--hair)}
-.dic-n{margin:22px 0 0;font-size:13.5px;color:var(--mute)}
+.dic-n{margin:14px 0 0;font-size:13.5px;color:var(--mute)}
 .dic-l{margin:0;padding:0}
 .dic-l h3{font-family:var(--g-serif);font-size:30px;font-weight:700;margin:26px 0 2px;padding-bottom:6px;border-bottom:2px solid var(--ink);scroll-margin-top:20px}
 .dic-l dl,.dic-hits{margin:0;padding:0;list-style:none}
@@ -351,7 +353,8 @@ body.theater .it.open .player .fr{border-radius:8px}
 .hw-en{font-family:var(--g-serif);font-style:italic;font-size:16px;color:var(--mute);margin-left:8px}
 .hw-tema{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);vertical-align:2px}
 .dic-row .df{display:block;margin-top:3px;font-family:var(--g-serif);font-size:16.5px;line-height:1.5;color:var(--g-ink2)}
-.gask{margin:22px 0 0;border:1.5px dashed var(--hair);border-radius:14px;padding:20px 22px;background:var(--g-card)}
+.dic-hits+.gask{margin-top:22px}
+.gask{margin:4px 0 0;border:1.5px dashed var(--hair);border-radius:14px;padding:20px 22px;background:var(--g-card)}
 .gask h3{font-family:var(--g-serif);font-size:21px;margin:0 0 6px}
 .gask p{margin:0 0 14px;color:var(--g-ink2);font-size:15.5px}
 .gask small{display:block;margin-top:10px;color:var(--mute);font-size:13.5px}
@@ -396,6 +399,7 @@ body.theater .it.open .player .fr{border-radius:8px}
 .gnav button:last-child{text-align:right;margin-left:auto}
 .gnav button:hover b{text-decoration:underline}
 .gnav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:900px){.dic{grid-template-columns:minmax(0,1fr);gap:24px}.dic-side{position:static}}
 @media(max-width:640px){.dic-az span{display:none}.gsec{grid-template-columns:minmax(0,1fr)}.ge-def{font-size:19.5px}}
 /* termo destacado dentro das trilhas */
 .gterm{all:unset;cursor:pointer;color:inherit;text-decoration:underline dotted;text-decoration-color:var(--ink);text-decoration-thickness:2px;text-underline-offset:4px}
@@ -1098,21 +1102,21 @@ function gRender(){
   const P=$('gpanel');
   if(!GL){P.innerHTML='<p class="empty">Carregando o glossário…</p>';return}
   if(gcur&&!GLby[gcur])gcur='';
-  P.innerHTML=gcur?`<button class="gback" type="button" data-term="">← Glossário</button>`+gEntry(GLby[gcur],false)
-    :`<header class="dic-head"><h2>Glossário</h2><p>Qualquer termo que você quiser entender, explicado em português e com fontes. Se ainda não estiver aqui, peça ao Claude.</p></header>
-      <div class="dic-q">${SEARCH_ICO}<input id="gq" type="search" placeholder="Procure um termo, ex.: harness, túnel" aria-label="Buscar ou pedir um termo" value="${esc(gq)}" autocomplete="off"></div>
-      ${gAZ()}<p class="dic-n" id="gn">${GL.length} verbetes</p>
-      <div id="gres">${gResults(gq,1)}</div>`;
+  if(!$('gq'))P.innerHTML=`<aside class="dic-side"><h2>Glossário</h2>
+      <div class="dic-q">${SEARCH_ICO}<input id="gq" type="search" placeholder="Procure um termo" aria-label="Buscar ou pedir um termo" value="${esc(gq)}" autocomplete="off"></div>
+      ${gAZ()}<p class="dic-n">${GL.length} verbetes</p></aside>
+      <div class="dic-main" id="gres"></div>`;
+  $('gres').innerHTML=gcur?`<button class="gback" type="button" data-term="">← Todos os termos</button>`+gEntry(GLby[gcur],false):gResults(gq,1);
 }
 function gOpen(id){
   gcur=id||'';
   if(GL&&gcur&&!GLby[gcur])gcur='';
   showTab('glossario');scrollTo(0,0);
 }
-$('gpanel').addEventListener('input',e=>{if(e.target.id==='gq'){gq=e.target.value.trim();$('gres').innerHTML=gResults(gq,1)}});
+$('gpanel').addEventListener('input',e=>{if(e.target.id==='gq'){gq=e.target.value.trim();gcur='';$('gres').innerHTML=gResults(gq,1);if(location.hash!=='#glossario')history.replaceState(null,'','#glossario')}});
 $('gpanel').addEventListener('keydown',e=>{if(e.target.id==='gq'&&e.key==='Enter'&&gq){const h=gFind(gq);if(h.length===1)gOpen(h[0].id)}});
 $('gpanel').addEventListener('click',e=>{const a=e.target.closest('[data-az]');if(!a)return;e.preventDefault();
-  if(gq){gq='';$('gq').value='';$('gres').innerHTML=gResults('',1)}
+  if(gq||gcur){gq='';gcur='';$('gq').value='';$('gres').innerHTML=gResults('',1)}
   const h=$('gl-'+a.dataset.az);if(h)h.scrollIntoView({behavior:'smooth'})});
 
 /* termos do glossário destacados no texto das estações: abrem a gaveta lateral */
